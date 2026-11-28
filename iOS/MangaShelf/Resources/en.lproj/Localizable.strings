@@ -1567,3 +1567,11 @@
 "Could not sign in to the remote server." = "Could not sign in to the remote server.";
 "Could not authenticate with Kavita." = "Could not authenticate with Kavita.";
 "Remote server authentication failed." = "Remote server authentication failed.";
+"Enter a valid personal access token." = "Enter a valid personal access token.";
+"Mihon (.tachibk)" = "Mihon (.tachibk)";
+"Use Share to save a backup to Files or iCloud Drive. This importer accepts MangaShelf (.msbackup), Tachimanga (.tmb), and Mihon (.tachibk / .proto.gz) files." = "Use Share to save a backup to Files or iCloud Drive. This importer accepts MangaShelf (.msbackup), Tachimanga (.tmb), and Mihon (.tachibk / .proto.gz) files.";
+"Media servers" = "Media servers";
+"Configure self-hosted Komga, Kavita, or Suwayomi servers to browse libraries directly on your network." = "Configure self-hosted Komga, Kavita, or Suwayomi servers to browse libraries directly on your network.";
+"Create a personal access token or API session token from your account settings and paste it below." = "Create a personal access token or API session token from your account settings and paste it below.";
+"Open token settings" = "Open token settings";
+"Personal access token" = "Personal access token";

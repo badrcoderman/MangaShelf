@@ -28,7 +28,10 @@ private final class TrackingRedirectDelegate: NSObject, URLSessionTaskDelegate, 
 public struct URLSessionTrackingTransport: TrackingHTTPTransport {
     public init() {}
     public func send(_ request: TrackingHTTPRequest) async throws -> TrackingHTTPResponse {
-        guard request.url.scheme == "https", ["graphql.anilist.co", "api.myanimelist.net", "myanimelist.net"].contains(request.url.host ?? ""),
+        guard request.url.scheme == "https",
+              ["graphql.anilist.co", "api.myanimelist.net", "myanimelist.net",
+               "api.bgm.tv", "bgm.tv", "api.mangaupdates.com",
+               "api.mangabaka.dev", "mangabaka.dev"].contains(request.url.host ?? ""),
               request.url.user == nil, request.url.password == nil, request.url.port == nil,
               (request.body?.count ?? 0) <= 64 * 1024 else { throw TrackingFailure.invalidConfiguration }
         try Task.checkCancellation()
@@ -116,59 +119,141 @@ public struct TrackingAPI: TrackingServiceAPI {
         do { return try JSONDecoder().decode(type, from: data) } catch { throw TrackingFailure.invalidResponse }
     }
     public func viewer(credential: TrackingCredential) async throws -> TrackingViewer {
-        if service == .anilist {
+        switch service {
+        case .anilist:
             let result = try await graphql(ViewerData.self, query: "query { Viewer { id name } }", credential: credential)
             guard let viewer = result.Viewer, viewer.id > 0 else { throw TrackingFailure.invalidResponse }
             return try TrackingViewer(id: String(viewer.id), name: viewer.name)
+        case .myanimelist:
+            let viewer = try await mal(WireViewer.self, path: "/users/@me", credential: credential)
+            guard viewer.id > 0 else { throw TrackingFailure.invalidResponse }
+            return try TrackingViewer(id: String(viewer.id), name: viewer.name)
+        case .bangumi:
+            let data = try await jsonRequest(url: "https://api.bgm.tv/v0/me", method: "GET", credential: credential)
+            let decoded = try decode(BangumiViewer.self, from: data)
+            let displayName = decoded.nickname?.isEmpty == false ? decoded.nickname! : decoded.username
+            return try TrackingViewer(id: String(decoded.id), name: displayName)
+        case .mangaupdates:
+            let data = try await jsonRequest(url: "https://api.mangaupdates.com/v1/account/profile", method: "GET", credential: credential)
+            let decoded = try decode(MUProfile.self, from: data)
+            return try TrackingViewer(id: String(decoded.user_id), name: decoded.username)
+        case .mangabaka:
+            let data = try await jsonRequest(url: "https://api.mangabaka.dev/v1/me", method: "GET", credential: credential)
+            let decoded = try decode(MangaBakaUser.self, from: data)
+            return try TrackingViewer(id: decoded.id, name: decoded.username)
         }
-        let viewer = try await mal(WireViewer.self, path: "/users/@me", credential: credential)
-        guard viewer.id > 0 else { throw TrackingFailure.invalidResponse }
-        return try TrackingViewer(id: String(viewer.id), name: viewer.name)
     }
     public func search(_ query: String, credential: TrackingCredential) async throws -> [TrackingMedia] {
         let text = query.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty, text.count <= 256 else { throw TrackingFailure.invalidConfiguration }
-        if service == .anilist {
+        switch service {
+        case .anilist:
             let result = try await graphql(SearchData.self,
                 query: "query ($search:String!) { Page(page:1,perPage:20) { media(search:$search,type:MANGA) { id title { romaji english native } format chapters mediaListEntry { progress status } } } }",
                 variables: ["search": text], credential: credential)
             guard result.Page.media.count <= 20 else { throw TrackingFailure.invalidResponse }
             return try result.Page.media.map { try $0.model() }
+        case .myanimelist:
+            let result = try await mal(MALSearch.self, path: "/manga", query: [.init(name: "q", value: text), .init(name: "limit", value: "20"), .init(name: "fields", value: "num_chapters,media_type,my_list_status")], credential: credential)
+            guard result.data.count <= 20 else { throw TrackingFailure.invalidResponse }
+            return try result.data.map { try $0.node.model() }
+        case .bangumi:
+            let payload = try JSONEncoder().encode(BangumiSearchRequest(keyword: text, filter: .init(type: [1])))
+            let data = try await jsonRequest(url: "https://api.bgm.tv/v0/search/subjects", method: "POST", body: payload, credential: credential)
+            let result = try decode(BangumiSearchResponse.self, from: data)
+            return try result.data.prefix(20).map { try $0.model() }
+        case .mangaupdates:
+            let payload = try JSONEncoder().encode(["search": text])
+            let data = try await jsonRequest(url: "https://api.mangaupdates.com/v1/series/search", method: "POST", body: payload, credential: credential)
+            let result = try decode(MUSearchResponse.self, from: data)
+            return try result.results.prefix(20).map { try $0.record.model() }
+        case .mangabaka:
+            let q = text.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? text
+            let data = try await jsonRequest(url: "https://api.mangabaka.dev/v1/series/search?q=\(q)", method: "GET", credential: credential)
+            let result = try decode(MangaBakaSearchResponse.self, from: data)
+            return try result.data.prefix(20).map { try $0.model() }
         }
-        let result = try await mal(MALSearch.self, path: "/manga", query: [.init(name: "q", value: text), .init(name: "limit", value: "20"), .init(name: "fields", value: "num_chapters,media_type,my_list_status")], credential: credential)
-        guard result.data.count <= 20 else { throw TrackingFailure.invalidResponse }
-        return try result.data.map { try $0.node.model() }
     }
     public func media(id: String, credential: TrackingCredential) async throws -> TrackingMedia {
         guard let identifier = Int(id), (1...Int(Int32.max)).contains(identifier) else { throw TrackingFailure.invalidConfiguration }
-        if service == .anilist {
+        switch service {
+        case .anilist:
             let result = try await graphql(MediaData.self,
                 query: "query ($id:Int!) { Media(id:$id,type:MANGA) { id title { romaji english native } format chapters mediaListEntry { progress status } } }",
                 variables: ["id": identifier], credential: credential)
             guard result.Media.id == identifier else { throw TrackingFailure.invalidResponse }
             return try result.Media.model()
+        case .myanimelist:
+            let result = try await mal(MALMedia.self, path: "/manga/" + String(identifier), query: [.init(name: "fields", value: "num_chapters,media_type,my_list_status")], credential: credential)
+            guard result.id == identifier else { throw TrackingFailure.invalidResponse }
+            return try result.model()
+        case .bangumi:
+            let data = try await jsonRequest(url: "https://api.bgm.tv/v0/subjects/\(identifier)", method: "GET", credential: credential)
+            let subject = try decode(BangumiSubject.self, from: data)
+            let colData = try? await jsonRequest(url: "https://api.bgm.tv/v0/users/-/collections/\(identifier)", method: "GET", credential: credential)
+            let col = colData.flatMap { try? JSONDecoder().decode(BangumiCollection.self, from: $0) }
+            return try subject.model(entry: col?.model())
+        case .mangaupdates:
+            let data = try await jsonRequest(url: "https://api.mangaupdates.com/v1/series/\(identifier)", method: "GET", credential: credential)
+            let series = try decode(MUSeries.self, from: data)
+            let entryData = try? await jsonRequest(url: "https://api.mangaupdates.com/v1/lists/series/\(identifier)", method: "GET", credential: credential)
+            let listEntry = entryData.flatMap { try? JSONDecoder().decode(MUListItem.self, from: $0) }
+            return try series.model(entry: listEntry?.model())
+        case .mangabaka:
+            let data = try await jsonRequest(url: "https://api.mangabaka.dev/v1/series/\(identifier)", method: "GET", credential: credential)
+            let item = try decode(MangaBakaSeries.self, from: data)
+            let libData = try? await jsonRequest(url: "https://api.mangabaka.dev/v1/library/series/\(identifier)", method: "GET", credential: credential)
+            let lib = libData.flatMap { try? JSONDecoder().decode(MangaBakaLibraryEntry.self, from: $0) }
+            return try item.model(entry: lib?.model())
         }
-        let result = try await mal(MALMedia.self, path: "/manga/" + String(identifier), query: [.init(name: "fields", value: "num_chapters,media_type,my_list_status")], credential: credential)
-        guard result.id == identifier else { throw TrackingFailure.invalidResponse }
-        return try result.model()
     }
     public func saveProgress(media: TrackingMedia, progress: Int, credential: TrackingCredential) async throws -> TrackingRemoteEntry {
         guard let id = Int(media.id), (0...1_000_000).contains(progress), progress >= media.entry.progress else { throw TrackingFailure.invalidConfiguration }
         let result: TrackingRemoteEntry
-        if service == .anilist {
+        switch service {
+        case .anilist:
             let status = media.entry.exists ? "" : ",status:CURRENT"
             let response = try await graphql(SaveData.self,
                 query: "mutation ($id:Int!,$progress:Int!) { SaveMediaListEntry(mediaId:$id,progress:$progress" + status + ") { progress status } }",
                 variables: ["id": id, "progress": progress], credential: credential)
             result = try response.SaveMediaListEntry.model()
-        } else {
+        case .myanimelist:
             var form = ["num_chapters_read": String(progress)]
             if !media.entry.exists { form["status"] = "reading" }
             let response = try await mal(MALListEntry.self, path: "/manga/" + String(id) + "/my_list_status", method: "PATCH", form: form, credential: credential)
             result = try response.model()
+        case .bangumi:
+            if !media.entry.exists {
+                let colBody = try JSONEncoder().encode(["type": 3])
+                _ = try? await jsonRequest(url: "https://api.bgm.tv/v0/users/-/collections/\(id)", method: "POST", body: colBody, credential: credential)
+            }
+            let patchBody = try JSONEncoder().encode(["ep_status": progress])
+            _ = try await jsonRequest(url: "https://api.bgm.tv/v0/users/-/collections/\(id)", method: "PATCH", body: patchBody, credential: credential)
+            result = try TrackingRemoteEntry(progress: progress, status: "CURRENT", exists: true)
+        case .mangaupdates:
+            let payload = try JSONEncoder().encode([MUUpdateRequest(series: .init(id: id), list_id: 0, status: .init(chapter: progress))])
+            let path = media.entry.exists ? "https://api.mangaupdates.com/v1/lists/series/update" : "https://api.mangaupdates.com/v1/lists/series"
+            _ = try await jsonRequest(url: path, method: "POST", body: payload, credential: credential)
+            result = try TrackingRemoteEntry(progress: progress, status: "CURRENT", exists: true)
+        case .mangabaka:
+            let payload = try JSONEncoder().encode(MangaBakaProgressUpdate(progress: progress, status: "reading"))
+            _ = try await jsonRequest(url: "https://api.mangabaka.dev/v1/library/series/\(id)", method: "PUT", body: payload, credential: credential)
+            result = try TrackingRemoteEntry(progress: progress, status: "CURRENT", exists: true)
         }
         guard result.progress >= progress else { throw TrackingFailure.invalidResponse }
         return result
+    }
+    private func jsonRequest(url: String, method: String, body: Data? = nil, credential: TrackingCredential) async throws -> Data {
+        guard let target = URL(string: url) else { throw TrackingFailure.invalidConfiguration }
+        var headers = [
+            "Authorization": "Bearer " + credential.accessToken,
+            "Accept": "application/json"
+        ]
+        if body != nil { headers["Content-Type"] = "application/json" }
+        return try await send(TrackingHTTPRequest(url: target, method: method, headers: headers, body: body))
+    }
+    private func decode<T: Decodable>(_ type: T.Type, from data: Data) throws -> T {
+        do { return try JSONDecoder().decode(type, from: data) } catch { throw TrackingFailure.invalidResponse }
     }
     public func exchange(code: String, transaction: TrackingOAuthTransaction, now: Date = Date()) async throws -> TrackingCredential {
         guard service == .myanimelist, transaction.service == service else { throw TrackingFailure.invalidConfiguration }
@@ -234,3 +319,87 @@ private struct MALListEntry: Decodable {
     func model() throws -> TrackingRemoteEntry { try TrackingRemoteEntry(progress: num_chapters_read, status: status, exists: true) }
 }
 private struct TokenResponse: Decodable { let access_token: String; let refresh_token: String?; let expires_in: Double; let token_type: String }
+
+private struct BangumiViewer: Decodable { let id: Int; let username: String; let nickname: String? }
+private struct BangumiSearchRequest: Encodable {
+    struct Filter: Encodable { let type: [Int] }
+    let keyword: String
+    let filter: Filter
+}
+private struct BangumiSearchResponse: Decodable { let data: [BangumiSubject] }
+private struct BangumiSubject: Decodable {
+    let id: Int; let name: String; let name_cn: String?; let eps: Int?; let volumes: Int?
+    func model(entry: TrackingRemoteEntry? = nil) throws -> TrackingMedia {
+        let title = name_cn?.isEmpty == false ? name_cn! : name
+        return try TrackingMedia(
+            id: String(id),
+            title: title,
+            format: "MANGA",
+            totalChapters: eps ?? volumes,
+            website: "https://bgm.tv/subject/\(id)",
+            entry: entry ?? TrackingRemoteEntry()
+        )
+    }
+}
+private struct BangumiCollection: Decodable {
+    let ep_status: Int?
+    func model() throws -> TrackingRemoteEntry {
+        try TrackingRemoteEntry(progress: max(0, ep_status ?? 0), status: "CURRENT", exists: true)
+    }
+}
+
+private struct MUProfile: Decodable { let user_id: Int; let username: String }
+private struct MUSearchResponse: Decodable {
+    struct Result: Decodable { let record: MUSeries }
+    let results: [Result]
+}
+private struct MUSeries: Decodable {
+    let series_id: Int; let title: String; let url: String?
+    func model(entry: TrackingRemoteEntry? = nil) throws -> TrackingMedia {
+        try TrackingMedia(
+            id: String(series_id),
+            title: title,
+            format: "MANGA",
+            totalChapters: nil,
+            website: url ?? "https://www.mangaupdates.com/series.html?id=\(series_id)",
+            entry: entry ?? TrackingRemoteEntry()
+        )
+    }
+}
+private struct MUListItem: Decodable {
+    struct Status: Decodable { let chapter: Int? }
+    let status: Status?
+    func model() throws -> TrackingRemoteEntry {
+        try TrackingRemoteEntry(progress: max(0, status?.chapter ?? 0), status: "CURRENT", exists: true)
+    }
+}
+private struct MUUpdateRequest: Encodable {
+    struct SeriesRef: Encodable { let id: Int }
+    struct Status: Encodable { let chapter: Int }
+    let series: SeriesRef
+    let list_id: Int
+    let status: Status
+}
+
+private struct MangaBakaUser: Decodable { let id: String; let username: String }
+private struct MangaBakaSearchResponse: Decodable { let data: [MangaBakaSeries] }
+private struct MangaBakaSeries: Decodable {
+    let id: Int; let title: String; let total_chapters: Int?
+    func model(entry: TrackingRemoteEntry? = nil) throws -> TrackingMedia {
+        try TrackingMedia(
+            id: String(id),
+            title: title,
+            format: "MANGA",
+            totalChapters: total_chapters,
+            website: "https://mangabaka.dev/series/\(id)",
+            entry: entry ?? TrackingRemoteEntry()
+        )
+    }
+}
+private struct MangaBakaLibraryEntry: Decodable {
+    let progress: Int?; let status: String?
+    func model() throws -> TrackingRemoteEntry {
+        try TrackingRemoteEntry(progress: max(0, progress ?? 0), status: status, exists: true)
+    }
+}
+private struct MangaBakaProgressUpdate: Encodable { let progress: Int; let status: String }

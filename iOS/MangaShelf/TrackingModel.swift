@@ -112,6 +112,36 @@ private final class TrackingAuthPresenter: NSObject, ASWebAuthenticationPresenta
         let generation = UUID(); generations[service] = generation; authenticatingService = service
         authenticationTask = Task { await performSignIn(service, clientID: clientID, generation: generation) }
     }
+    func signInWithToken(_ service: TrackingService, token: String) async {
+        guard authenticatingService == nil else { return }
+        let trimmed = token.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else {
+            errorMessage = L10n.string("Enter a valid personal access token.")
+            return
+        }
+        let generation = UUID()
+        generations[service] = generation
+        authenticatingService = service
+        defer { if generations[service] == generation { authenticatingService = nil } }
+        do {
+            await start()
+            guard let store else { throw TrackingFailure.storage }
+            let credential = try TrackingCredential(accessToken: trimmed, refreshToken: nil, expiresAt: nil)
+            let viewer = try await TrackingAPI(service: service).viewer(credential: credential)
+            try Task.checkCancellation()
+            guard generations[service] == generation else { throw CancellationError() }
+            let account = TrackingAccount(service: service, viewer: viewer, clientID: "token", sessionID: generation)
+            try await vault.write(TrackingSecret(sessionID: generation, credential: credential), service: service)
+            try await store.connect(account)
+            state = await store.snapshot()
+            resume()
+            StatusBannerCenter.shared.post(state: .success, title: service.name, message: viewer.name)
+        } catch is CancellationError {
+        } catch {
+            try? await vault.delete(service: service, sessionID: generation)
+            if generations[service] == generation { errorMessage = trackingDescription(error) }
+        }
+    }
     private func performSignIn(_ service: TrackingService, clientID: String, generation: UUID) async {
         defer {
             if generations[service] == generation { authenticatingService = nil; authenticationTask = nil }

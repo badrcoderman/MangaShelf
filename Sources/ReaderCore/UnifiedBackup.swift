@@ -38,14 +38,38 @@ public struct UnifiedBackupEntry: Codable, Equatable, Sendable {
 }
 public struct UnifiedBackupManifest: Codable, Sendable {
     public let version: Int
+    public let schemaVersion: Int
     public let createdAt: Date
     public let options: UnifiedBackupOptions
     public let entries: [UnifiedBackupEntry]
     public var totalBytes: Int64 { entries.reduce(0) { $0 + $1.size } }
+
+    public init(version: Int, schemaVersion: Int = 2, createdAt: Date,
+                options: UnifiedBackupOptions, entries: [UnifiedBackupEntry]) {
+        self.version = version
+        self.schemaVersion = schemaVersion
+        self.createdAt = createdAt
+        self.options = options
+        self.entries = entries
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case version, schemaVersion, createdAt, options, entries
+    }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        version = try c.decode(Int.self, forKey: .version)
+        schemaVersion = try c.decodeIfPresent(Int.self, forKey: .schemaVersion) ?? 1
+        createdAt = try c.decode(Date.self, forKey: .createdAt)
+        options = try c.decode(UnifiedBackupOptions.self, forKey: .options)
+        entries = try c.decode([UnifiedBackupEntry].self, forKey: .entries)
+    }
 }
 public enum UnifiedBackupArchiveFormat: String, Codable, Equatable, Sendable {
     case msbackup
     case tachimangaTMB
+    case mihonTachibk
 }
 public struct UnifiedBackupInspection: Sendable {
     public let archiveURL: URL
@@ -193,6 +217,11 @@ public enum UnifiedBackup {
         if prefix.starts(with: [0x50, 0x4B, 0x03, 0x04]) || prefix.starts(with: [0x50, 0x4B, 0x05, 0x06]) {
             try? handle.close()
             return try TMBBackup.readArchive(archive)
+        }
+        let lowerExt = archive.pathExtension.lowercased()
+        if prefix.starts(with: [0x1F, 0x8B]) || lowerExt == "tachibk" || lowerExt == "proto" {
+            try? handle.close()
+            return try MihonBackup.readArchive(archive)
         }
         guard prefix == magic else { throw UnifiedBackupError.invalidArchive }
         var reader = BackupStreamReader(handle: handle)

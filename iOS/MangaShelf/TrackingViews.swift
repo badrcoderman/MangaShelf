@@ -17,15 +17,15 @@ struct TrackingHubView: View {
             }
             Text(L10n.string("Link a manga from its details to send completed chapter progress. Linking and successful delivery are shown separately."))
                 .shelfFont(.footnote).foregroundStyle(ShelfStyle.secondary).padding(18)
-            TachiSectionTitle(L10n.string("Other services"))
-            ForEach(["Bangumi", "MangaUpdates", "MangaBaka", "Komga", "Kavita", "Suwayomi"], id: \.self) { name in
-                HStack {
-                    Text(name).shelfFont(.body)
-                    Spacer()
-                    Text(L10n.string("Not connected")).shelfFont(.caption).foregroundStyle(ShelfStyle.secondary)
-                }.padding(.horizontal, 18).frame(minHeight: 48)
+            TachiSectionTitle(L10n.string("Media servers"))
+            TachiNavigationRow(
+                title: L10n.string("Remote servers"),
+                subtitle: "Komga · Kavita · Suwayomi",
+                symbol: "server.rack"
+            ) {
+                RemoteServersHubView()
             }
-            Text(L10n.string("These additional services do not have an implemented account adapter in this version."))
+            Text(L10n.string("Configure self-hosted Komga, Kavita, or Suwayomi servers to browse libraries directly on your network."))
                 .shelfFont(.footnote).foregroundStyle(ShelfStyle.secondary).padding(18)
             TachiSectionTitle(L10n.string("Frequently asked questions"))
             DisclosureGroup(L10n.string("What is tracking?"), isExpanded: $trackingFAQ) {
@@ -48,6 +48,7 @@ struct TrackingAccountView: View {
     @ObservedObject private var tracking = TrackingModel.shared
     let service: TrackingService
     @State private var clientID = ""
+    @State private var personalToken = ""
     @State private var signingOut = false
     var body: some View {
         TachiSettingsPage(title: service.name) {
@@ -62,26 +63,47 @@ struct TrackingAccountView: View {
                     .shelfFont(.footnote).foregroundStyle(ShelfStyle.secondary).padding(.horizontal, 18).padding(.bottom, 14)
             }
             TachiSectionTitle(L10n.string("Connection setup"))
-            Text(L10n.string("Register a public client with the service, enter its client ID, and use the exact redirect URL below. A client secret is not stored in the app."))
-                .shelfFont(.subheadline).foregroundStyle(ShelfStyle.secondary).padding(18)
-            Link(destination: service.developerURL) { TachiLabel(L10n.string("Register an application"), systemImage: "arrow.up.right.square") }
-                .padding(.horizontal, 18).frame(minHeight: 44)
-            TextField(L10n.string("Public client ID"), text: $clientID)
-                .textInputAutocapitalization(.never).autocorrectionDisabled().textFieldStyle(.roundedBorder).padding(18)
-                .accessibilityIdentifier("tracking.client." + service.rawValue)
-            Text(service.redirectURI).shelfFont(.subheadline).textSelection(.enabled).environment(\.layoutDirection, .leftToRight).padding(.horizontal, 18)
-            Button { UIPasteboard.general.string = service.redirectURI } label: {
-                Text(L10n.string("Copy redirect URL")).frame(minHeight: 44)
-            }.padding(.horizontal, 18)
-            if tracking.authenticatingService == service {
-                ProgressView(L10n.string("Signing in…")).padding(18)
-                Button { tracking.cancelAuthentication() } label: { Text(L10n.string("Cancel")).frame(minHeight: 44) }.padding(.horizontal, 18)
-            } else {
-                Button { tracking.signIn(service, clientID: clientID) } label: {
-                    Text(tracking.account(service) == nil ? L10n.string("Sign in") : L10n.string("Reconnect"))
-                }
-                    .buttonStyle(ShelfPrimaryButtonStyle()).padding(18).disabled(tracking.authenticatingService != nil)
+            if service.supportsTokenLogin {
+                Text(L10n.string("Create a personal access token or API session token from your account settings and paste it below."))
+                    .shelfFont(.subheadline).foregroundStyle(ShelfStyle.secondary).padding(18)
+                Link(destination: service.developerURL) { TachiLabel(L10n.string("Open token settings"), systemImage: "arrow.up.right.square") }
+                    .padding(.horizontal, 18).frame(minHeight: 44)
+                SecureField(L10n.string("Personal access token"), text: $personalToken)
+                    .textInputAutocapitalization(.never).autocorrectionDisabled().textFieldStyle(.roundedBorder).padding(18)
+                    .accessibilityIdentifier("tracking.token." + service.rawValue)
+                if tracking.authenticatingService == service {
+                    ProgressView(L10n.string("Signing in…")).padding(18)
+                } else {
+                    Button {
+                        Task { await tracking.signInWithToken(service, token: personalToken); personalToken = "" }
+                    } label: {
+                        Text(tracking.account(service) == nil ? L10n.string("Sign in") : L10n.string("Reconnect"))
+                    }
+                    .buttonStyle(ShelfPrimaryButtonStyle()).padding(18).disabled(personalToken.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || tracking.authenticatingService != nil)
                     .accessibilityIdentifier("tracking.signin." + service.rawValue)
+                }
+            } else {
+                Text(L10n.string("Register a public client with the service, enter its client ID, and use the exact redirect URL below. A client secret is not stored in the app."))
+                    .shelfFont(.subheadline).foregroundStyle(ShelfStyle.secondary).padding(18)
+                Link(destination: service.developerURL) { TachiLabel(L10n.string("Register an application"), systemImage: "arrow.up.right.square") }
+                    .padding(.horizontal, 18).frame(minHeight: 44)
+                TextField(L10n.string("Public client ID"), text: $clientID)
+                    .textInputAutocapitalization(.never).autocorrectionDisabled().textFieldStyle(.roundedBorder).padding(18)
+                    .accessibilityIdentifier("tracking.client." + service.rawValue)
+                Text(service.redirectURI).shelfFont(.subheadline).textSelection(.enabled).environment(\.layoutDirection, .leftToRight).padding(.horizontal, 18)
+                Button { UIPasteboard.general.string = service.redirectURI } label: {
+                    Text(L10n.string("Copy redirect URL")).frame(minHeight: 44)
+                }.padding(.horizontal, 18)
+                if tracking.authenticatingService == service {
+                    ProgressView(L10n.string("Signing in…")).padding(18)
+                    Button { tracking.cancelAuthentication() } label: { Text(L10n.string("Cancel")).frame(minHeight: 44) }.padding(.horizontal, 18)
+                } else {
+                    Button { tracking.signIn(service, clientID: clientID) } label: {
+                        Text(tracking.account(service) == nil ? L10n.string("Sign in") : L10n.string("Reconnect"))
+                    }
+                        .buttonStyle(ShelfPrimaryButtonStyle()).padding(18).disabled(tracking.authenticatingService != nil)
+                        .accessibilityIdentifier("tracking.signin." + service.rawValue)
+                }
             }
             TachiNavigationRow(title: L10n.string("Tracking updates"), symbol: "arrow.up.circle") { TrackingOutboxView(service: service) }
         }.task { await tracking.start(); clientID = tracking.clientID(service) }

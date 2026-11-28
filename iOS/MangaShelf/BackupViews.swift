@@ -12,14 +12,25 @@ private var supportedBackupContentTypes: [UTType] {
     for candidate in [
         UTType("app.mangashelf.backup"),
         UTType("app.tachimanga.backup"),
+        UTType("app.mihon.backup"),
         UTType(filenameExtension: "msbackup"),
         UTType(filenameExtension: "tmb"),
+        UTType(filenameExtension: "tachibk"),
+        UTType(filenameExtension: "gz"),
         .zip,
         .data
     ].compactMap({ $0 }) where !result.contains(candidate) {
         result.append(candidate)
     }
     return result
+}
+
+private func formatLabel(_ format: UnifiedBackupArchiveFormat) -> String {
+    switch format {
+    case .msbackup: return L10n.string("MangaShelf (.msbackup)")
+    case .tachimangaTMB: return L10n.string("Tachimanga (.tmb)")
+    case .mihonTachibk: return L10n.string("Mihon (.tachibk)")
+    }
 }
 
 struct BackupHubView: View {
@@ -75,7 +86,7 @@ struct BackupHubView: View {
                 .shelfFont(.caption).foregroundStyle(ShelfStyle.secondary).padding(.horizontal, 18).padding(.vertical, 10)
             Text(L10n.string("Source accounts, extension preferences, extension repositories, installed extensions, and publisher trust are not restored automatically."))
                 .shelfFont(.caption).foregroundStyle(ShelfStyle.secondary).padding(.horizontal, 18).padding(.vertical, 10)
-            Text(L10n.string("Use Share to save a backup to Files or iCloud Drive. This importer accepts MangaShelf .msbackup and Tachimanga .tmb files."))
+            Text(L10n.string("Use Share to save a backup to Files or iCloud Drive. This importer accepts MangaShelf (.msbackup), Tachimanga (.tmb), and Mihon (.tachibk / .proto.gz) files."))
                 .shelfFont(.caption).foregroundStyle(ShelfStyle.secondary).padding(.horizontal, 18).padding(.vertical, 10)
             TachiNavigationRow(title: L10n.string("Legacy metadata formats"), symbol: "doc.text") { LegacyBackupFormatsView() }
         }
@@ -158,7 +169,7 @@ private struct BackupRestorePreviewView: View {
             TachiList {
                 if let inspection = backup.inspection {
                     Section(L10n.string("Verified backup")) {
-                        LabeledContent(L10n.string("Format"), value: inspection.format == .tachimangaTMB ? L10n.string("Tachimanga (.tmb)") : L10n.string("MangaShelf (.msbackup)"))
+                        LabeledContent(L10n.string("Format"), value: formatLabel(inspection.format))
                         LabeledContent(L10n.string("Created"), value: InterfaceDate.text(inspection.manifest.createdAt) + " · " + inspection.manifest.createdAt.formatted(.dateTime.hour().minute().locale(L10n.language.locale)))
                         LabeledContent(L10n.string("Local books"), value: String(inspection.library.books.count))
                         LabeledContent(L10n.string("Source titles"), value: String(inspection.online.series.count))

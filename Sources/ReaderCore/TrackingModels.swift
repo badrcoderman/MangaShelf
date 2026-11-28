@@ -1,12 +1,32 @@
 import Foundation
 
 public enum TrackingService: String, Codable, CaseIterable, Sendable, Identifiable {
-    case anilist, myanimelist
+    case anilist, myanimelist, bangumi, mangaupdates, mangabaka
     public var id: String { rawValue }
-    public var name: String { self == .anilist ? "AniList" : "MyAnimeList" }
+    public var name: String {
+        switch self {
+        case .anilist: return "AniList"
+        case .myanimelist: return "MyAnimeList"
+        case .bangumi: return "Bangumi"
+        case .mangaupdates: return "MangaUpdates"
+        case .mangabaka: return "MangaBaka"
+        }
+    }
+    public var supportsTokenLogin: Bool {
+        switch self {
+        case .anilist, .myanimelist: return false
+        case .bangumi, .mangaupdates, .mangabaka: return true
+        }
+    }
     public var redirectURI: String { "mangashelf://tracking/" + rawValue }
     public var developerURL: URL {
-        URL(string: self == .anilist ? "https://anilist.co/settings/developer" : "https://myanimelist.net/apiconfig")!
+        switch self {
+        case .anilist: return URL(string: "https://anilist.co/settings/developer")!
+        case .myanimelist: return URL(string: "https://myanimelist.net/apiconfig")!
+        case .bangumi: return URL(string: "https://next.bgm.tv/demo/access-token")!
+        case .mangaupdates: return URL(string: "https://www.mangaupdates.com/account/api")!
+        case .mangabaka: return URL(string: "https://mangabaka.dev")!
+        }
     }
 }
 

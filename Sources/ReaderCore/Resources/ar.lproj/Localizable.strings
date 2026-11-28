@@ -1567,3 +1567,11 @@
 "Could not sign in to the remote server." = "تعذر تسجيل الدخول إلى الخادم البعيد.";
 "Could not authenticate with Kavita." = "تعذرت المصادقة مع Kavita.";
 "Remote server authentication failed." = "فشلت المصادقة مع الخادم البعيد.";
+"Enter a valid personal access token." = "أدخل رمز وصول شخصيًا صالحًا.";
+"Mihon (.tachibk)" = "Mihon (.tachibk)";
+"Use Share to save a backup to Files or iCloud Drive. This importer accepts MangaShelf (.msbackup), Tachimanga (.tmb), and Mihon (.tachibk / .proto.gz) files." = "استخدم المشاركة لحفظ نسخة احتياطية في الملفات أو iCloud Drive. يقبل المستورد ملفات MangaShelf (.msbackup) وTachimanga (.tmb) وMihon (.tachibk / .proto.gz).";
+"Media servers" = "خوادم الوسائط";
+"Configure self-hosted Komga, Kavita, or Suwayomi servers to browse libraries directly on your network." = "أعدّ خوادم Komga أو Kavita أو Suwayomi المستضافة ذاتيًا لتصفح مكتباتها مباشرة عبر شبكتك.";
+"Create a personal access token or API session token from your account settings and paste it below." = "أنشئ رمز وصول شخصيًا أو رمز جلسة API من إعدادات حسابك والصقه أدناه.";
+"Open token settings" = "فتح إعدادات الرمز";
+"Personal access token" = "رمز الوصول الشخصي";
