@@ -21,12 +21,13 @@ object HostServices {
     /** Takes ownership of context on success. No source may be initialized before this returns. */
     @Synchronized
     fun configure(context: Application, versionName: String, versionCode: Int, userAgent: String,
-                  platformRelease: String = System.getProperty("os.version", "unknown")): State {
+                  platformRelease: String = System.getProperty("os.version", "unknown"),
+                  useNativeNet: Boolean = false): State {
         check(installed == null) { "source_host_already_configured" }
         require(versionName.isNotEmpty() && versionName.length <= 128 && versionCode >= 0)
         require(userAgent.isNotEmpty() && userAgent.length <= 512 && userAgent.all { it.code in 32..126 })
         val release = Build.validateRelease(platformRelease)
-        val network = NetworkHelper(context)
+        val network = NetworkHelper(context, useNativeNet = useNativeNet)
         val state: State
         val injector: InjektScope
         try {

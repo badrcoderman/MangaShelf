@@ -52,17 +52,21 @@ private final class NativeNetworkOperation: NSObject, URLSessionDataDelegate, @u
             return
         }
         self.continuation = continuation
+        var outbound = request
+        if contract.allowsCookies {
+            ExtensionCookieStore.shared.applyCookies(to: &outbound)
+        }
         let config = URLSessionConfiguration.ephemeral
         config.timeoutIntervalForRequest = 60
         config.timeoutIntervalForResource = 120
         config.urlCache = nil
-        config.httpShouldSetCookies = contract.allowsCookies
-        config.httpCookieStorage = contract.allowsCookies ? .shared : nil
+        config.httpShouldSetCookies = false
+        config.httpCookieStorage = nil
         let queue = OperationQueue()
         queue.maxConcurrentOperationCount = 1
         let session = URLSession(configuration: config, delegate: self, delegateQueue: queue)
         self.session = session
-        let task = session.dataTask(with: request)
+        let task = session.dataTask(with: outbound)
         lock.unlock()
         task.resume()
     }
@@ -93,6 +97,9 @@ private final class NativeNetworkOperation: NSObject, URLSessionDataDelegate, @u
         guard response.expectedContentLength <= Int64(limit) else {
             completionHandler(.cancel); complete(.failure(NativeNetworkTransportError.responseTooLarge)); return
         }
+        if contract.allowsCookies, let url = http.url ?? dataTask.currentRequest?.url {
+            ExtensionCookieStore.shared.captureCookies(from: http, for: url)
+        }
         lock.lock()
         let active = !finished
         if active { self.response = http }
@@ -112,6 +119,9 @@ private final class NativeNetworkOperation: NSObject, URLSessionDataDelegate, @u
     func urlSession(_ session: URLSession, task: URLSessionTask,
                     willPerformHTTPRedirection response: HTTPURLResponse, newRequest request: URLRequest,
                     completionHandler: @escaping (URLRequest?) -> Void) {
+        if contract.allowsCookies, let responseURL = response.url ?? task.currentRequest?.url {
+            ExtensionCookieStore.shared.captureCookies(from: response, for: responseURL)
+        }
         guard contract.allowsRedirects else { completionHandler(nil); return }
         lock.lock(); redirectCount += 1; let count = redirectCount; let active = !finished; lock.unlock()
         guard active else { completionHandler(nil); return }
@@ -125,11 +135,14 @@ private final class NativeNetworkOperation: NSObject, URLSessionDataDelegate, @u
             completionHandler(nil); complete(.failure(URLError(.redirectToNonExistentLocation))); return
         }
         var redirected = request
-        redirected.httpShouldHandleCookies = contract.allowsCookies
+        redirected.httpShouldHandleCookies = false
         if response.url?.host?.lowercased() != url.host?.lowercased() || response.url?.port != url.port {
             for field in ["Authorization", "Proxy-Authorization", "Cookie"] {
                 redirected.setValue(nil, forHTTPHeaderField: field)
             }
+        }
+        if contract.allowsCookies {
+            ExtensionCookieStore.shared.applyCookies(to: &redirected)
         }
         completionHandler(redirected)
     }

@@ -93,6 +93,9 @@ void ms_bridge_invoke_net(const char *req_json,
 /* Triggers registered channel handler (invoked by JNI or tests) */
 void ms_bridge_invoke_channel(const char *topic, const char *payload);
 
+/* Releases a response buffer allocated by the registered network handler (falls back to free). */
+void ms_bridge_free_net_buffer(uint8_t *buf, size_t len);
+
 #ifdef __cplusplus
 }
 #endif

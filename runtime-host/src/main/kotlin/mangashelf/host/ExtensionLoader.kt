@@ -45,7 +45,7 @@ class ExtensionLoader(private val registry: SourceRegistry, private val scratchD
                     metadata.versionCode().toString() != request.versionCode.toString() ||
                     metadata.versionName() != request.versionName || metadata.mainClass() != request.mainClass
                 ) fail("manifest_mismatch")
-                if (metadata.libraryVersion() != "1.6") fail("unsupported_source_api")
+                if (metadata.libraryVersion() !in setOf("1.3", "1.4", "1.5", "1.6")) fail("unsupported_source_api")
 
                 // Resolve and check type/constructor without running class initialization.
                 val type = loader.localEntrypoint(request.mainClass)

@@ -12,6 +12,8 @@ struct SeriesDetailView: View {
     let series: MangaSeries
     @State private var loading = false
     @State private var failure: String?
+    @State private var needsBrowserVerification = false
+    @State private var showingWebView = false
     @State private var reading: MangaChapter?
     @State private var expanded = false
     @AppStorage private var readFilter: Int
@@ -147,6 +149,12 @@ struct SeriesDetailView: View {
                 if let failure {
                     VStack(spacing: 8) {
                         Text(failure).shelfFont(.subheadline).foregroundStyle(ShelfStyle.secondary)
+                        if needsBrowserVerification, (shareURL ?? local.sourceHomeURL(sourceID: item.sourceID)) != nil {
+                            Button(L10n.string("Open in WebView")) { showingWebView = true }
+                                .buttonStyle(.borderedProminent)
+                                .tint(ShelfStyle.accent)
+                                .accessibilityIdentifier("detail.webview")
+                        }
                         Button(L10n.string("Retry")) { Task { await refresh() } }
                             .accessibilityIdentifier("detail.retry")
                     }.padding(.horizontal, 16).accessibilityIdentifier("detail.error")
@@ -189,6 +197,13 @@ struct SeriesDetailView: View {
                         else { SourceEnginePreferencesView(sourceID: item.sourceID, sourceTitle: sourceName) }
                     }
                 }.tachiSheet()
+            }
+            .sheet(isPresented: $showingWebView) {
+                if let url = shareURL ?? local.sourceHomeURL(sourceID: item.sourceID) {
+                    SourceWebViewSheet(url: url, sourceTitle: sourceName) {
+                        Task { await refresh() }
+                    }
+                }
             }
     }
     private var backButton: some View {
@@ -365,7 +380,7 @@ struct SeriesDetailView: View {
         let generation = UUID()
         let request = item
         refreshGeneration = generation
-        loading = true; failure = nil
+        loading = true; failure = nil; needsBrowserVerification = false
         let task = Task { @MainActor in
             defer {
                 if refreshGeneration == generation { loading = false; refreshTask = nil }
@@ -379,6 +394,7 @@ struct SeriesDetailView: View {
             catch {
                 if !Task.isCancelled, refreshGeneration == generation {
                     failure = AppError.describe(error)
+                    needsBrowserVerification = (error as? SourceRequestFailure)?.reason == .browserVerification
                     DiagnosticsCenter.shared.recordFailure(L10n.string("Update source title"), error)
                 }
             }

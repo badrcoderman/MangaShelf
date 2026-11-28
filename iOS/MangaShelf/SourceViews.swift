@@ -4,6 +4,7 @@ import ReaderCore
 struct SourceCatalogView: View {
     @Environment(\.locale) private var interfaceLocale
     @EnvironmentObject private var online: OnlineModel
+    @EnvironmentObject private var local: AppModel
     @AppStorage("source.language") private var language = "ar"
     @AppStorage("library.columns") private var columns = 2
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -17,6 +18,8 @@ struct SourceCatalogView: View {
     @State private var hasMore = false
     @State private var loading = false
     @State private var error: String?
+    @State private var needsBrowserVerification = false
+    @State private var showingWebView = false
     @State private var filterScreen: SourceFilterScreen?
     @State private var selectedFilters: SourceFilterSelection?
     @State private var presentingFilters = false
@@ -72,6 +75,12 @@ struct SourceCatalogView: View {
                         Button(L10n.string("Reset filters")) { Task { await openFilters() } }.disabled(loadingFilters)
                             .accessibilityIdentifier("source.filters.recover")
                     } else {
+                        if needsBrowserVerification, local.sourceHomeURL(sourceID: sourceId) != nil {
+                            Button(L10n.string("Open in WebView")) { showingWebView = true }
+                                .buttonStyle(.borderedProminent)
+                                .tint(ShelfStyle.accent)
+                                .accessibilityIdentifier("source.catalog.webview")
+                        }
                         Button(L10n.string("Retry")) { Task { await fetch(reset: items.isEmpty) } }.disabled(loading)
                     }
                 } else if items.isEmpty && !loading {
@@ -88,6 +97,13 @@ struct SourceCatalogView: View {
                     SourceFiltersView(sourceID: sourceId, initial: filterScreen, applied: selectedFilters) { selected in
                         selectedFilters = selected; filterRevision += 1
                     }.tachiSheet()
+                }
+            }
+            .sheet(isPresented: $showingWebView) {
+                if let url = local.sourceHomeURL(sourceID: sourceId) {
+                    SourceWebViewSheet(url: url, sourceTitle: sourceTitle) {
+                        Task { await fetch(reset: items.isEmpty) }
+                    }
                 }
             }
     }
@@ -108,7 +124,7 @@ struct SourceCatalogView: View {
         activeRequest = token
         let identity = requestID
         if reset { items = []; nextPage = 0; hasMore = false }
-        loading = true; error = nil; staleFilters = false
+        loading = true; error = nil; staleFilters = false; needsBrowserVerification = false
         do {
             if sourceId == "mangadex" {
                 let result = try await online.source.search(query: query, page: nextPage, language: language, latest: latest)
@@ -136,6 +152,7 @@ struct SourceCatalogView: View {
             if identity == requestID, activeRequest == token {
                 self.error = AppError.describe(error); loading = false
                 staleFilters = error is SourceFilterSchemaChanged
+                needsBrowserVerification = (error as? SourceRequestFailure)?.reason == .browserVerification
                 DiagnosticsCenter.shared.recordFailure(L10n.string("Browse source"), error)
             }
         }

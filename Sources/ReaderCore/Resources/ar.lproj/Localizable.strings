@@ -1484,3 +1484,16 @@
 "Your library changed since this preview. Refresh the preview and confirm again." = "تغيرت مكتبتك منذ هذه المعاينة. حدّث المعاينة وأكّد مرة أخرى.";
 "Your manga links and reading progress stay saved. Pending updates require this account to sign in again." = "تبقى روابط المانجا وتقدم القراءة محفوظة. تتطلب التحديثات المعلقة تسجيل الدخول إلى هذا الحساب مجددًا.";
 "Your tracking session expired. Sign in again." = "انتهت صلاحية جلسة التتبع. سجّل الدخول مرة أخرى.";
+"Open in WebView" = "فتح في متصفح المصدر";
+"Reload" = "إعادة التحميل";
+"Clear site cookies" = "مسح ملفات ارتباط الموقع";
+"No previous extension version is available to roll back." = "لا توجد نسخة سابقة للإضافة متاحة للتراجع إليها.";
+"Rolled back extension to previous version" = "تم التراجع إلى النسخة السابقة للإضافة";
+"Roll back to version %@" = "التراجع إلى الإصدار %@";
+"Publisher signing fingerprint changed since the previous version. Verify carefully before trusting." = "تغيّرت بصمة توقيع الناشر مقارنة بالإصدار السابق. تحقّق بعناية قبل منح الثقة.";
+"Staged" = "مجهّزة";
+"Verified" = "تم التحقق";
+"Trusted" = "موثوقة";
+"Enabled" = "مفعّلة";
+"Failed" = "فشلت";
+"This source requires interactive browser verification. Open it in WebView to continue." = "يتطلب هذا المصدر تحققًا تفاعليًا عبر المتصفح. افتحه في عرض الويب للمتابعة.";

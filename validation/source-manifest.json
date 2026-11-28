@@ -61,8 +61,8 @@
   },
   {
     "path": "Sources/CSafeArchive/MSJNIBridge.c",
-    "bytes": 5259,
-    "sha256": "7c032f82c04ed32f6a023b6a39e2e081bb95adcde7d9040ffac1848438ea37b8"
+    "bytes": 5553,
+    "sha256": "ab24a6573e5ec58ca9d76c0abe7188b7fe2cfd564ba70f629d1fef1a0ca32ded"
   },
   {
     "path": "Sources/CSafeArchive/archive.c",
@@ -76,8 +76,8 @@
   },
   {
     "path": "Sources/CSafeArchive/include/MSJNIBridge.h",
-    "bytes": 4575,
-    "sha256": "2ec64d0b83c9c031adebcd8528d842aefda0852c7a682781b3605d189868adb4"
+    "bytes": 4733,
+    "sha256": "82e3c0b91bd05be62c2e0fabc7b492494bf0ddeefe33cd8598d4a2b5c36d9e55"
   },
   {
     "path": "Sources/ReaderCore/Archive.swift",
@@ -95,14 +95,19 @@
     "sha256": "6c2fbe7593edd95d011019ddc1718066a88b6cafc9dabfe8f0af4b96292b53dd"
   },
   {
+    "path": "Sources/ReaderCore/ExtensionCookieStore.swift",
+    "bytes": 5178,
+    "sha256": "6d6b514276eeca9c21c670226d9cfd384aa3eba04782e7ac6326728a24fd7e24"
+  },
+  {
     "path": "Sources/ReaderCore/ExtensionPackageManifest.swift",
     "bytes": 5536,
     "sha256": "30f0724b95003bfc3155c993ef279a102ab3830cd297108948fdb7ae6e15b248"
   },
   {
     "path": "Sources/ReaderCore/ExtensionRuntime.swift",
-    "bytes": 22799,
-    "sha256": "94c57ffc2b764a270f7c923c38d3097f0a3ddf18dc4299701e94f0a9148bbddb"
+    "bytes": 22891,
+    "sha256": "1820cd7f590fb8ea1c6019843dfd24fb92ad39bd583997fea84759aa59b7b7bb"
   },
   {
     "path": "Sources/ReaderCore/IndexedExtensionSource.swift",
@@ -136,8 +141,8 @@
   },
   {
     "path": "Sources/ReaderCore/NativeNetworkTransport.swift",
-    "bytes": 6817,
-    "sha256": "72592abd122217d71f169d64c26a2eed44bf613f48e4f0f8f96de0b3e1c5729c"
+    "bytes": 7380,
+    "sha256": "05452cf7fb11e5bab6965a9f6e159891a29eb71525c7348431a7b5d70d7c80f0"
   },
   {
     "path": "Sources/ReaderCore/OnlineModels.swift",
@@ -166,13 +171,13 @@
   },
   {
     "path": "Sources/ReaderCore/Resources/ar.lproj/Localizable.strings",
-    "bytes": 127008,
-    "sha256": "9c8d4f7e6793b705fae3bd4c17756b5b4d2449799c58d4760650ffb85dad5ef2"
+    "bytes": 128135,
+    "sha256": "a191c785459b288e30b092a204b580e8ed7e6d85d422141ee66f5877c9f1c003"
   },
   {
     "path": "Sources/ReaderCore/Resources/en.lproj/Localizable.strings",
-    "bytes": 101580,
-    "sha256": "db863e3b974ef7d7c153e4ff496c3b027f8a0692d1a66e6cefc1c4dd938d043f"
+    "bytes": 102453,
+    "sha256": "6ebe4ce320d10318ff31108413bd4abb69d038acf42cbde9d82046f3dcc66749"
   },
   {
     "path": "Sources/ReaderCore/SourceEngine.swift",
@@ -191,13 +196,13 @@
   },
   {
     "path": "Sources/ReaderCore/SourceRequestFailure.swift",
-    "bytes": 2928,
-    "sha256": "50213ae2d3845d674605fa23bb6e9df5820343e71f7a98128a0a6aa3838af8aa"
+    "bytes": 2940,
+    "sha256": "9d0464a569c45723af55b1776a914bf5593edb09afaa9e50091325e22cfd3746"
   },
   {
     "path": "Sources/ReaderCore/StagedExtensionStore.swift",
-    "bytes": 12548,
-    "sha256": "86e46486adfa12f3d78c52376362e3f851151c1eed443aa0c4c6c8055bbf529f"
+    "bytes": 17728,
+    "sha256": "34af0e7bfa27f39798454228954595357c4a3b7b3de2c0d6fc6f649a7bc23cc5"
   },
   {
     "path": "Sources/ReaderCore/TMBBackup.swift",
@@ -831,8 +836,8 @@
   },
   {
     "path": "iOS/MangaShelf/AppModel.swift",
-    "bytes": 25477,
-    "sha256": "f70c90c8f4d22b79583f3eb1d8a68e1ac317cacd67a002c4dbd91c7150634067"
+    "bytes": 27043,
+    "sha256": "d8bedee163e58fcdc716ecfc99ba66314e9e0221a8df06618ee65f3d1fe918a9"
   },
   {
     "path": "iOS/MangaShelf/AppPrivacy.swift",
@@ -881,8 +886,8 @@
   },
   {
     "path": "iOS/MangaShelf/ExtensionDetailsView.swift",
-    "bytes": 11865,
-    "sha256": "c9307a64e8b6626b1c21d43eee5f4592092937033430478d3bab882f1f424e02"
+    "bytes": 14583,
+    "sha256": "27caf5a39a3afed28d9a4e21010e593da0f7423b15e904e219085e433b2f0ed7"
   },
   {
     "path": "iOS/MangaShelf/HistoryView.swift",
@@ -921,8 +926,8 @@
   },
   {
     "path": "iOS/MangaShelf/MangaSeriesDetailView.swift",
-    "bytes": 24738,
-    "sha256": "4f1fba1847be547a7a007822ed5c29b464bf8b778fb4b525b4c9bb76639870c6"
+    "bytes": 25741,
+    "sha256": "4b84642ab60418857ff5b9979ac4123807c22f0b77931224ae3bc102cf231137"
   },
   {
     "path": "iOS/MangaShelf/MangaShelf-Bridging-Header.h",
@@ -1266,13 +1271,13 @@
   },
   {
     "path": "iOS/MangaShelf/Resources/ar.lproj/Localizable.strings",
-    "bytes": 127008,
-    "sha256": "9c8d4f7e6793b705fae3bd4c17756b5b4d2449799c58d4760650ffb85dad5ef2"
+    "bytes": 128135,
+    "sha256": "a191c785459b288e30b092a204b580e8ed7e6d85d422141ee66f5877c9f1c003"
   },
   {
     "path": "iOS/MangaShelf/Resources/en.lproj/Localizable.strings",
-    "bytes": 101580,
-    "sha256": "db863e3b974ef7d7c153e4ff496c3b027f8a0692d1a66e6cefc1c4dd938d043f"
+    "bytes": 102453,
+    "sha256": "6ebe4ce320d10318ff31108413bd4abb69d038acf42cbde9d82046f3dcc66749"
   },
   {
     "path": "iOS/MangaShelf/Resources/icomoon.ttf",
@@ -1326,8 +1331,13 @@
   },
   {
     "path": "iOS/MangaShelf/SourceViews.swift",
-    "bytes": 10404,
-    "sha256": "463bff9a8197df713298147526fd93351d767cdecee7a1358d89464a4442a3fa"
+    "bytes": 11445,
+    "sha256": "1dfc9c87052c36e068e1a19d6a12e00b72457cf068361d20d72f20fcffcae3c7"
+  },
+  {
+    "path": "iOS/MangaShelf/SourceWebViewSheet.swift",
+    "bytes": 6312,
+    "sha256": "434ef76bdab2d6bc1ad589a04b95aafa3f0dd83eca98b6916da5d499c46178e6"
   },
   {
     "path": "iOS/MangaShelf/SupportingSettingsViews.swift",
@@ -1361,8 +1371,8 @@
   },
   {
     "path": "iOS/MangaShelf.xcodeproj/project.pbxproj",
-    "bytes": 25762,
-    "sha256": "ebcf376b94dcc06ce087024ee8038c8967f74f4496d8f0c42ee9742cfa42e2f6"
+    "bytes": 26120,
+    "sha256": "c6fff78d0fd7c45274cc32a684d6a7b635bdde676651b4f54a463c7645f7b477"
   },
   {
     "path": "iOS/MangaShelf.xcodeproj/xcshareddata/xcschemes/MangaShelf.xcscheme",
@@ -1551,8 +1561,48 @@
   },
   {
     "path": "runtime-host/src/main/java/mangashelf/host/VerifiedExtensionClassLoader.java",
-    "bytes": 7972,
-    "sha256": "3848f91e3f1a6950d45b9858ded81f879921c1732a31b7a9593df0e17a07ad3f"
+    "bytes": 7979,
+    "sha256": "aa54423c8fb6c02641539b94e25aa78a67ba93e094162f300dc99d39ea7e0c12"
+  },
+  {
+    "path": "runtime-host/src/main/java/org/tachiyomi/NativeChannel.java",
+    "bytes": 277,
+    "sha256": "60da16731e9ebb91e3b65e3d59a83c7c47961a1661a72e8c0cb39ecbf239af5b"
+  },
+  {
+    "path": "runtime-host/src/main/java/org/tachiyomi/NativeNet.java",
+    "bytes": 263,
+    "sha256": "71e7c3319511adc57d906109a80c7f08fc6a995d63351653e7dd448833faafb3"
+  },
+  {
+    "path": "runtime-host/src/main/java/rx/Observable.java",
+    "bytes": 5640,
+    "sha256": "51fc05a9e1b4b36653d2ca47a9f2eb8617c2ea44e286a2c7d4cb54a09214491c"
+  },
+  {
+    "path": "runtime-host/src/main/java/rx/Single.java",
+    "bytes": 568,
+    "sha256": "4698718f8f3192d0148367702f249923c3fdcaef338019e05c27afa3c6d556ae"
+  },
+  {
+    "path": "runtime-host/src/main/java/rx/Subscriber.java",
+    "bytes": 341,
+    "sha256": "300d82a61b1ba3a3cf6b796868b1aa75c3bbd9fa8e30e08280bf66b2a95c20b4"
+  },
+  {
+    "path": "runtime-host/src/main/java/rx/functions/Action1.java",
+    "bytes": 96,
+    "sha256": "4d53c697bfee0faee3ace1aae82adaa9b1034b711701f77df6bd675a07d823f6"
+  },
+  {
+    "path": "runtime-host/src/main/java/rx/functions/Func1.java",
+    "bytes": 94,
+    "sha256": "97680896ebc94b94f3b551ddaefe619fd1f688a7137a9084843fa3ad9e55781a"
+  },
+  {
+    "path": "runtime-host/src/main/java/rx/schedulers/Schedulers.java",
+    "bytes": 370,
+    "sha256": "1768bcc8ad57d46258d7750c49a8781dd981bfec35eace9bd7774a20a2de7ddd"
   },
   {
     "path": "runtime-host/src/main/kotlin/android/net/Uri.kt",
@@ -1570,9 +1620,14 @@
     "sha256": "2d5194d8fc28273c3f124662750fb464193155fb5b8faa16e93a5dcbd546fdb4"
   },
   {
+    "path": "runtime-host/src/main/kotlin/eu/kanade/tachiyomi/network/NativeNetInterceptor.kt",
+    "bytes": 3474,
+    "sha256": "386b571740471952026a5efa3db83cf4815c5b4c07cc9609cd41f1b4ab9e6686"
+  },
+  {
     "path": "runtime-host/src/main/kotlin/eu/kanade/tachiyomi/network/NetworkHelper.kt",
-    "bytes": 4726,
-    "sha256": "52474ab14f99d5fbe054810c3ffd36ca974e5fb43a4354c7cc9a23a43f56a8b1"
+    "bytes": 4848,
+    "sha256": "3a3e9a7a49d14e19f70fa6f7f0850b8aedc77593d3ec2aa993f125903ee4be95"
   },
   {
     "path": "runtime-host/src/main/kotlin/eu/kanade/tachiyomi/network/OkHttpExtensions.kt",
@@ -1656,8 +1711,8 @@
   },
   {
     "path": "runtime-host/src/main/kotlin/eu/kanade/tachiyomi/source/online/HttpSource.kt",
-    "bytes": 3599,
-    "sha256": "98dd212e3958a7f72ffbd1a57d9cf1f6d89edee7a64e00946c43cf2f72dbcf0b"
+    "bytes": 5985,
+    "sha256": "b8ac53ea02a24e1d1c1fef3e2ad7fa6741ed548bf6830d62284fd47ac4fe0c86"
   },
   {
     "path": "runtime-host/src/main/kotlin/mangashelf/host/ExtensionExecutionContext.kt",
@@ -1666,13 +1721,13 @@
   },
   {
     "path": "runtime-host/src/main/kotlin/mangashelf/host/ExtensionLoader.kt",
-    "bytes": 3958,
-    "sha256": "c4c4dc577ea7baeea3eb909fed1a562049f0d579d751605768ece580625a4109"
+    "bytes": 3987,
+    "sha256": "86435d989b2a7bb71634c95cb38fa8ae719552a85aed029fe1087e9d53ec433e"
   },
   {
     "path": "runtime-host/src/main/kotlin/mangashelf/host/HostServices.kt",
-    "bytes": 3489,
-    "sha256": "05a5aa917979d73156fc76ac9ab1d4dda77d9fe6d181bf59fb47ce04017b1c45"
+    "bytes": 3567,
+    "sha256": "ecbb7bae77b2ef34f6b9ac772d92eb3efa17c9541f1f277c149abb6726dc2d76"
   },
   {
     "path": "runtime-host/src/main/kotlin/mangashelf/host/ImageTransferStore.kt",
@@ -1706,8 +1761,8 @@
   },
   {
     "path": "runtime-host/src/main/kotlin/mangashelf/host/SourceRuntime.kt",
-    "bytes": 10525,
-    "sha256": "c4088d01461d93e10911874aa61a1552571498a2aac1c292b464a67dc0a8d428"
+    "bytes": 10713,
+    "sha256": "23afef13f8f2cb3967a033f6334702fb4b3f629705a83627c8de57c5d63b0005"
   },
   {
     "path": "runtime-host/src/test/bootstrap/kotlin/mangashelf/host/BootstrapCheck.kt",
@@ -1931,8 +1986,8 @@
   },
   {
     "path": "runtime-native/MSJavaBridge.c",
-    "bytes": 4160,
-    "sha256": "2b61f467701605ce03b1dea799de2f45af0f6248a9fa97c0e603dfba4a363037"
+    "bytes": 7365,
+    "sha256": "91319c6f32890290af9fedb383513acf07f8dba9e8ef930df906f32cacd20215"
   },
   {
     "path": "runtime-native/MSJavaBridge.h",
@@ -1988,6 +2043,11 @@
     "path": "runtime-native/tests/BridgeFixture.java",
     "bytes": 1968,
     "sha256": "ecd977c91078c4c8d4202a8b183484abd7bc8301746c66e5cef82a3c4783e7f4"
+  },
+  {
+    "path": "runtime-native/tests/java_bridge_net_unit.c",
+    "bytes": 4650,
+    "sha256": "5c8e0014061233b5e61150630fdb5b01808a1059e70712a90d907109b46ca932"
   },
   {
     "path": "runtime-native/tests/java_bridge_test.c",
@@ -2708,6 +2768,11 @@
     "path": "scripts/test_ios_jvm_source.py",
     "bytes": 14144,
     "sha256": "90619c0eb6be509a63ff43d4417a8781c15554018bb45fdf65e3cccdfdce272b"
+  },
+  {
+    "path": "scripts/test_java_bridge_unit.py",
+    "bytes": 1187,
+    "sha256": "743eee61643a4aaab42dc9d2cbd4e1d4878d6a8ec6db8cb18109e2fad9867c17"
   },
   {
     "path": "scripts/test_native.py",

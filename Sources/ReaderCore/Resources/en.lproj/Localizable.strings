@@ -1484,3 +1484,16 @@
 "Your library changed since this preview. Refresh the preview and confirm again." = "Your library changed since this preview. Refresh the preview and confirm again.";
 "Your manga links and reading progress stay saved. Pending updates require this account to sign in again." = "Your manga links and reading progress stay saved. Pending updates require this account to sign in again.";
 "Your tracking session expired. Sign in again." = "Your tracking session expired. Sign in again.";
+"Open in WebView" = "Open in WebView";
+"Reload" = "Reload";
+"Clear site cookies" = "Clear site cookies";
+"No previous extension version is available to roll back." = "No previous extension version is available to roll back.";
+"Rolled back extension to previous version" = "Rolled back extension to previous version";
+"Roll back to version %@" = "Roll back to version %@";
+"Publisher signing fingerprint changed since the previous version. Verify carefully before trusting." = "Publisher signing fingerprint changed since the previous version. Verify carefully before trusting.";
+"Staged" = "Staged";
+"Verified" = "Verified";
+"Trusted" = "Trusted";
+"Enabled" = "Enabled";
+"Failed" = "Failed";
+"This source requires interactive browser verification. Open it in WebView to continue." = "This source requires interactive browser verification. Open it in WebView to continue.";

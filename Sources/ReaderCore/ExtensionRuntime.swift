@@ -179,10 +179,11 @@ public final class ExtensionRuntime: @unchecked Sendable {
     }
 
     public func configureHost(dataDirectory: URL, applicationID: String, versionName: String, versionCode: Int,
-                              userAgent: String, platformRelease: String) async throws {
+                              userAgent: String, platformRelease: String, useNativeNet: Bool = true) async throws {
         let request = try payload(["dataDirectory": dataDirectory.path, "applicationId": applicationID,
                                    "versionName": versionName, "versionCode": versionCode,
-                                   "userAgent": userAgent, "platformRelease": platformRelease])
+                                   "userAgent": userAgent, "platformRelease": platformRelease,
+                                   "useNativeNet": useNativeNet])
         let result = try await dispatchAsync(action: "configure", payload: request, checkAfterCompletion: false)
         try requireAcknowledgment(result, status: "configured")
         setImageDirectory(dataDirectory.appendingPathComponent("cache/image-transfers", isDirectory: true))

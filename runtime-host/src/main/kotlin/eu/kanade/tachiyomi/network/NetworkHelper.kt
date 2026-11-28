@@ -14,8 +14,8 @@ import okhttp3.Interceptor
 import okhttp3.OkHttpClient
 import okhttp3.Response
 
-/** JVM HTTP implementation. NativeNet/URLSession and iOS execution remain separate gates. */
-class NetworkHelper(context: Context) : AutoCloseable {
+/** JVM HTTP implementation supporting both NativeNet (URLSession on iOS) and direct OkHttp fallback. */
+class NetworkHelper(context: Context, val useNativeNet: Boolean = false) : AutoCloseable {
     private val executor = Executors.newCachedThreadPool { action ->
         Thread(null, action, "msl-http-worker", 0, false).apply {
             isDaemon = true
@@ -32,6 +32,7 @@ class NetworkHelper(context: Context) : AutoCloseable {
         .addInterceptor(UncaughtExceptionInterceptor())
         .addInterceptor(UserAgentInterceptor())
         .addInterceptor(CloudflareInterceptor())
+        .apply { if (useNativeNet) addInterceptor(NativeNetInterceptor()) }
         .build()
 
     /** Source-owned clones capture their loader without retaining it in the shared base client. */

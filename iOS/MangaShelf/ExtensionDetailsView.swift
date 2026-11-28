@@ -48,10 +48,29 @@ struct ExtensionDetailsView: View {
                     metric("JAR", label: L10n.string("Package format"))
                 }.padding(.vertical, 20).padding(.horizontal, 16)
                 if busy { ProgressView().padding(12) }
+                if let staged, let lastError = staged.lastError, !lastError.isEmpty {
+                    Text(lastError)
+                        .shelfFont(.subheadline)
+                        .foregroundStyle(ShelfStyle.secondary)
+                        .padding(14)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(ShelfStyle.surface, in: RoundedRectangle(cornerRadius: 12))
+                        .padding(.horizontal, 16)
+                        .padding(.bottom, 8)
+                        .accessibilityIdentifier("extension.last-error")
+                }
                 if let failure { Text(failure).shelfFont(.subheadline).foregroundStyle(ShelfStyle.secondary).padding(16).accessibilityIdentifier("extension.error") }
                 controls.padding(.horizontal, 16)
                 TachiDivider().padding(.top, 12)
                 if let staged {
+                    TachiSectionTitle(L10n.string("Status"))
+                    Text(lifecycleLabel(for: staged))
+                        .shelfFont(.subheadline)
+                        .foregroundStyle(ShelfStyle.secondary)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.horizontal, 18)
+                        .padding(.vertical, 6)
+                        .accessibilityIdentifier("extension.lifecycle")
                     TachiSectionTitle(L10n.string("Publisher"))
                     Text(staged.verification?.certificateSHA256 ?? L10n.string("Publisher trust is required to enable this extension."))
                         .font(.system(.caption, design: .monospaced)).textSelection(.enabled).foregroundStyle(ShelfStyle.secondary)
@@ -114,6 +133,16 @@ struct ExtensionDetailsView: View {
                             .accessibilityIdentifier("extension.update")
                     }
                 }.foregroundStyle(ShelfStyle.accent)
+                if let previous = staged.previousVersion {
+                    Button(L10n.format("Roll back to version %@", String(previous.versionCode))) {
+                        perform { try await model.rollbackExtension(packageName: packageName) }
+                    }
+                    .shelfFont(.subheadline)
+                    .foregroundStyle(ShelfStyle.secondary)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .overlay(Capsule().stroke(ShelfStyle.secondary.opacity(0.45), lineWidth: 1))
+                    .accessibilityIdentifier("extension.rollback")
+                }
             } else if let entry, entry.jarURL != nil {
                 Button(L10n.string("Download")) { download(entry) }.buttonStyle(ShelfPrimaryButtonStyle())
                     .accessibilityIdentifier("extension.download")
@@ -150,6 +179,13 @@ struct ExtensionDetailsView: View {
                 TachiSectionTitle(title)
                 Text(L10n.string("Compare this fingerprint with the publisher's published fingerprint before granting trust."))
                     .shelfFont(.subheadline).padding(18)
+                if let previousDigest = staged?.previousVersion?.verification?.certificateSHA256,
+                   previousDigest != proposed.verification.certificateSHA256 {
+                    Text(L10n.string("Publisher signing fingerprint changed since the previous version. Verify carefully before trusting."))
+                        .shelfFont(.subheadline)
+                        .foregroundStyle(ShelfStyle.accent)
+                        .padding(18)
+                }
                 Text(proposed.verification.certificateSHA256).font(.system(.caption, design: .monospaced)).textSelection(.enabled).padding(18)
                 ForEach(proposed.verification.sources, id: \.id) { source in
                     HStack { Text(source.name); Spacer(); Text(source.language).foregroundStyle(ShelfStyle.secondary) }.padding(18)
@@ -163,6 +199,17 @@ struct ExtensionDetailsView: View {
         }.tachiSheet()
     }
     private func download(_ entry: ExtensionRecord) { perform { pendingArtifact = try await model.prepareExtension(entry) } }
+    private func lifecycleLabel(for staged: StagedExtension) -> String {
+        switch staged.lifecycleState() {
+        case .downloaded: return L10n.string("Downloaded")
+        case .staged: return L10n.string("Staged")
+        case .verified: return L10n.string("Verified")
+        case .trusted: return L10n.string("Trusted")
+        case .enabled, .loaded: return L10n.string("Enabled")
+        case .disabled: return L10n.string("Disabled")
+        case .failed: return L10n.string("Failed")
+        }
+    }
     private func perform(_ operation: @escaping @MainActor () async throws -> Void) {
         guard !busy else { return }; busy = true; failure = nil
         Task { @MainActor in

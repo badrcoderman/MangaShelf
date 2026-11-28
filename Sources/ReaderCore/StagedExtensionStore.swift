@@ -41,6 +41,34 @@ public struct StagedRuntimeCandidate: Sendable {
     var identity: Identity { Identity(digest: digest, manifest: manifest, verification: verification) }
 }
 
+public enum ExtensionLifecycleState: String, Codable, Sendable, CaseIterable {
+    case downloaded
+    case staged
+    case verified
+    case trusted
+    case enabled
+    case loaded
+    case failed
+    case disabled
+}
+
+public struct PreviousStagedVersion: Codable, Equatable, Sendable {
+    public let versionCode: UInt64
+    public let digest: String
+    public let stagedAt: Date
+    public let isTrusted: Bool
+    public let verification: ExtensionVerification?
+
+    public init(versionCode: UInt64, digest: String, stagedAt: Date,
+                isTrusted: Bool, verification: ExtensionVerification?) {
+        self.versionCode = versionCode
+        self.digest = digest
+        self.stagedAt = stagedAt
+        self.isTrusted = isTrusted
+        self.verification = verification
+    }
+}
+
 public struct StagedExtension: Codable, Identifiable, Sendable {
     public var id: String { packageName }
     public let packageName: String
@@ -51,10 +79,13 @@ public struct StagedExtension: Codable, Identifiable, Sendable {
     public var isTrusted: Bool
     public var isActive: Bool
     public var verification: ExtensionVerification?
+    public var previousVersion: PreviousStagedVersion?
+    public var lastError: String?
 
     public init(packageName: String, versionCode: UInt64, digest: String,
                 stagedAt: Date, inspection: JARInspection,
-                isTrusted: Bool = false, isActive: Bool = false, verification: ExtensionVerification? = nil) {
+                isTrusted: Bool = false, isActive: Bool = false, verification: ExtensionVerification? = nil,
+                previousVersion: PreviousStagedVersion? = nil, lastError: String? = nil) {
         self.packageName = packageName
         self.versionCode = versionCode
         self.digest = digest
@@ -63,6 +94,19 @@ public struct StagedExtension: Codable, Identifiable, Sendable {
         self.isTrusted = isTrusted
         self.isActive = isActive
         self.verification = verification
+        self.previousVersion = previousVersion
+        self.lastError = lastError
+    }
+
+    public func lifecycleState(loadedPackages: Set<String> = []) -> ExtensionLifecycleState {
+        if lastError != nil { return .failed }
+        if isActive && isTrusted && verification != nil {
+            return loadedPackages.contains(packageName) ? .loaded : .enabled
+        }
+        if isTrusted && verification != nil { return .disabled }
+        if isTrusted { return .trusted }
+        if verification != nil { return .verified }
+        return .staged
     }
 
     public var displayName: String {
@@ -75,6 +119,7 @@ public struct StagedExtension: Codable, Identifiable, Sendable {
 
     enum CodingKeys: String, CodingKey {
         case packageName, versionCode, digest, stagedAt, inspection, isTrusted, isActive, verification
+        case previousVersion, lastError
     }
 
     public init(from decoder: Decoder) throws {
@@ -88,6 +133,23 @@ public struct StagedExtension: Codable, Identifiable, Sendable {
         isActive = try container.decodeIfPresent(Bool.self, forKey: .isActive) ?? false
         verification = try container.decodeIfPresent(ExtensionVerification.self, forKey: .verification)
         try verification?.validate()
+        previousVersion = try container.decodeIfPresent(PreviousStagedVersion.self, forKey: .previousVersion)
+        try previousVersion?.verification?.validate()
+        lastError = try container.decodeIfPresent(String.self, forKey: .lastError)
+    }
+
+    public func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(packageName, forKey: .packageName)
+        try container.encode(versionCode, forKey: .versionCode)
+        try container.encode(digest, forKey: .digest)
+        try container.encode(stagedAt, forKey: .stagedAt)
+        try container.encode(inspection, forKey: .inspection)
+        try container.encode(isTrusted, forKey: .isTrusted)
+        try container.encode(isActive, forKey: .isActive)
+        try container.encodeIfPresent(verification, forKey: .verification)
+        try container.encodeIfPresent(previousVersion, forKey: .previousVersion)
+        try container.encodeIfPresent(lastError, forKey: .lastError)
     }
 }
 
@@ -131,9 +193,22 @@ public actor StagedExtensionStore {
                 throw StagedExtensionError.invalidIdentity
             }
         }
+        let previous = records.first(where: { $0.id == packageName }).flatMap { existing -> PreviousStagedVersion? in
+            if existing.versionCode == versionCode && existing.digest == digest {
+                return existing.previousVersion
+            }
+            return PreviousStagedVersion(
+                versionCode: existing.versionCode,
+                digest: existing.digest,
+                stagedAt: existing.stagedAt,
+                isTrusted: existing.isTrusted,
+                verification: existing.verification
+            )
+        }
         let record = StagedExtension(packageName: packageName, versionCode: versionCode,
                                      digest: digest, stagedAt: Date(), inspection: inspection,
-                                     isTrusted: false, isActive: false)
+                                     isTrusted: false, isActive: false, verification: nil,
+                                     previousVersion: previous, lastError: nil)
         let candidate = records.filter { $0.id != packageName } + [record]
         guard candidate.count <= 10_000 else { throw StagedExtensionError.invalidIndex }
         // Blob first, atomic index last: failures never point the index at an incomplete JAR.
@@ -151,6 +226,7 @@ public actor StagedExtensionStore {
         try verification?.validate()
         item.isTrusted = trusted
         item.verification = trusted ? verification : nil
+        item.lastError = nil
         if !trusted { item.isActive = false }
         updated[idx] = item
         try commit(updated)
@@ -165,8 +241,51 @@ public actor StagedExtensionStore {
         }
         var item = updated[idx]
         item.isActive = active
+        if active { item.lastError = nil }
         updated[idx] = item
         try commit(updated)
+    }
+    public func setLastError(packageName: String, message: String?) throws {
+        guard let idx = records.firstIndex(where: { $0.id == packageName }) else {
+            throw StagedExtensionError.notFound
+        }
+        var updated = records
+        updated[idx].lastError = message
+        try commit(updated)
+    }
+    public func rollback(packageName: String) throws -> StagedExtension {
+        guard let idx = records.firstIndex(where: { $0.id == packageName }) else {
+            throw StagedExtensionError.notFound
+        }
+        let current = records[idx]
+        guard let previous = current.previousVersion else {
+            throw StagedExtensionError.noRollbackAvailable
+        }
+        let data = try LibraryStore.readBounded(blob(previous.digest), maximum: 64 * 1024 * 1024)
+        let digest = SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
+        guard digest == previous.digest else { throw StagedExtensionError.digestMismatch }
+        let inspection = try JARInspection.inspect(data)
+        if let manifest = inspection.extensionManifest {
+            guard manifest.packageName == packageName, manifest.versionCode == previous.versionCode else {
+                throw StagedExtensionError.invalidIdentity
+            }
+        }
+        let restored = StagedExtension(
+            packageName: packageName,
+            versionCode: previous.versionCode,
+            digest: previous.digest,
+            stagedAt: previous.stagedAt,
+            inspection: inspection,
+            isTrusted: previous.isTrusted,
+            isActive: false,
+            verification: previous.verification,
+            previousVersion: nil,
+            lastError: nil
+        )
+        var updated = records
+        updated[idx] = restored
+        try commit(updated)
+        return restored
     }
     public func remove(packageName: String) throws {
         let candidate = records.filter { $0.id != packageName }
@@ -233,5 +352,5 @@ public actor StagedExtensionStore {
 
 public enum StagedExtensionError: Error, Equatable {
     case invalidIndex, invalidIdentity, digestMismatch, downgrade, versionConflict, notFound, untrustedActivation, inactive
-    case invalidVerification, verificationRequired, conflictingSource
+    case invalidVerification, verificationRequired, conflictingSource, noRollbackAvailable
 }

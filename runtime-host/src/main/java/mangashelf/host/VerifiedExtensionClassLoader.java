@@ -26,7 +26,7 @@ import mangashelf.runtime.ExtensionArchiveVerifier.VerifiedEntry;
 public final class VerifiedExtensionClassLoader extends SecureClassLoader implements AutoCloseable {
     private static final List<String> HOST_PREFIXES = List.of(
             "java.", "javax.", "jdk.", "sun.", "com.sun.", "android.", "androidx.",
-            "kotlin.", "kotlinx.", "okhttp3.", "okio.", "mangashelf.",
+            "kotlin.", "kotlinx.", "okhttp3.", "okio.", "mangashelf.", "rx.",
             "org.jetbrains.annotations.", "org.tachiyomi.", "uy.kohesive.injekt.",
             "com.squareup.zstd.",
             "org.jsoup.", "org.brotli.", "org.jspecify.",

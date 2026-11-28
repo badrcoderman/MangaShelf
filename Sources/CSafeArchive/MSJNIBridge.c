@@ -149,3 +149,17 @@ void ms_bridge_invoke_channel(const char *topic, const char *payload) {
         fn(topic, payload);
     }
 }
+
+void ms_bridge_free_net_buffer(uint8_t *buf, size_t len) {
+    if (!buf) {
+        return;
+    }
+    pthread_mutex_lock(&g_bridge_lock);
+    ms_bridge_free_fn fn = g_free_fn;
+    pthread_mutex_unlock(&g_bridge_lock);
+    if (fn) {
+        fn(buf, len);
+    } else {
+        free(buf);
+    }
+}

@@ -17,6 +17,8 @@ enum AppError {
                 return L10n.string("Enable and trust this extension before using its sources.")
             case .digestMismatch, .invalidIdentity:
                 return L10n.string("The extension file changed or does not match its repository. Download it again.")
+            case .noRollbackAvailable:
+                return L10n.string("No previous extension version is available to roll back.")
             default: break
             }
         }
@@ -332,13 +334,39 @@ enum AppError {
         try await stagedStore.setActive(packageName: packageName, active: active)
         stagedExtensions = await stagedStore.snapshot()
         if active {
-            do { try await SourceEngineCoordinator.shared.ensureExtensionLoaded(packageName: packageName) }
-            catch {
+            do {
+                try await SourceEngineCoordinator.shared.ensureExtensionLoaded(packageName: packageName)
+                try? await stagedStore.setLastError(packageName: packageName, message: nil)
+                stagedExtensions = await stagedStore.snapshot()
+            } catch {
+                let described = AppError.describe(error)
+                try? await stagedStore.setLastError(packageName: packageName, message: described)
                 try? await stagedStore.setActive(packageName: packageName, active: false)
                 stagedExtensions = await stagedStore.snapshot()
                 throw error
             }
         } else { try await SourceEngineCoordinator.shared.unloadExtension(packageName: packageName) }
+    }
+    func rollbackExtension(packageName: String) async throws {
+        guard let stagedStore else { throw ReaderFailure(L10n.string("The extension store is not ready.")) }
+        try await SourceEngineCoordinator.shared.unloadExtension(packageName: packageName)
+        _ = try await stagedStore.rollback(packageName: packageName)
+        stagedExtensions = await stagedStore.snapshot()
+        DiagnosticsCenter.shared.record(L10n.string("Extensions"), L10n.string("Rolled back extension to previous version"))
+    }
+    func sourceHomeURL(sourceID: String) -> URL? {
+        if sourceID == "mangadex" { return URL(string: "https://mangadex.org") }
+        for repository in state.repositories {
+            for entry in repository.index.extensions {
+                if let text = entry.sources.first(where: { $0.id == sourceID })?.homeURL,
+                   let url = URL(string: text),
+                   ["http", "https"].contains(url.scheme?.lowercased() ?? ""),
+                   url.host != nil {
+                    return url
+                }
+            }
+        }
+        return nil
     }
     func stagedExtension(packageName: String) -> StagedExtension? {
         stagedExtensions.first { $0.packageName == packageName }

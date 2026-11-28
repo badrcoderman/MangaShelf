@@ -24,6 +24,7 @@ import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.put
@@ -96,10 +97,12 @@ object SourceRuntime {
         if (!directory.isAbsolute) fail("invalid_request")
         val versionCode = (request["versionCode"] as? JsonPrimitive)?.takeUnless { it.isString }?.intOrNull
             ?.takeIf { it >= 0 } ?: fail("invalid_request")
+        val useNativeNet = (request["useNativeNet"] as? JsonPrimitive)?.booleanOrNull ?: false
         val app = Application(directory, text(request, "applicationId", 512))
         try {
             HostServices.configure(app, text(request, "versionName", 128), versionCode,
-                text(request, "userAgent", 512), text(request, "platformRelease", 128))
+                text(request, "userAgent", 512), text(request, "platformRelease", 128),
+                useNativeNet = useNativeNet)
             try { state = State(app) }
             catch (failure: Throwable) {
                 try { HostServices.close() } catch (release: Throwable) { if (release !== failure) failure.addSuppressed(release) }

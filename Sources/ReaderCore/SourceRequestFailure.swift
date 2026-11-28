@@ -30,7 +30,7 @@ public struct SourceRequestFailure: LocalizedError, Sendable {
             if let httpStatus { return ReaderText.format("The source returned HTTP %@. Try again or check the source website.", String(httpStatus)) }
             return ReaderText.string("The source request failed. Try again.")
         case .browserVerification:
-            return ReaderText.string("This source requires browser verification, which MSL does not support yet.")
+            return ReaderText.string("This source requires interactive browser verification. Open it in WebView to continue.")
         case .tls:
             return ReaderText.string("The secure connection to this source failed.")
         case .timeout:
