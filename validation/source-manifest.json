@@ -16,8 +16,8 @@
   },
   {
     "path": ".github/workflows/ios.yml",
-    "bytes": 5655,
-    "sha256": "37ad3ddf32b0a4cd5b16a4b29c4ff78a3edacb2b9ca6da1c8cf6d9442d8e2bb8"
+    "bytes": 5762,
+    "sha256": "fd061639320c0ac11277a72d8af8b47af1d3bc6b1637d3cccee7c61154ddd910"
   },
   {
     "path": ".github/workflows/ui-snapshots.yml",
@@ -36,18 +36,18 @@
   },
   {
     "path": "AGENT.md",
-    "bytes": 13381,
-    "sha256": "3d02eebf6df0df5b6cf81189fdd5a8d24e0822403679e513beb20b9db6831536"
+    "bytes": 13917,
+    "sha256": "f259e14ccabe66ad2d0bdbca59ab988e0c3fce7b2f1a83a12ac6c4f6af824f8b"
   },
   {
     "path": "CHANGELOG.md",
-    "bytes": 51498,
-    "sha256": "7ff424232f0f7836592e7653a5355b6aa76da834889d8a7b52d8f01023be29f1"
+    "bytes": 54161,
+    "sha256": "e2fcaba10ab95f916005ace7150984289c7f0b990d9b2c87919fdb20d27bd6d0"
   },
   {
     "path": "DEPENDENCIES.json",
-    "bytes": 501,
-    "sha256": "18d8889766135327fe2ea6fffb224dea92983b455b482a38e87f25c878d3bbab"
+    "bytes": 1047,
+    "sha256": "1316d7cfa7f6af4f9c20f71ffc0c0b150ab6498e962026f5513c5022bf89b524"
   },
   {
     "path": "Package.swift",
@@ -171,8 +171,8 @@
   },
   {
     "path": "Sources/ReaderCore/RemoteServerSources.swift",
-    "bytes": 20960,
-    "sha256": "5fe98c9ae7f7aa9b76acac45feff6cd32c0c48fab80491bc7de0130cf511a3ab"
+    "bytes": 21239,
+    "sha256": "2a21556cb8cfcc350d3b4d891047ba19f1adfddbcbebe2cf5289964ad07bddfe"
   },
   {
     "path": "Sources/ReaderCore/RepositoryClient.swift",
@@ -276,8 +276,8 @@
   },
   {
     "path": "TODO.md",
-    "bytes": 60210,
-    "sha256": "fb804cf288f5b6c948e7c24893d2ed3cf09e8a4b0d81bc93c62b3a99a4562fdc"
+    "bytes": 62370,
+    "sha256": "4f4d79760724fdcbe1d8bb87ece0683f06001b6bc485112d099bb7b902c7854c"
   },
   {
     "path": "Tests/ReaderCoreTests/ChapterCacheIdentityTests.swift",
@@ -290,6 +290,11 @@
     "sha256": "8495d95821bf210b63ce6baa26e3ddd3be28a847724e9499b75a468ee23df11b"
   },
   {
+    "path": "Tests/ReaderCoreTests/EPUBAndLocalFolderTests.swift",
+    "bytes": 3833,
+    "sha256": "8cc5adff4b4d999ca3ec829eb79a236970ee8c426cdee3584f706e3589db416a"
+  },
+  {
     "path": "Tests/ReaderCoreTests/ExtensionContentIdentityTests.swift",
     "bytes": 6720,
     "sha256": "1da80c42c0963ea67c1135f73fa4db458fb2c784e4c315765bc72fc068e0a253"
@@ -298,6 +303,11 @@
     "path": "Tests/ReaderCoreTests/ExtensionEngineTests.swift",
     "bytes": 17310,
     "sha256": "d33e34e91b5eabbcb59ae5fe925cb09e5b888daa9901ed8a0c8672f00ece9f4f"
+  },
+  {
+    "path": "Tests/ReaderCoreTests/ExtensionLifecycleAndCookieTests.swift",
+    "bytes": 5156,
+    "sha256": "74982156280409f20d2dc12326ec6bb00f487deae838f3685d9461f2e2c4cf71"
   },
   {
     "path": "Tests/ReaderCoreTests/ExtensionManifestTests.swift",
@@ -365,6 +375,11 @@
     "sha256": "2cb55a3f2a0eba4036b7af64b47da42b709deafd60e0421e71c1f7d993245cc8"
   },
   {
+    "path": "Tests/ReaderCoreTests/MihonBackupTests.swift",
+    "bytes": 4658,
+    "sha256": "e2f715ce30425ffeb7a59560b0237858412eadce815566e79bc08f5215ecbed5"
+  },
+  {
     "path": "Tests/ReaderCoreTests/NativeBridgeTests.swift",
     "bytes": 11024,
     "sha256": "7426e10b022619395e8fce1bd652657dfa644acaa105a6d08c026ae985f2a321"
@@ -425,6 +440,11 @@
     "sha256": "e686afba062bfe6ec468e6edb1a022993ec51bd2e572e834d2ce0ff9858d9440"
   },
   {
+    "path": "Tests/ReaderCoreTests/SourceMigrationAndServersTests.swift",
+    "bytes": 6617,
+    "sha256": "faa953bdc9777052307f3f9ec11028aab8ea470e4ba2332fb38838013a5ea083"
+  },
+  {
     "path": "Tests/ReaderCoreTests/SourcePreferenceProtocolTests.swift",
     "bytes": 6226,
     "sha256": "bf52605c58e90dd5e9e403f6185aadb2e95280c9ac255a17ce2ba7c51df3aef4"
@@ -455,6 +475,11 @@
     "sha256": "8ce768211835c8b2da53d109f74e60a40e49bed2b9c78f250cc4e84550e8d81c"
   },
   {
+    "path": "Tests/ReaderCoreTests/TranslationCacheTests.swift",
+    "bytes": 2716,
+    "sha256": "b3e828f0f420d24aa64f1a589e4729f6edd9d7cf15b8ef60d4460c82e8532d37"
+  },
+  {
     "path": "Tests/ReaderCoreTests/UnifiedBackupTests.swift",
     "bytes": 24149,
     "sha256": "999d14228a586265123c4aa0637eff05d7b7c9c9f8e1c188d38b8402d2aaa710"
@@ -466,8 +491,8 @@
   },
   {
     "path": "docs/ARCHITECTURE-AR.md",
-    "bytes": 5361,
-    "sha256": "de8436f7c0ac7b19b1fcc4f2dc00adce713161752111ed743fcc9cd3769dcfb5"
+    "bytes": 6330,
+    "sha256": "8d5451b13eb9ecde2a8a50cbf5019e40aa84c09a827c0ef633c5b5bc019c2037"
   },
   {
     "path": "docs/BUILD-0.2-AR.md",
@@ -481,8 +506,8 @@
   },
   {
     "path": "docs/BUILD-STAGES-AR.md",
-    "bytes": 7294,
-    "sha256": "dbcbb673aec7df0615a2d1697fad84a413a75035823c9925401ff582c4fd3ada"
+    "bytes": 8481,
+    "sha256": "a7c554d0f5ba72a6f8cf8d500ca99ee4bbd1f40f47fff006ce77f5c4cb07e97c"
   },
   {
     "path": "docs/CODING-STYLE-AR.md",
@@ -521,8 +546,8 @@
   },
   {
     "path": "docs/FEATURES-AR.md",
-    "bytes": 16510,
-    "sha256": "e5672af1a9b7b019d4a3f59341067d183eee9fcdc874b6935eb57a8ee6cb7978"
+    "bytes": 17230,
+    "sha256": "550c1da9bccb730aafafbf9719c5105567d3d51f14eeff45f88f52947e32c6b7"
   },
   {
     "path": "docs/HANDOFF-AR.md",
@@ -721,8 +746,8 @@
   },
   {
     "path": "docs/STATUS-AR.md",
-    "bytes": 9154,
-    "sha256": "4a220f9ead20d5d613bcd67a42a2359bdd27c931c8ff4650d6a15a90e7975cc7"
+    "bytes": 10778,
+    "sha256": "73c9347ad781d99de58875fc14095e7f157ed913c57ed842113b8084a207d889"
   },
   {
     "path": "docs/TACHIMANGA-5.1-APPEARANCE-AR.md",
@@ -2803,6 +2828,11 @@
     "path": "scripts/test_bridge.py",
     "bytes": 3468,
     "sha256": "47200290b3770d90f817538cb9fec0f96447da30f48514ebdea65d442a2ba847"
+  },
+  {
+    "path": "scripts/test_epub_and_tachibk_wire.py",
+    "bytes": 6716,
+    "sha256": "c17e855bf958b58b0ccc6d9a12a4925623e8d2d5240c3710ae07327577a516ee"
   },
   {
     "path": "scripts/test_extension_runner.py",

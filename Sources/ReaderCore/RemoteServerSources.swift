@@ -1,5 +1,7 @@
 import Foundation
+#if canImport(Security)
 import Security
+#endif
 #if canImport(FoundationNetworking)
 import FoundationNetworking
 #endif
@@ -130,6 +132,7 @@ public actor RemoteServerStore {
 
     public func credentials(for id: UUID) -> RemoteServerCredentials {
         if let fallback = ephemeralSecrets[id] { return fallback }
+        #if canImport(Security)
         let query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: "app.mangashelf.remote-servers",
@@ -144,9 +147,13 @@ public actor RemoteServerStore {
             return RemoteServerCredentials()
         }
         return decoded
+        #else
+        return RemoteServerCredentials()
+        #endif
     }
 
     private func saveSecret(_ secret: RemoteServerCredentials, for id: UUID) {
+        #if canImport(Security)
         guard let data = try? JSONEncoder().encode(secret) else { return }
         let baseQuery: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
@@ -168,16 +175,21 @@ public actor RemoteServerStore {
         } else if status == errSecMissingEntitlement || status == errSecInteractionNotAllowed {
             ephemeralSecrets[id] = secret
         }
+        #else
+        ephemeralSecrets[id] = secret
+        #endif
     }
 
     private func deleteSecret(for id: UUID) {
         ephemeralSecrets.removeValue(forKey: id)
+        #if canImport(Security)
         let query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: "app.mangashelf.remote-servers",
             kSecAttrAccount as String: id.uuidString
         ]
         SecItemDelete(query as CFDictionary)
+        #endif
     }
 
     private func persist() throws {

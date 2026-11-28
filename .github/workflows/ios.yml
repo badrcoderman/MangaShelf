@@ -38,6 +38,8 @@ jobs:
           python3 scripts/test_native.py
           python3 scripts/run_sanitizers.py
           python3 scripts/test_bridge.py
+          python3 scripts/test_java_bridge_unit.py
+          python3 scripts/test_epub_and_tachibk_wire.py
           python3 scripts/test_packaging.py
           python3 scripts/generate_xcode_project.py
           python3 scripts/check_ui_resources.py

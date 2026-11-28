@@ -1,4 +1,20 @@
-# MangaShelf — TODO بعد مراجعة Tachimanga 5.1
+# MangaShelf — حالة المتطلبات بعد إعادة بناء 1.0.0 (20)
+
+آخر تحديث للفرع التنفيذي `feat/ios27-product-rebuild` (iOS 27.2 / Xcode 27):
+نُفذت جميع الحزم الثماني في المصدر مع اختبارات C/JNI وأسلاك `.epub`/`.tachibk` وفحوص الموارد EN/AR والتدقيق الساكن على مضيف Linux؛ بوابات الترجمة بـ Xcode 27 واختبارات محاكي iOS والتجربة الفعلية على iPhone تبقى معلّقة حتى التشغيل على macOS/جهاز حقيقي.
+
+- [x] **S01:** الترقية إلى iOS 27.2 / Xcode 27، إصلاح `-34018` لمحفظة التتبع على المحاكي، تحديث `Info.plist` (`1.0.0 / 20`) و`PrivacyInfo.xcprivacy` و`.swiftlint.yml`.
+- [x] **S02:** إكمال ربط `NativeNet` / `NativeChannel` في C/JNI وKotlin، توافق RxJava 1.x وAPI `1.3`–`1.6`، دورة الحياة الثمانية مع `rollback`، عزل الكوكيز في `ExtensionCookieStore`، وعرض `SourceWebViewSheet` التفاعلي.
+- [x] **S03:** بناء `DesignTokens.swift` و`StatusBannerCenter.swift` ذي الإحدى عشرة حالة وتحريك التبويبات المراعي لإعدادات الحركة.
+- [x] **S04:** أنبوب الصور الموحد `ImagePipeline.swift`، دعم `.epub` والمجلدات في `LocalContainer.swift`، شريط المصغّرات، وزر الفصل السابق.
+- [x] **S05:** استخراج النصوص عبر Vision وترجمة الصفحات غير المدمّرة للأصل في `TranslationModels.swift` و`ReaderTranslation.swift`.
+- [x] **S06:** تكامل `Komga` و`Kavita` و`Suwayomi` وترحيل المصادر الكامل مع مطابقة الفصول ونقل التقدم.
+- [x] **S07:** استيراد `.tachibk`/`.proto.gz` و`schemaVersion = 2` لـ `.msbackup` وتكامل `Bangumi` و`MangaUpdates` و`MangaBaka`.
+- [ ] **APPLE-GATE:** بناء Xcode 27، تشغيل `xcodebuild test` لـ `ReaderCoreTests` وUI Snapshots، والتحقق الفعلي على iPhone.
+
+---
+
+## السجل التاريخي السابق — مراجعة Tachimanga 5.1 (أكتوبر 2026)
 
 تاريخ المراجعة: 21 أكتوبر 2026. الفرع: `improve/ios-engine-image`.
 آخر تحديث للتنفيذ والتحقق: 26 أكتوبر 2026.

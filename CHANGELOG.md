@@ -1,5 +1,16 @@
 # سجل تغييرات MangaShelf
 
+## إعادة بناء 1.0.0 (20) — iOS 27.2 / Xcode 27 واستكمال ميزات القارئ والامتدادات
+
+- ترقية هدف النشر إلى iOS 27.2 (`Xcode 27`، مع خيار `allow_ios26_fallback` المؤقت في CI)، وتحديث `Package.swift` إلى Swift tools `6.0` (وضع لغة 5)، وإكمال `PrivacyInfo.xcprivacy` و`.swiftlint.yml`، وإصلاح فشل `-34018` لمفتاح Keychain على المحاكي في `TrackingKeychain`.
+- ربط `NativeNet` و`NativeChannel` بين `MSJNIBridge.c` و`MSJavaBridge.c` ومكتبة المضيف (`NativeNetInterceptor.kt`)، مع طبقة توافق `rx.*` (RxJava 1.x)، ودعم إصدارات واجهة الإضافات `1.3`–`1.6`، وعزل ملفات الارتباط حسب المضيف عبر `ExtensionCookieStore`، وتتبع حالات الإضافة الثماني والتراجع (`rollback`)، ونافذة `SourceWebViewSheet` التفاعلية اليدوية.
+- توحيد واجهة التصميم عبر `DesignTokens.swift`، وإضافة نظام الإشعارات غير المعطّل ذي الإحدى عشرة حالة (`StatusBannerCenter.swift`) مع رصد انقطاع الشبكة وإعلانات VoiceOver وتنقلات تراعي تقليل الحركة.
+- توحيد أنبوب الصور (`ImagePipeline.swift`) لاستبدال `AsyncImage`، ودعم حاويات `EPUB` والمجلدات المحلية (`LocalContainer.swift`)، وإضافة شريط المصغّرات في القارئ وزر الفصل السابق.
+- إضافة طبقة OCR وترجمة الصفحات المعتمدة على الخصوصية (`TranslationModels.swift` و`ReaderTranslation.swift`) عبر Vision على الجهاز و`TranslationSession` مع خيار خادم HTTPS مخصص بإذن صريح وكاش SHA-256.
+- دعم خوادم `Komga` و`Kavita` و`Suwayomi` (`RemoteServerSources.swift` و`RemoteServerViews.swift`) وترحيل المصادر الكامل مع معاينة تطابق الفصول ونقل التقدم (`SourceMigration.swift` و`MigrationView.swift`).
+- دعم استيراد نسخ Mihon (`.tachibk` / `.proto.gz`) عبر `MihonBackup.swift`، وترقية `schemaVersion = 2` لملفات `.msbackup` مع حفظ التوافق العكسي للنسخ القديمة، وإضافة محوّلات التتبع لـ `Bangumi` و`MangaUpdates` و`MangaBaka`.
+- ملاحظة التحقق: نجحت اختبارات C وJNI والموارد والأسلاك والتدقيق على Linux؛ بناء `xcodebuild` واللقطات واختبارات Swift والتشغيل على iPhone تتطلب macOS / Xcode 27.
+
 ## MATCH-04..06 — 0.6.0 (15) قيد التحقق
 
 - قارئ مشترك للمحلي والمصادر: الصفحتان والقص والموضع النسبي ومناطق اللمس والتمرير التلقائي والأدوات وإعدادات العنوان، مع تسجيل وقت فعلي يحترم الخصوصية.

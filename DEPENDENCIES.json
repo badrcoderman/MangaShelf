@@ -1,11 +1,31 @@
 {
   "project": "MangaShelf",
-  "stage": "0.1 source checkpoint",
-  "vendored_third_party_code": [],
+  "stage": "1.0.0 (build 20) — iOS 27.2 rebuild",
+  "vendored_third_party_code": [
+    "Source-built OpenJDK Zero JVM interpreter artifacts (CI fetched via ios-jvm workflow)",
+    "Source-built libzstd native codec"
+  ],
   "copied_ipa_payloads": [],
   "remote_swift_packages": [],
-  "system_dependencies": ["Swift standard library", "Foundation", "SwiftUI", "UIKit", "ImageIO", "UniformTypeIdentifiers", "zlib"],
-  "jvm_runtime": null,
-  "jvm_status": "not integrated",
-  "source_policy": "Review, pin and build every future runtime dependency from its documented source; no binary payload reuse from the analyzed IPA."
+  "system_dependencies": [
+    "Swift standard library",
+    "Foundation",
+    "SwiftUI",
+    "UIKit",
+    "ImageIO",
+    "UniformTypeIdentifiers",
+    "Vision",
+    "NaturalLanguage",
+    "Translation",
+    "WebKit",
+    "Security",
+    "LocalAuthentication",
+    "CryptoKit",
+    "Network",
+    "SQLite3",
+    "zlib"
+  ],
+  "jvm_runtime": "OpenJDK Zero interpreter + clean-room runtime-host + NativeNet/NativeChannel C/JNI bridge",
+  "jvm_status": "source-built interpreter + NativeNet/NativeChannel JNI bridge wired and C-verified on host; requires Xcode 27 / physical iPhone verification",
+  "source_policy": "Review, pin, and build every runtime dependency from documented source; zero binary payload reuse from analyzed IPAs."
 }

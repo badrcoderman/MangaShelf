@@ -10,11 +10,11 @@
 
 ## الفصل بين المكونات
 
-- `Sources/CSafeArchive`: قارئ حاويات وحقول ثنائية فقط. لا كتابة ملفات ولا تحميل مكتبات ولا تنفيذ bytecode.
-- `Sources/ReaderCore`: نماذج المكتبة والمستودعات، استخراج صفحات، حفظ ذري، تحقق من مدخلات النسخ الاحتياطية.
-- `iOS/MangaShelf`: واجهة SwiftUI، ImageIO، منتقي الملفات، URLSession وإدارة حالة العرض.
-- `Tests`: بيانات اصطناعية واختبارات؛ ليست موارد التطبيق.
-- `scripts`: أدوات البناء والتحقق وتوليد مشروع Xcode.
+- `Sources/CSafeArchive`: قارئ حاويات ZIP/EPUB وضغط GZIP وحقول Protobuf محدود الحجم فقط. لا كتابة ملفات ولا تحميل مكتبات ولا تنفيذ bytecode.
+- `Sources/ReaderCore`: نماذج المكتبة والمستودعات، حاويات `.cbz`/`.epub`/المجلدات (`LocalContainer`)، النسخ الموحد واستيراد Mihon (`.tachibk`)، إدارة الثقة والتراجع (`StagedExtensionStore`)، عزل الكوكيز (`ExtensionCookieStore`)، خوادم `Komga`/`Kavita`/`Suwayomi` (`RemoteServerSources`)، محرك الترحيل (`SourceMigration`)، نماذج وكاش الترجمة (`TranslationModels`)، ومحوّلات التتبع الخمسة (`TrackingAPI`).
+- `iOS/MangaShelf`: واجهة SwiftUI المعتمدة على `DesignTokens` و`StatusBannerCenter`، أنبوب `ImagePipeline`، القارئ المشترك مع شريط المصغّرات ومناطق اللمس، نافذة `SourceWebViewSheet`، طبقة `ReaderTranslation`، وواجهات `RemoteServerViews` و`MigrationView`.
+- `runtime-native` و`runtime-host`: جسر `NativeNet` و`NativeChannel` عبر JNI وKotlin وطبقة RxJava 1.x مستقلة (`rx.*`)؛ ربط C/JNI مختبر على المضيف، وتشغيل VM الفعلي على iOS يتطلب بناء Xcode 27 وتجربة iPhone.
+- `Tests` و`scripts`: اختبارات Swift في `Tests/ReaderCoreTests` واختبارات C/Python (`test_native.py`, `test_java_bridge_unit.py`, `test_epub_and_tachibk_wire.py`, `test_packaging.py`, `check_ui_resources.py`, `audit_project.py`).
 
 ## قواعد مصدر الكود
 

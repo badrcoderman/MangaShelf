@@ -20,17 +20,13 @@ The reports are evidence and constraints, not permission to make claims they do 
 
 ## 1. Exact checkpoint
 
-- Capture time: `2026-09-15T11:29:28.028951+00:00`
+- Branch: `feat/ios27-product-rebuild` (rebuilt from `improve/ios-engine-image` commit `729ab0b`, app version `1.0.0`, build `20`)
 - Local repository: `MangaShelf/`
-- Branch: `phase-one-integration`
-- Local HEAD: `28543080fb5fa67286d30d9c1a59df3c64e424c7`
 - Remote: `https://github.com/badrcoderman/MangaShelf.git`
-- The branch is the continuation branch `phase-one-integration`; inspect `git status`, `git log`, and `git remote -v` before any work.
-- The checkout is currently a local source tree. Do not assume the remote contains every local commit or file.
-- Xcode and Swift are not available in this Linux execution environment. A successful Python/C check is not a Swift or iPhone build.
-- The current minimum deployment target in the Xcode project is iOS 26.0. Do not silently lower it. Do not use APIs that require 26.1 without an availability guard.
+- Target OS & toolchain: `iOS 27.2` (`IPHONEOS_DEPLOYMENT_TARGET = 27.2`), `Xcode 27` (`SWIFT_VERSION = 5.0` under Swift tools `6.0`), with explicit CI fallback toggle `allow_ios26_fallback` (`iOS 26.x`). Do not silently lower the deployment target.
+- The Linux workspace (Fedora 38) cannot run `swift`, `javac`, or `xcodebuild`. A passing C/JNI/Python/resource verification check is NOT a substitute for Xcode compilation or physical iPhone verification; always distinguish host `PASS` from `BLOCKED — missing Xcode` / `BLOCKED — missing device`.
 
-The last local commits are the implementation checkpoint for the native runtime probe, bounded JAR inspection/staging, NativeNet transport, extracted UI resources, and UI overflow fixes. They do not prove that a real extension runs on iPhone.
+The current branch completes the application architecture across extension runtime wiring, UI/UX feedback & image caching, EPUB/folder local containers, privacy-first OCR/page translation overlays, Komga/Kavita/Suwayomi remote servers, source migration, `.tachibk` Mihon backup import, and Bangumi/MangaUpdates/MangaBaka tracker adapters. Physical device testing with Xcode 27 remains required to sign and verify runtime behavior on iPhone.
 
 ## 2. Product and UI contract
 
@@ -92,23 +88,19 @@ The most useful confirmed contracts are documented in `02-Repositories-JAR/jvm/p
 
 ### Present
 
-- SwiftUI shell for Library, Updates, Browse, History, More, details, settings, local reader, online-reader models, and English/Arabic catalogs.
-- C archive and Protobuf core with 34 native tests and sanitizer runs for synthetic inputs.
-- Local CBZ/ZIP image import, natural page ordering, progress/bookmarks, RTL/LTR reader modes, webtoon foundation, categories, local history, JSON export/merge, and bounded storage.
-- Repository index parser for the documented fields, legacy JSON handling, bounded downloads, atomic persistence, and staged extension storage by SHA-256.
-- `NativeNetworkContract.swift` and `NativeNetworkTransport.swift` with bounded HTTPS transport, cancellation, redirect policy, cookie policy, host-change credential removal, and response limits.
-- `runtime-native/MSJavaRuntime.c` and host probe that exercise VM lifecycle/error recovery on the host only.
-- Extracted UI resources/fonts and custom overflow panel source changes.
+- SwiftUI shell for Library, Updates, Browse (Sources, Extensions, Source Migration), History, More, Details, Settings, Shared Reader, and complete EN/AR localization catalogs (1523 keys).
+- Unified `DesignTokens.swift`, Reduce Motion / Low Power Mode aware transitions, and 11-state `StatusBannerCenter.swift` with `NWPathMonitor` offline detection and VoiceOver announcements.
+- Unified `ImagePipeline.swift` (ImageIO downsampling, memory-warning eviction, bounded disk cache, request deduplication) replacing `AsyncImage` and ad-hoc cover caches.
+- C archive, gzip, and Protobuf core (`CSafeArchive`) with 35 native tests, EPUB/`.tachibk` C/Python wire tests, and sanitizer runs.
+- Local `.cbz`/`.zip`/`.epub` (`EPUBContainer`) and image folder (`LocalFolderContainer`) import, thumbnail scrubber strip, 2D tap zones, and Previous/Next chapter controls.
+- Privacy-first Vision OCR (`VNRecognizeTextRequest`), `NLLanguageRecognizer`, iOS 18+ `TranslationSession` bridge, explicit consent-gated custom HTTPS endpoint, SHA-256 `TranslationCacheStore`, and non-destructive `PageTranslationOverlayView`.
+- Extension runtime wiring: `NativeNet` & `NativeChannel` JNI registration in `MSJavaBridge.c`, `NativeNetInterceptor.kt`, clean-room `rx.*` RxJava 1.x compatibility layer, `1.3`–`1.6` API support, `ExtensionCookieStore` partitioned cookie isolation, `StagedExtensionStore` 8-state lifecycle & rollback (`previousVersion`, `lastError`), and interactive user-driven `SourceWebViewSheet`.
+- Self-hosted media server integration (`RemoteServerSources` + `RemoteServerViews`) for Komga, Kavita, and Suwayomi; real source migration (`SourceMigration` + `MigrationView`); `.tachibk`/`.proto.gz` Mihon backup import (`MihonBackup`), `.msbackup` `schemaVersion = 2`, and `Bangumi` / `MangaUpdates` / `MangaBaka` tracker adapters in addition to `AniList` and `MyAnimeList`.
 
-### Not complete
+### Verification boundaries
 
-- No verified JVM/Android compatibility layer for ARM64 iOS.
-- No real JAR extension execution on iPhone. Index reading and JAR inspection are not extension support.
-- NativeNet is not yet connected to a proven iOS JVM/JNI runtime or NativeChannel implementation.
-- No end-to-end repository → extension → search → details → chapters → pages flow on a real iPhone.
-- EPUB, image folders, multi-select/library filters, full downloads/background execution, source migration, Tachiyomi/Mihon/Tachimanga backup compatibility, cloud sync, tracking services, OCR/translation, and the developer menu remain incomplete.
-- The current Linux workspace cannot compile Swift/Xcode or produce a signed device IPA. Do not report a build or installation until it is run on macOS/Xcode and the result is inspected.
-- Documentation contains historical notes about successful CI runs; verify the actual workflow and commit before relying on them.
+- Host Linux environment verified C/JNI, wire format, packaging, project generation, localization parity (EN/AR), and clean-room audits.
+- Swift compilation (`xcodebuild`), `XCTest` execution on iOS Simulator, Xcode 27 / iOS 27.2 SDK checks, and physical iPhone JAR extension execution remain `BLOCKED` here due to missing macOS/Xcode/iPhone hardware.
 
 ## 6. Required continuation order
 
