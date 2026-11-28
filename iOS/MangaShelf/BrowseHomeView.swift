@@ -74,17 +74,25 @@ struct SourceBadge: View {
     var iconURL: String? = nil
     var local = false
     var size: CGFloat = 40
+    @State private var badgeImage: UIImage?
     var body: some View {
         Group {
-            if let iconURL, let url = URL(string: iconURL) {
-                AsyncImage(url: url) { phase in
-                    if let image = phase.image { image.resizable().scaledToFit() }
-                    else { fallback }
-                }
-            } else { fallback }
-        }.frame(width: size, height: size).background(local ? Color.white : ShelfStyle.card,
-            in: RoundedRectangle(cornerRadius: 4)).clipShape(RoundedRectangle(cornerRadius: 4))
-            .accessibilityHidden(true)
+            if let badgeImage {
+                Image(uiImage: badgeImage).resizable().scaledToFit()
+            } else {
+                fallback
+            }
+        }
+        .frame(width: size, height: size)
+        .background(local ? Color.white : ShelfStyle.card, in: RoundedRectangle(cornerRadius: 4))
+        .clipShape(RoundedRectangle(cornerRadius: 4))
+        .accessibilityHidden(true)
+        .task(id: iconURL ?? "") {
+            badgeImage = nil
+            guard let iconURL, !iconURL.isEmpty else { return }
+            let targetPixels = max(64, Int(size * 3))
+            badgeImage = try? await ImagePipeline.shared.image(url: iconURL, maxPixelDimension: targetPixels)
+        }
     }
     private var fallback: some View {
         TachiIcon(symbol: local ? "book.fill" : "puzzlepiece.extension.fill", size: size * 0.68)

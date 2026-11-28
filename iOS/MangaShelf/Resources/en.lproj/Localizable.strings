@@ -1506,3 +1506,10 @@
 "Offline mode" = "Offline mode";
 "Downloaded books and saved chapters remain available." = "Downloaded books and saved chapters remain available.";
 "Dismiss" = "Dismiss";
+"Thumbnails" = "Thumbnails";
+"Previous chapter" = "Previous chapter";
+"Could not read the selected folder." = "Could not read the selected folder.";
+"The folder exceeds 256 MB." = "The folder exceeds 256 MB.";
+"No supported page images were found in the folder." = "No supported page images were found in the folder.";
+"Local folder" = "Local folder";
+"Could not download the image." = "Could not download the image.";

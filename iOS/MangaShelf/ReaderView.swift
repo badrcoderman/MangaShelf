@@ -133,7 +133,17 @@ struct ReaderView: View {
             Color.black.opacity(min(0.75, max(0, settings.dimming))).allowsHitTesting(false).ignoresSafeArea()
             if controls {
                 ReaderChrome(title: model.book(bookID)?.title ?? L10n.string("Reader"), page: page, pageCount: pageCount,
-                             direction: settings.direction, onClose: { dismiss() }, onJump: jump) {
+                             direction: settings.direction,
+                             thumbnailProvider: { index in
+                                 guard let session else { return nil }
+                                 return try? await ImagePipeline.shared.decodedImage(
+                                     key: "\(bookID.uuidString):thumb:\(index)",
+                                     maxPixelDimension: 180
+                                 ) {
+                                     try await session.pageData(at: index)
+                                 }
+                             },
+                             onClose: { dismiss() }, onJump: jump) {
                     tool("Reader settings", symbol: "gearshape.fill") { settingsOpen = true }
                     tool("Rotation", symbol: "rotate.right") { cycleRotation() }
                     if settings.mode == .webtoon {

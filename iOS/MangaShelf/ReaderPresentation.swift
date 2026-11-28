@@ -558,10 +558,12 @@ struct ReaderChrome<Tools: View>: View {
     let pageCount: Int
     let direction: ReadingDirection
     var closeIdentifier = "reader.close"
+    var thumbnailProvider: ((Int) async -> UIImage?)? = nil
     let onClose: () -> Void
     let onJump: (Int) -> Void
     @ViewBuilder var tools: () -> Tools
     @Environment(\.accessibilityReduceTransparency) private var opaque
+    @State private var showThumbnails = false
     var body: some View {
         VStack(spacing: 0) {
             HStack(spacing: 8) {
@@ -582,6 +584,16 @@ struct ReaderChrome<Tools: View>: View {
                 .background(Color.black.opacity(opaque ? 1 : 0.65).ignoresSafeArea(edges: .top))
             Spacer()
             if pageCount > 0 {
+                if showThumbnails, let thumbnailProvider {
+                    ReaderThumbnailStrip(
+                        page: page,
+                        pageCount: pageCount,
+                        direction: direction,
+                        provider: thumbnailProvider,
+                        onJump: onJump
+                    )
+                    .padding(.bottom, 8)
+                }
                 HStack(spacing: 8) {
                     TachiButton(L10n.string("Previous"), systemImage: direction == .rightToLeft ? "forward.end.fill" : "backward.end.fill") { onJump(max(0, page - 1)) }
                         .labelStyle(.iconOnly).frame(width: 44, height: 44).disabled(page == 0)
@@ -594,6 +606,14 @@ struct ReaderChrome<Tools: View>: View {
                     }.padding(.horizontal, 14).frame(minHeight: 48)
                         .background(Color.black.opacity(opaque ? 1 : 0.75), in: Capsule())
                         .environment(\.layoutDirection, direction == .rightToLeft ? .rightToLeft : .leftToRight)
+                    if thumbnailProvider != nil {
+                        TachiButton(L10n.string("Thumbnails"), systemImage: showThumbnails ? "rectangle.grid.1x2.fill" : "square.grid.2x2") {
+                            showThumbnails.toggle()
+                        }
+                        .labelStyle(.iconOnly)
+                        .frame(width: 40, height: 44)
+                        .accessibilityIdentifier("reader.thumbnails.toggle")
+                    }
                     TachiButton(L10n.string("Next"), systemImage: direction == .rightToLeft ? "backward.end.fill" : "forward.end.fill") { onJump(min(pageCount - 1, page + 1)) }
                         .labelStyle(.iconOnly).frame(width: 44, height: 44).disabled(page == pageCount - 1)
                 }.environment(\.layoutDirection, .leftToRight).padding(.horizontal, 4).padding(.bottom, 8)
@@ -601,6 +621,79 @@ struct ReaderChrome<Tools: View>: View {
             HStack(spacing: 4, content: tools).frame(maxWidth: .infinity).padding(.vertical, 10)
                 .background(Color.black.opacity(opaque ? 1 : 0.65).ignoresSafeArea(edges: .bottom))
         }.foregroundStyle(.white.opacity(0.9)).tint(ShelfStyle.accent)
+    }
+}
+
+private struct ReaderThumbnailStrip: View {
+    let page: Int
+    let pageCount: Int
+    let direction: ReadingDirection
+    let provider: (Int) async -> UIImage?
+    let onJump: (Int) -> Void
+
+    var body: some View {
+        ScrollViewReader { proxy in
+            ScrollView(.horizontal, showsIndicators: false) {
+                LazyHStack(spacing: 8) {
+                    ForEach(0..<pageCount, id: \.self) { index in
+                        ReaderThumbnailCell(index: index, isSelected: index == page, provider: provider)
+                            .id(index)
+                            .onTapGesture { onJump(index) }
+                    }
+                }
+                .padding(.horizontal, 12)
+            }
+            .frame(height: 86)
+            .padding(.vertical, 6)
+            .background(Color.black.opacity(0.75))
+            .environment(\.layoutDirection, direction == .rightToLeft ? .rightToLeft : .leftToRight)
+            .onAppear { proxy.scrollTo(page, anchor: .center) }
+            .onChange(of: page) { _, target in
+                withAnimation(.easeInOut(duration: 0.2)) {
+                    proxy.scrollTo(target, anchor: .center)
+                }
+            }
+        }
+        .accessibilityIdentifier("reader.thumbnails.strip")
+    }
+}
+
+private struct ReaderThumbnailCell: View {
+    let index: Int
+    let isSelected: Bool
+    let provider: (Int) async -> UIImage?
+    @State private var image: UIImage?
+
+    var body: some View {
+        ZStack(alignment: .bottom) {
+            RoundedRectangle(cornerRadius: 6)
+                .fill(Color.white.opacity(0.08))
+            if let image {
+                Image(uiImage: image)
+                    .resizable()
+                    .scaledToFill()
+            } else {
+                ProgressView()
+                    .scaleEffect(0.7)
+                    .tint(.white.opacity(0.7))
+            }
+            Text("\(index + 1)")
+                .font(.caption2.monospacedDigit())
+                .foregroundStyle(.white)
+                .padding(.horizontal, 5)
+                .padding(.vertical, 1)
+                .background(Color.black.opacity(0.72), in: Capsule())
+                .padding(3)
+        }
+        .frame(width: 52, height: 76)
+        .clipShape(RoundedRectangle(cornerRadius: 6))
+        .overlay(
+            RoundedRectangle(cornerRadius: 6)
+                .stroke(isSelected ? ShelfStyle.accent : Color.white.opacity(0.25), lineWidth: isSelected ? 2.5 : 1)
+        )
+        .task(id: index) {
+            image = await provider(index)
+        }
     }
 }
 

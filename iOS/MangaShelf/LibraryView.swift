@@ -327,7 +327,7 @@ struct LibraryView: View {
                 }
             }
         }
-        .fileImporter(isPresented: $importing, allowedContentTypes: [.zip, UTType(filenameExtension: "cbz") ?? .data], allowsMultipleSelection: true) { result in
+        .fileImporter(isPresented: $importing, allowedContentTypes: [.zip, .folder, UTType(filenameExtension: "cbz") ?? .data, UTType(filenameExtension: "epub") ?? .data], allowsMultipleSelection: true) { result in
             switch result {
             case .success(let urls): Task { await model.importFiles(urls) }
             case .failure(let error): model.errorMessage = L10n.string("Could not open the selected files."); DiagnosticsCenter.shared.recordFailure(L10n.string("Import files"), error)

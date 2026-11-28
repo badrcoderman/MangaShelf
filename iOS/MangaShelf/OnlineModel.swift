@@ -516,18 +516,11 @@ struct LibraryUpdateSummary: Codable {
 
 actor NetworkImageCache {
     static let shared = NetworkImageCache()
-    private let cache = NSCache<NSString, UIImage>()
-    private var revision = UUID()
-    init() { cache.totalCostLimit = 64 * 1024 * 1024; cache.countLimit = 120 }
-    func clear() { revision = UUID(); cache.removeAllObjects() }
+    func clear() {
+        Task { await ImagePipeline.shared.clearAll() }
+    }
     func image(_ url: String) async throws -> UIImage {
-        if let existing = cache.object(forKey: url as NSString) { return existing }
-        let startedRevision = revision
-        let data = try await SecureHTTP().get(url)
-        try Task.checkCancellation()
-        let image = try ImageDecoder.thumbnail(data, maximumDimension: 700)
-        if revision == startedRevision { cache.setObject(image, forKey: url as NSString, cost: Int(image.size.width * image.size.height * 4)) }
-        return image
+        try await ImagePipeline.shared.image(url: url, maxPixelDimension: 720)
     }
 }
 

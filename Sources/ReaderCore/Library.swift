@@ -445,12 +445,22 @@ public actor LibraryStore {
         return result
     }
     public func importComic(from url: URL) throws -> LibraryBook {
-        let data = try Self.readBounded(url, maximum: ComicArchive.maximumArchiveBytes)
-        let pages = try ComicArchive.pages(in: data)
-        let rawTitle = url.deletingPathExtension().lastPathComponent.trimmingCharacters(in: .whitespacesAndNewlines)
-        let book = LibraryBook(title: String((rawTitle.isEmpty ? ReaderText.string("Local book") : rawTitle).prefix(512)), pageCount: pages.count)
+        let bookData: Data
+        let pagesCount: Int
+        let fallbackTitle: String
+        if url.hasDirectoryPath {
+            let packaged = try LocalFolderContainer.packageCBZ(from: url)
+            bookData = packaged.data
+            pagesCount = packaged.pageCount
+            fallbackTitle = packaged.title
+        } else {
+            bookData = try Self.readBounded(url, maximum: ComicArchive.maximumArchiveBytes)
+            pagesCount = try ComicArchive.pages(in: bookData).count
+            fallbackTitle = url.deletingPathExtension().lastPathComponent.trimmingCharacters(in: .whitespacesAndNewlines)
+        }
+        let book = LibraryBook(title: String((fallbackTitle.isEmpty ? ReaderText.string("Local book") : fallbackTitle).prefix(512)), pageCount: pagesCount)
         let destination = bookURL(book)
-        try data.write(to: destination, options: .atomic)
+        try bookData.write(to: destination, options: .atomic)
         var candidate = state; candidate.books.insert(book, at: 0)
         do { try commit(candidate) }
         catch {

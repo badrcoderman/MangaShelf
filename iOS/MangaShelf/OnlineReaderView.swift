@@ -35,6 +35,10 @@ struct OnlineReaderView: View {
         guard let i = siblings.firstIndex(where: { $0.id == chapter.id }), i > 0 else { return nil }
         return siblings[i - 1]
     }
+    private var previous: MangaChapter? {
+        guard let i = siblings.firstIndex(where: { $0.id == chapter.id }), i + 1 < siblings.count else { return nil }
+        return siblings[i + 1]
+    }
     private var sourceURL: URL? {
         guard let value = chapter.externalURL ?? chapter.sourceURL, let url = URL(string: value),
               ["https", "http"].contains(url.scheme?.lowercased() ?? "") else { return nil }
@@ -65,6 +69,15 @@ struct OnlineReaderView: View {
                 ReaderChrome(title: saved?.series.title ?? L10n.string("Reader"), subtitle: chapter.localizedTitle,
                              sourceURL: sourceURL, page: page, pageCount: pages?.urls.count ?? 0,
                              direction: settings.direction, closeIdentifier: "online.reader.close",
+                             thumbnailProvider: { index in
+                                 guard let pages else { return nil }
+                                 return try? await ImagePipeline.shared.decodedImage(
+                                     key: "\(chapter.id):thumb:\(index)",
+                                     maxPixelDimension: 180
+                                 ) {
+                                     try await online.imageData(chapter: chapter, pages: pages, index: index)
+                                 }
+                             },
                              onClose: { dismiss() }, onJump: jump) {
                     tool("Reader settings", symbol: "gearshape.fill") { settingsOpen = true }
                     tool("Chapters", symbol: "list.bullet") { chapterListOpen = true }
@@ -81,8 +94,23 @@ struct OnlineReaderView: View {
                         .disabled(extracting || position?.page != page)
                     tool("Download chapter", symbol: "arrow.down.circle") { Task { await online.enqueue([chapter]) } }
                 }
-                if let next, let pages, page == pages.urls.count - 1 {
-                    VStack { Spacer(); Button(L10n.string("Next chapter")) { changeChapter(next) }.buttonStyle(.borderedProminent).padding(.bottom, 130) }
+                if let pages, (previous != nil && page == 0) || (next != nil && page == pages.urls.count - 1) {
+                    VStack {
+                        Spacer()
+                        HStack(spacing: 12) {
+                            if let previous, page == 0 {
+                                Button(L10n.string("Previous chapter")) { changeChapter(previous) }
+                                    .buttonStyle(.bordered)
+                                    .accessibilityIdentifier("online.reader.previous-chapter")
+                            }
+                            if let next, page == pages.urls.count - 1 {
+                                Button(L10n.string("Next chapter")) { changeChapter(next) }
+                                    .buttonStyle(.borderedProminent)
+                                    .accessibilityIdentifier("online.reader.next-chapter")
+                            }
+                        }
+                        .padding(.bottom, 130)
+                    }
                 }
             } else if settings.showPageNumber, let pages { ReaderPageBadge(page: page, count: pages.urls.count) }
         }

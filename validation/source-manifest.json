@@ -81,8 +81,8 @@
   },
   {
     "path": "Sources/ReaderCore/Archive.swift",
-    "bytes": 5631,
-    "sha256": "1510d71339e21bb005c64e8127b298065c8048653cafac32b1e08bb5b47d504c"
+    "bytes": 5734,
+    "sha256": "7f840267b183f97338466e4481d7fb4694cb24a1724a55ab303fc58ea937aa01"
   },
   {
     "path": "Sources/ReaderCore/DownloadPolicy.swift",
@@ -121,8 +121,13 @@
   },
   {
     "path": "Sources/ReaderCore/Library.swift",
-    "bytes": 38940,
-    "sha256": "5c80814c506ac96e61d0aae06d684cd30dad5d27a8f3208f9a1ae2f4bdbed808"
+    "bytes": 39325,
+    "sha256": "7ced870c49498c4f68ab06a057d396a9c4f2d8127886fd9e36126a204ac8fc33"
+  },
+  {
+    "path": "Sources/ReaderCore/LocalContainer.swift",
+    "bytes": 18864,
+    "sha256": "46e1b2286c366e99b6e136f44d3152894f25a6e252a4f830ca645fa504eddfc4"
   },
   {
     "path": "Sources/ReaderCore/MangaDexSource.swift",
@@ -171,13 +176,13 @@
   },
   {
     "path": "Sources/ReaderCore/Resources/ar.lproj/Localizable.strings",
-    "bytes": 128770,
-    "sha256": "6b6c71e7270277b037bc9018a8789ecfb92b8af9ac431abf2e79ea365faccbdb"
+    "bytes": 129288,
+    "sha256": "12ce79416240bd8b753f2ee8aec071acda09df93a0d133be2b2fe26cb3a93cf1"
   },
   {
     "path": "Sources/ReaderCore/Resources/en.lproj/Localizable.strings",
-    "bytes": 102934,
-    "sha256": "4f3474352a4dc333d82148356dfb2b63039793d1671c21350533fb9084eeb72e"
+    "bytes": 103353,
+    "sha256": "5e04117633cbcfafc8a3e2a0a84f840dd5588a03fadfc148cebbda141816cbab"
   },
   {
     "path": "Sources/ReaderCore/SourceEngine.swift",
@@ -861,8 +866,8 @@
   },
   {
     "path": "iOS/MangaShelf/BrowseHomeView.swift",
-    "bytes": 19080,
-    "sha256": "f0dfbb3974b03ce8d3f4834fb6dc3b1138ad06626bc43429e5ba0849a523f555"
+    "bytes": 19318,
+    "sha256": "192ab3afd868ba3cd30528b34de61288a1fcd05dadb2f61837cd2bde2fb19eae"
   },
   {
     "path": "iOS/MangaShelf/BrowseView.swift",
@@ -900,9 +905,14 @@
     "sha256": "e0fe6f7f815b17c1f2152d383255a8d89dc8b1300f8774dbad46751efcd271b4"
   },
   {
+    "path": "iOS/MangaShelf/ImagePipeline.swift",
+    "bytes": 8912,
+    "sha256": "75ea0320ab21a16b5a5c6d29a671067daeec4760bbebfa28b2d0e15f56e2783a"
+  },
+  {
     "path": "iOS/MangaShelf/Info.plist",
-    "bytes": 3536,
-    "sha256": "36aa6bb13ea491f66a5a3574ce0c06a46ca7667e302687170d7880f712855777"
+    "bytes": 4053,
+    "sha256": "3104e937f67ff0657786aa2402def919ef09f146d652fe4518891370e2b8240b"
   },
   {
     "path": "iOS/MangaShelf/InterfacePreferences.swift",
@@ -921,8 +931,8 @@
   },
   {
     "path": "iOS/MangaShelf/LibraryView.swift",
-    "bytes": 58971,
-    "sha256": "fbd16043d952e25558b8c7c3b9d76644e96ad8b3c25a3065393a9ca63821f1c3"
+    "bytes": 59024,
+    "sha256": "dad6b632795304cb1c7a3b6a53ebfb3d2f152f97a8257fc54a8ddef3fd23ba76"
   },
   {
     "path": "iOS/MangaShelf/Localization.swift",
@@ -956,13 +966,13 @@
   },
   {
     "path": "iOS/MangaShelf/OnlineModel.swift",
-    "bytes": 32664,
-    "sha256": "693fc21598466c3e2498d9b6fc64a9bc8de08eff17843f1ab1add0d2c891090f"
+    "bytes": 32140,
+    "sha256": "e3d6baddaa74532c0f7b39da404425805c2e995e4427791c615f38ea47077211"
   },
   {
     "path": "iOS/MangaShelf/OnlineReaderView.swift",
-    "bytes": 11349,
-    "sha256": "b0e98f906bde7ac8b53199f75739b639244d20fc0a48cf295c9cb05f300e4987"
+    "bytes": 12893,
+    "sha256": "538588a9320f588a45323a4b9ec81df2e72b96a9f983a23247267b80d2a8bd89"
   },
   {
     "path": "iOS/MangaShelf/PrivacyInfo.xcprivacy",
@@ -976,8 +986,8 @@
   },
   {
     "path": "iOS/MangaShelf/ReaderPresentation.swift",
-    "bytes": 37307,
-    "sha256": "56bc80699cf60188544e893d864de1485d8d21332298335a81f6e8f58521c1ae"
+    "bytes": 40865,
+    "sha256": "376aa23afeaaf7e4c66543f47d484890de5c7e64ab1cc4253a7b5a3c2e3e9462"
   },
   {
     "path": "iOS/MangaShelf/ReaderSettingsViews.swift",
@@ -986,8 +996,8 @@
   },
   {
     "path": "iOS/MangaShelf/ReaderView.swift",
-    "bytes": 16629,
-    "sha256": "4c2457f7bc7d8c2dd2ef32c8981fb626cd9e271ca4cab6caa986833815740cd5"
+    "bytes": 17194,
+    "sha256": "3fda6f8c2102638a73b636c2e8c9d20b97d1b6c0363b2d1c374ccc50a440d7a8"
   },
   {
     "path": "iOS/MangaShelf/ReadingInsightsView.swift",
@@ -1276,13 +1286,13 @@
   },
   {
     "path": "iOS/MangaShelf/Resources/ar.lproj/Localizable.strings",
-    "bytes": 128770,
-    "sha256": "6b6c71e7270277b037bc9018a8789ecfb92b8af9ac431abf2e79ea365faccbdb"
+    "bytes": 129288,
+    "sha256": "12ce79416240bd8b753f2ee8aec071acda09df93a0d133be2b2fe26cb3a93cf1"
   },
   {
     "path": "iOS/MangaShelf/Resources/en.lproj/Localizable.strings",
-    "bytes": 102934,
-    "sha256": "4f3474352a4dc333d82148356dfb2b63039793d1671c21350533fb9084eeb72e"
+    "bytes": 103353,
+    "sha256": "5e04117633cbcfafc8a3e2a0a84f840dd5588a03fadfc148cebbda141816cbab"
   },
   {
     "path": "iOS/MangaShelf/Resources/icomoon.ttf",
@@ -1381,8 +1391,8 @@
   },
   {
     "path": "iOS/MangaShelf.xcodeproj/project.pbxproj",
-    "bytes": 26830,
-    "sha256": "bfa13a83120dafc9645d3e383a566c8d21103b4a10ef92035e76fe9390319f6f"
+    "bytes": 27183,
+    "sha256": "9a60ad0fcfcbfa1dbdcc8f4dcbf4859cdf9f903a61c9e0ffa601b61da76919b8"
   },
   {
     "path": "iOS/MangaShelf.xcodeproj/xcshareddata/xcschemes/MangaShelf.xcscheme",

@@ -36,6 +36,9 @@ public enum ComicArchive {
     }
     public static func pages(in data: Data) throws -> [ArchivePage] {
         guard data.count <= maximumArchiveBytes else { throw ReaderFailure(ReaderText.string("The file exceeds 256 MB.")) }
+        if EPUBContainer.isEPUB(data) {
+            return try EPUBContainer.pages(in: data)
+        }
         return try data.withUnsafeBytes { buffer in
             var archive = ms_zip()
             try check(ms_zip_open(buffer.bindMemory(to: UInt8.self).baseAddress, buffer.count, limits, &archive))

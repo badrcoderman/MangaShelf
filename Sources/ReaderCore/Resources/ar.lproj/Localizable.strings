@@ -1506,3 +1506,10 @@
 "Offline mode" = "وضع عدم الاتصال";
 "Downloaded books and saved chapters remain available." = "تظل الكتب المحمّلة والفصول المحفوظة متاحة.";
 "Dismiss" = "إغلاق";
+"Thumbnails" = "المصغّرات";
+"Previous chapter" = "الفصل السابق";
+"Could not read the selected folder." = "تعذر قراءة المجلد المحدد.";
+"The folder exceeds 256 MB." = "يتجاوز المجلد حد ٢٥٦ ميجابايت.";
+"No supported page images were found in the folder." = "لم يتم العثور على صور صفحات مدعومة داخل المجلد.";
+"Local folder" = "مجلد محلي";
+"Could not download the image." = "تعذر تنزيل الصورة.";
