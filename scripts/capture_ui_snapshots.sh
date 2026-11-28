@@ -79,6 +79,7 @@ selected=$(python3 - <<'PY'
 import os
 from pathlib import Path
 import subprocess
+allow_26 = os.environ.get("ALLOW_IOS26_FALLBACK", "0") == "1"
 candidates = []
 for app in Path("/Applications").glob("Xcode*.app"):
     developer = str(app / "Contents/Developer")
@@ -87,10 +88,10 @@ for app in Path("/Applications").glob("Xcode*.app"):
     if result.returncode != 0:
         continue
     version = tuple(int(part) for part in result.stdout.strip().split("."))
-    if version[0] == 26:
+    if version[0] >= 27 or (allow_26 and version[0] == 26):
         candidates.append((version, developer))
 if not candidates:
-    raise SystemExit("No installed Xcode has the iOS 26 simulator SDK.")
+    raise SystemExit("No installed Xcode has the iOS 27.2 simulator SDK (or pass ALLOW_IOS26_FALLBACK=1).")
 print(max(candidates)[1])
 PY
 )
@@ -110,7 +111,10 @@ available = json.loads((output / "simulators-before.json").read_text())
 sdk = subprocess.check_output(["xcrun", "--sdk", "iphonesimulator", "--show-sdk-version"], text=True).strip()
 sdk_version = tuple(int(part) for part in sdk.split("."))
 runtimes = [runtime for runtime in available["runtimes"]
-            if runtime.get("isAvailable") and runtime["identifier"].startswith("com.apple.CoreSimulator.SimRuntime.iOS-26-")
+            if runtime.get("isAvailable") and (
+                runtime["identifier"].startswith("com.apple.CoreSimulator.SimRuntime.iOS-27-")
+                or runtime["identifier"].startswith("com.apple.CoreSimulator.SimRuntime.iOS-26-")
+            )
             and tuple(int(part) for part in runtime["version"].split(".")[:2]) <= sdk_version[:2]]
 if not runtimes:
     raise SystemExit("No available iOS 26 simulator runtime is installed.")

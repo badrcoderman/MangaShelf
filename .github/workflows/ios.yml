@@ -17,30 +17,63 @@ on:
         required: false
         default: false
         type: boolean
+      allow_ios26_fallback:
+        description: Allow Xcode 26 SDK fallback if Xcode 27 / iOS 27.2 SDK is not yet installed on runner
+        required: false
+        default: false
+        type: boolean
 permissions:
   contents: read
   actions: read
 jobs:
-  build:
-    runs-on: macos-15
-    timeout-minutes: 25
+  native-and-static-checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Toolchain
+      - name: Run C native, JNI bridge, resource & clean-room audit checks
+        run: |
+          python3 scripts/test_native.py
+          python3 scripts/run_sanitizers.py
+          python3 scripts/test_bridge.py
+          python3 scripts/test_packaging.py
+          python3 scripts/generate_xcode_project.py
+          python3 scripts/check_ui_resources.py
+          python3 scripts/audit_project.py
+
+  build:
+    needs: native-and-static-checks
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Toolchain (Xcode 27 / iOS 27.2 SDK)
+        env:
+          ALLOW_IOS26_FALLBACK: ${{ inputs.allow_ios26_fallback }}
         run: |
           SELECTED=""
-          for APP in /Applications/Xcode*.app; do
-            DEVELOPER_PATH="$APP/Contents/Developer"
-            SDK_VERSION=$(DEVELOPER_DIR="$DEVELOPER_PATH" xcrun --sdk iphoneos --show-sdk-version 2>/dev/null) || continue
-            if [ "${SDK_VERSION%%.*}" -ge 26 ]; then
-              SELECTED="$DEVELOPER_PATH"
+          for MIN_MAJOR in 27 26; do
+            if [ "$MIN_MAJOR" -eq 26 ] && [ "$ALLOW_IOS26_FALLBACK" != "true" ]; then
+              continue
+            fi
+            for APP in /Applications/Xcode*.app; do
+              DEVELOPER_PATH="$APP/Contents/Developer"
+              SDK_VERSION=$(DEVELOPER_DIR="$DEVELOPER_PATH" xcrun --sdk iphoneos --show-sdk-version 2>/dev/null) || continue
+              if [ "${SDK_VERSION%%.*}" -ge "$MIN_MAJOR" ]; then
+                SELECTED="$DEVELOPER_PATH"
+                break
+              fi
+            done
+            if [ -n "$SELECTED" ]; then
               break
             fi
           done
           if [ -z "$SELECTED" ]; then
-            echo "::error::No installed Xcode supports iOS 26."
+            echo "::error::BLOCKED — missing Xcode 27 (iOS 27.2 SDK). Set allow_ios26_fallback=true only for transitional verification."
             exit 1
           fi
           export DEVELOPER_DIR="$SELECTED"
@@ -48,9 +81,13 @@ jobs:
           xcodebuild -version
           swift --version
           SDK_VERSION=$(xcrun --sdk iphoneos --show-sdk-version)
-          if [ "${SDK_VERSION%%.*}" -lt 26 ]; then
-            echo "::error::MangaShelf requires Xcode with iOS 26 SDK or newer."
-            exit 1
+          echo "SDK_VERSION=$SDK_VERSION" >> "$GITHUB_ENV"
+      - name: SwiftLint strict check
+        run: |
+          if command -v swiftlint >/dev/null 2>&1; then
+            swiftlint lint --strict
+          else
+            echo "::warning::swiftlint not installed on runner"
           fi
       - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
         if: inputs.embedded_engine

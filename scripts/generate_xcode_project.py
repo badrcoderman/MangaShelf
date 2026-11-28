@@ -53,7 +53,7 @@ sources=add("sources","PBXSourcesBuildPhase",buildActionMask="2147483647",files=
 frameworks=add("frameworks","PBXFrameworksBuildPhase",buildActionMask="2147483647",files=[framework],runOnlyForDeploymentPostprocessing="0")
 privacy_build=add("privacy-build","PBXBuildFile",fileRef=privacy)
 resources=add("resources","PBXResourcesBuildPhase",buildActionMask="2147483647",files=[privacy_build]+resource_builds,runOnlyForDeploymentPostprocessing="0")
-base={"SDKROOT":"iphoneos","IPHONEOS_DEPLOYMENT_TARGET":"26.0","SWIFT_VERSION":"5.0","CLANG_ENABLE_MODULES":"YES",
+base={"SDKROOT":"iphoneos","IPHONEOS_DEPLOYMENT_TARGET":"27.2","SWIFT_VERSION":"5.0","CLANG_ENABLE_MODULES":"YES",
       "CLANG_ENABLE_OBJC_ARC":"YES","ENABLE_USER_SCRIPT_SANDBOXING":"YES","GCC_C_LANGUAGE_STANDARD":"c11"}
 target_settings={"PRODUCT_BUNDLE_IDENTIFIER":"app.mangashelf.reader","PRODUCT_NAME":"$(TARGET_NAME)","INFOPLIST_FILE":"MangaShelf/Info.plist",
                  "GENERATE_INFOPLIST_FILE":"NO","TARGETED_DEVICE_FAMILY":"1,2","CODE_SIGN_STYLE":"Automatic",
@@ -94,12 +94,12 @@ if arguments.ui_tests:
                   name="MangaShelfUISnapshots",productName="MangaShelfUISnapshots",productReference=ui_product,
                   productType="com.apple.product-type.bundle.ui-testing")
     targets.append(ui_target)
-project=add("project","PBXProject",attributes={"LastUpgradeCheck":"1500","BuildIndependentTargetsInParallel":"YES"},
-            buildConfigurationList=config_list("project-config",base),compatibilityVersion="Xcode 14.0",developmentRegion="en",
+project=add("project","PBXProject",attributes={"LastUpgradeCheck":"2700","BuildIndependentTargetsInParallel":"YES"},
+            buildConfigurationList=config_list("project-config",base),compatibilityVersion="Xcode 16.0",developmentRegion="en",
             hasScannedForEncodings="0",knownRegions=["ar","en","Base"],mainGroup=group,packageReferences=[package],productRefGroup=products,
             projectDirPath="",projectRoot="",targets=targets)
 if ui_target:
-    objects[project]["attributes"]["TargetAttributes"]={ui_target:{"CreatedOnToolsVersion":"26.0","TestTargetID":target}}
+    objects[project]["attributes"]["TargetAttributes"]={ui_target:{"CreatedOnToolsVersion":"27.0","TestTargetID":target}}
 document={"archiveVersion":"1","classes":{},"objectVersion":"56","objects":objects,"rootObject":project}
 def serialize(value, level=0):
     indent="\t"*level

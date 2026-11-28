@@ -28,9 +28,10 @@ cp runtime-native/ios_filetype.m "$out/logs/ios_filetype.m"
 cp "$mobile/src/java.base/unix/native/libjava/java_props_md.c" "$out/logs/java_props_md.c"
 sdk="$(xcrun --sdk iphoneos --show-sdk-path)"
 clang="$(xcrun --sdk iphoneos --find clang)"
+ios_target="${IOS_DEPLOYMENT_TARGET:-27.2}"
 # Check the new iOS API and JNI boundary before the longer host/target builds.
 headers="$mobile/src/java.base"
-"$clang" -target arm64-apple-ios26.0 -isysroot "$sdk" -D__IOS__ -fobjc-arc -fobjc-arc-exceptions \
+"$clang" -target "arm64-apple-ios${ios_target}" -isysroot "$sdk" -D__IOS__ -fobjc-arc -fobjc-arc-exceptions \
   -Wall -Wextra -Werror -I"$headers/share/native/include" \
   -I"$headers/unix/native/include" -I"$headers/share/native/libjava" \
   -I"$headers/macosx/native/libjava" -I"$headers/unix/native/libjava" \
@@ -39,8 +40,8 @@ headers="$mobile/src/java.base"
 (
   cd "$ffi"
   ./autogen.sh
-  CC="$clang" CFLAGS="-target arm64-apple-ios26.0 -isysroot $sdk -O2" \
-    LDFLAGS="-target arm64-apple-ios26.0 -isysroot $sdk" \
+  CC="$clang" CFLAGS="-target arm64-apple-ios${ios_target} -isysroot $sdk -O2" \
+    LDFLAGS="-target arm64-apple-ios${ios_target} -isysroot $sdk" \
     ./configure --host=aarch64-apple-darwin --disable-shared --enable-static --prefix="$out/ffi"
   make -j3
   make install
@@ -108,7 +109,7 @@ files += [root / 'logs/ios_filetype.m']
 files += [root / 'logs/java_props_md.c']
 files += [root / 'logs/ios-filetype-sdk-check.o', root / 'logs/ios-filetype-sdk-check.log']
 manifest = {
-    'format': 1, 'target': 'arm64-apple-ios26.0', 'vm_variant': 'zero',
+    'format': 1, 'target': f"arm64-apple-ios{os.environ.get('IOS_DEPLOYMENT_TARGET', '27.2')}", 'vm_variant': 'zero',
     'openjdk_commit': 'c1ed06aaef34c8dccf71e236d1ffa20918a77cfb',
     'libffi_commit': '12ffd1f9dc56fcea79d2f742f424301ae668d663',
     'cups_ref': '2e5573560cfa2da65002f86b41bd1770c9853c4d',

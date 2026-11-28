@@ -60,7 +60,8 @@ def build(target='host'):
             report['sdk'] = sdk
             report['sdk_version'] = checked(['xcrun', '--sdk', 'iphoneos', '--show-sdk-version']).stdout.strip()
             if int(report['sdk_version'].split('.')[0]) < 26: raise RuntimeError('Xcode SDK 26 or later required')
-            common += ['-target', 'arm64-apple-ios26.0', '-isysroot', sdk]
+            ios_target = os.environ.get('IOS_DEPLOYMENT_TARGET', '27.2')
+            common += ['-target', f'arm64-apple-ios{ios_target}', '-isysroot', sdk]
         else: common += ['-fPIC']
         zstd = ROOT/lock['native']['source_root']
         jni = ROOT/lock['jni']['source_root']

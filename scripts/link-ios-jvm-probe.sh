@@ -8,7 +8,8 @@ out="$root/build/ios-jvm-link"
 mkdir -p "$out"
 [ "$(git -C "$root/runtime-src/mobile" rev-parse HEAD)" = c1ed06aaef34c8dccf71e236d1ffa20918a77cfb ]
 sdk="$(xcrun --sdk iphoneos --show-sdk-path)"
-common=(-target arm64-apple-ios26.0 -isysroot "$sdk")
+ios_target="${IOS_DEPLOYMENT_TARGET:-27.2}"
+common=(-target "arm64-apple-ios${ios_target}" -isysroot "$sdk")
 for name in MSJavaRuntime host_probe; do
   xcrun --sdk iphoneos clang "${common[@]}" -Wall -Wextra -Werror \
     -I"$headers/share/native/include" -I"$headers/unix/native/include" \
@@ -55,7 +56,7 @@ out, evidence = map(Path, sys.argv[1:3])
 archives = [evidence / f'static-libs/lib/lib{name}.a' for name in ['java', 'net', 'nio', 'zip', 'jimage', 'verify']]
 archives += [evidence / 'static-libs/lib/zero/libjvm.a', evidence / 'ffi/lib/libffi.a']
 data = {
-    'target': 'arm64-apple-ios26.0', 'sdk_path': sys.argv[3], 'compat_mode': sys.argv[4],
+    'target': f"arm64-apple-ios{os.environ.get('IOS_DEPLOYMENT_TARGET', '27.2')}", 'sdk_path': sys.argv[3], 'compat_mode': sys.argv[4],
     'vm_objects': [str(out / name) for name in ['MSJavaRuntime.o', 'ios_jvm_compat.o']],
     'library_paths': list(map(str, archives)),
     'system_link_flags': ['-lz', '-liconv', '-lobjc', '-framework', 'UniformTypeIdentifiers', '-framework', 'Foundation', '-framework', 'Security',
@@ -77,7 +78,7 @@ import json
 from pathlib import Path
 import sys
 path = Path(sys.argv[1])
-data = {'link_succeeded': True, 'target': 'arm64-apple-ios26.0',
+data = {'link_succeeded': True, 'target': f"arm64-apple-ios{os.environ.get('IOS_DEPLOYMENT_TARGET', '27.2')}",
         'executable_sha256': hashlib.sha256(path.read_bytes()).hexdigest(), 'execution_proven': False}
 (path.parent / 'link-result.json').write_text(json.dumps(data, indent=2) + '\n')
 PY

@@ -303,16 +303,17 @@ struct ShelfBackupLink: View {
 }
 
 #if DEBUG
-struct ShelfStyle_Previews: PreviewProvider {
-    static var previews: some View {
-        VStack {
-            ShelfHeader(title: L10n.string("Library"), left: { ShelfIcon(symbol: "magnifyingglass") }, right: { ShelfBackupLink() })
-            Spacer()
-            ShelfEmptyState(title: L10n.string("No new chapters"))
-            Spacer()
-            ShelfTabBar()
-        }.background(ShelfStyle.background).environment(\.layoutDirection, L10n.language.direction)
-            .environment(\.locale, L10n.language.locale).preferredColorScheme(.dark)
+#Preview("MangaShelf Dark Shell") {
+    VStack {
+        ShelfHeader(title: L10n.string("Library"), left: { ShelfIcon(symbol: "magnifyingglass") }, right: { ShelfBackupLink() })
+        Spacer()
+        ShelfEmptyState(title: L10n.string("No new chapters"))
+        Spacer()
+        ShelfTabBar()
     }
+    .background(ShelfStyle.background)
+    .environment(\.layoutDirection, L10n.language.direction)
+    .environment(\.locale, L10n.language.locale)
+    .preferredColorScheme(.dark)
 }
 #endif

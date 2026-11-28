@@ -5,6 +5,10 @@ import Security
 import AuthenticationServices
 
 private actor TrackingKeychain: TrackingCredentialStore {
+    /// Unsigned simulator/UI-snapshot builds lack keychain entitlements (-34018);
+    /// fall back to an in-memory map so unauthenticated UI screens never throw on launch.
+    private var ephemeralFallback: [TrackingService: TrackingSecret] = [:]
+
     private func query(_ service: TrackingService) -> [String: Any] {
         [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: "app.mangashelf.tracking",
          kSecAttrAccount as String: service.rawValue]
@@ -14,6 +18,9 @@ private actor TrackingKeychain: TrackingCredentialStore {
         var result: CFTypeRef?
         let status = SecItemCopyMatching(request as CFDictionary, &result)
         if status == errSecItemNotFound { return nil }
+        if status == errSecMissingEntitlement || status == errSecInteractionNotAllowed {
+            return ephemeralFallback[service]
+        }
         guard status == errSecSuccess, let data = result as? Data, data.count <= 64 * 1024 else { throw TrackingFailure.storage }
         let secret = try JSONDecoder().decode(TrackingSecret.self, from: data)
         _ = try TrackingCredential(accessToken: secret.credential.accessToken, refreshToken: secret.credential.refreshToken, expiresAt: secret.credential.expiresAt)
@@ -27,6 +34,10 @@ private actor TrackingKeychain: TrackingCredentialStore {
         if status == errSecItemNotFound {
             status = SecItemAdd(query(service).merging(values) { _, new in new } as CFDictionary, nil)
         }
+        if status == errSecMissingEntitlement {
+            ephemeralFallback[service] = secret
+            return
+        }
         guard status == errSecSuccess else { throw TrackingFailure.storage }
     }
     func replace(_ credential: TrackingCredential, service: TrackingService, sessionID: UUID) throws -> Bool {
@@ -36,6 +47,10 @@ private actor TrackingKeychain: TrackingCredentialStore {
     func delete(service: TrackingService, sessionID: UUID?) throws {
         if let sessionID, try read(service: service)?.sessionID != sessionID { return }
         let status = SecItemDelete(query(service) as CFDictionary)
+        if status == errSecMissingEntitlement || status == errSecInteractionNotAllowed {
+            ephemeralFallback.removeValue(forKey: service)
+            return
+        }
         guard status == errSecSuccess || status == errSecItemNotFound else { throw TrackingFailure.storage }
     }
 }

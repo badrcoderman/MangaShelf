@@ -687,7 +687,7 @@
 			"name" = "Debug";
 			"buildSettings" = {
 				"SDKROOT" = "iphoneos";
-				"IPHONEOS_DEPLOYMENT_TARGET" = "26.0";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "27.2";
 				"SWIFT_VERSION" = "5.0";
 				"CLANG_ENABLE_MODULES" = "YES";
 				"CLANG_ENABLE_OBJC_ARC" = "YES";
@@ -701,7 +701,7 @@
 			"name" = "Release";
 			"buildSettings" = {
 				"SDKROOT" = "iphoneos";
-				"IPHONEOS_DEPLOYMENT_TARGET" = "26.0";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "27.2";
 				"SWIFT_VERSION" = "5.0";
 				"CLANG_ENABLE_MODULES" = "YES";
 				"CLANG_ENABLE_OBJC_ARC" = "YES";
@@ -719,11 +719,11 @@
 		"244210E48437B6556980A702" = {
 			"isa" = "PBXProject";
 			"attributes" = {
-				"LastUpgradeCheck" = "1500";
+				"LastUpgradeCheck" = "2700";
 				"BuildIndependentTargetsInParallel" = "YES";
 			};
 			"buildConfigurationList" = "A2CAB0B14ADF02BBA641F0D6";
-			"compatibilityVersion" = "Xcode 14.0";
+			"compatibilityVersion" = "Xcode 16.0";
 			"developmentRegion" = "en";
 			"hasScannedForEncodings" = "0";
 			"knownRegions" = ("ar", "en", "Base",);

@@ -33,17 +33,20 @@ jobs:
         with:
           distribution: temurin
           java-version: '26'
-      - name: Select iOS 26 toolchain
+      - name: Select iOS 27 toolchain
         run: |
-          for APP in /Applications/Xcode*.app; do
-            DEV="$APP/Contents/Developer"
-            SDK=$(DEVELOPER_DIR="$DEV" xcrun --sdk iphoneos --show-sdk-version 2>/dev/null) || continue
-            if [ "${SDK%%.*}" -ge 26 ]; then
-              echo "DEVELOPER_DIR=$DEV" >> "$GITHUB_ENV"
-              exit 0
-            fi
+          for MIN_MAJOR in 27 26; do
+            for APP in /Applications/Xcode*.app; do
+              DEV="$APP/Contents/Developer"
+              SDK=$(DEVELOPER_DIR="$DEV" xcrun --sdk iphoneos --show-sdk-version 2>/dev/null) || continue
+              if [ "${SDK%%.*}" -ge "$MIN_MAJOR" ]; then
+                echo "DEVELOPER_DIR=$DEV" >> "$GITHUB_ENV"
+                echo "IOS_DEPLOYMENT_TARGET=${SDK%%.*}.0" >> "$GITHUB_ENV"
+                exit 0
+              fi
+            done
           done
-          echo '::error::iOS 26 SDK missing'
+          echo '::error::iOS 26/27 SDK missing'
           exit 1
       - name: Install build tools
         run: brew install autoconf automake libtool texinfo

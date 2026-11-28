@@ -1,5 +1,5 @@
 {
-  "recorded_at": "2026-10-24T00:05:10.825862+00:00",
+  "recorded_at": "2026-11-28T21:59:44.384682+00:00",
   "scope": "production MSJNIBridge.c with synthetic native callbacks; no Swift/JNI/iOS build",
   "tests_per_run": 12,
   "runs": [
@@ -17,11 +17,11 @@
           "-pthread",
           "-O2",
           "-I",
-          "/home/user/Documents/Managa-app/MangaShilf/Sources/CSafeArchive/include",
-          "/home/user/Documents/Managa-app/MangaShilf/Sources/CSafeArchive/MSJNIBridge.c",
-          "/home/user/Documents/Managa-app/MangaShilf/scripts/bridge_regression.c",
+          "/home/DF_AUS/\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a/apps/MangaShelf/Sources/CSafeArchive/include",
+          "/home/DF_AUS/\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a/apps/MangaShelf/Sources/CSafeArchive/MSJNIBridge.c",
+          "/home/DF_AUS/\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a/apps/MangaShelf/scripts/bridge_regression.c",
           "-o",
-          "/tmp/mangashelf-bridge-e6um3bea/strict"
+          "/tmp/mangashelf-bridge-0vuh_2vj/strict"
         ],
         "exit_code": 0,
         "stdout": "",
@@ -29,7 +29,7 @@
       },
       "execute": {
         "command": [
-          "/tmp/mangashelf-bridge-e6um3bea/strict"
+          "/tmp/mangashelf-bridge-0vuh_2vj/strict"
         ],
         "exit_code": 0,
         "stdout": "PASS: 12 native bridge regression tests\n",
@@ -54,28 +54,20 @@
           "-fsanitize=address,undefined",
           "-fno-omit-frame-pointer",
           "-I",
-          "/home/user/Documents/Managa-app/MangaShilf/Sources/CSafeArchive/include",
-          "/home/user/Documents/Managa-app/MangaShilf/Sources/CSafeArchive/MSJNIBridge.c",
-          "/home/user/Documents/Managa-app/MangaShilf/scripts/bridge_regression.c",
+          "/home/DF_AUS/\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a/apps/MangaShelf/Sources/CSafeArchive/include",
+          "/home/DF_AUS/\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a/apps/MangaShelf/Sources/CSafeArchive/MSJNIBridge.c",
+          "/home/DF_AUS/\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a/apps/MangaShelf/scripts/bridge_regression.c",
           "-o",
-          "/tmp/mangashelf-bridge-e6um3bea/asan-ubsan"
+          "/tmp/mangashelf-bridge-0vuh_2vj/asan-ubsan"
         ],
-        "exit_code": 0,
+        "exit_code": 1,
         "stdout": "",
-        "stderr": ""
+        "stderr": "/usr/bin/ld: cannot find /usr/lib64/libasan.so.8.0.0: No such file or directory\n/usr/bin/ld: cannot find /usr/lib64/libubsan.so.1.0.0: No such file or directory\ncollect2: error: ld returned 1 exit status\n"
       },
-      "execute": {
-        "command": [
-          "/tmp/mangashelf-bridge-e6um3bea/asan-ubsan"
-        ],
-        "exit_code": 0,
-        "stdout": "PASS: 12 native bridge regression tests\n",
-        "stderr": ""
-      },
-      "passed": true
+      "passed": false
     }
   ],
-  "leak_detection": true,
+  "leak_detection": false,
   "concurrency_limit": "disabling/unregistering blocks subsequent snapshots; captured calls may complete",
-  "passed": true
+  "passed": false
 }

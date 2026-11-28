@@ -2,7 +2,7 @@ name: Capture native iPhone UI
 on:
   workflow_dispatch:
   push:
-    branches: [improve/tachimanga-5.1-reader]
+    branches: [main, improve/ios-engine-image, improve/tachimanga-5.1-reader, feat/ios27-product-rebuild]
     paths:
       - .github/workflows/ui-snapshots.yml
       - iOS/MangaShelfUISnapshots/**
