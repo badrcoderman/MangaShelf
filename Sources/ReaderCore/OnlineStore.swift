@@ -166,6 +166,74 @@ public actor OnlineStore {
         if p.bookmarks.contains(page) { p.bookmarks.remove(page) } else { p.bookmarks.insert(page) }
         candidate.series[i].progress[chapterID] = p; try commit(candidate)
     }
+    public func migrateSeries(
+        preview: SourceMigrationPreview,
+        options: SourceMigrationOptions,
+        now: Date = Date()
+    ) throws {
+        var candidate = state
+        let sourceIndex = try seriesIndex(preview.sourceSeries.id, in: candidate)
+        let sourceItem = candidate.series[sourceIndex]
+
+        var targetItem: SavedSeries
+        if let existingIdx = candidate.series.firstIndex(where: { $0.id == preview.targetSeries.id }) {
+            guard candidate.series[existingIdx].series.sourceID == preview.targetSeries.sourceID else {
+                throw ReaderFailure(ReaderText.string("The title identifier belongs to a different source."))
+            }
+            targetItem = candidate.series[existingIdx]
+            targetItem.series = preview.targetSeries
+            targetItem.inLibrary = true
+        } else {
+            targetItem = SavedSeries(series: preview.targetSeries)
+            targetItem.inLibrary = true
+            targetItem.addedAt = sourceItem.addedAt
+        }
+
+        targetItem.chapters = preview.targetChapters.sorted { a, b in
+            let av = Double(a.volume ?? "0") ?? 0, bv = Double(b.volume ?? "0") ?? 0
+            if av != bv { return av > bv }
+            let ac = Double(a.number ?? "0") ?? 0, bc = Double(b.number ?? "0") ?? 0
+            if ac != bc { return ac > bc }
+            if a.publishedAt != b.publishedAt { return (a.publishedAt ?? .distantPast) > (b.publishedAt ?? .distantPast) }
+            return a.id < b.id
+        }
+        targetItem.checkedAt = now
+
+        if options.copyCategories {
+            targetItem.categories.formUnion(sourceItem.categories)
+        }
+        if options.copyReadProgress || options.copyBookmarks {
+            for match in preview.matchedChapters {
+                guard let oldProgress = sourceItem.progress[match.source.id] else { continue }
+                var next = targetItem.progress[match.target.id] ?? ChapterProgress()
+                if options.copyReadProgress {
+                    next.read = next.read || oldProgress.read
+                    next.page = max(next.page, oldProgress.page)
+                    next.pageCount = max(next.pageCount, oldProgress.pageCount)
+                    next.webtoonOffset = max(next.webtoonOffset, oldProgress.webtoonOffset)
+                    if let oldDate = oldProgress.lastReadAt {
+                        next.lastReadAt = max(next.lastReadAt ?? .distantPast, oldDate)
+                    }
+                }
+                if options.copyBookmarks {
+                    next.bookmarks.formUnion(oldProgress.bookmarks)
+                }
+                targetItem.progress[match.target.id] = next
+            }
+            targetItem.totalReadingTime = max(targetItem.totalReadingTime, sourceItem.totalReadingTime)
+        }
+
+        if let existingIdx = candidate.series.firstIndex(where: { $0.id == preview.targetSeries.id }) {
+            candidate.series[existingIdx] = targetItem
+        } else {
+            candidate.series.insert(targetItem, at: 0)
+        }
+
+        if !options.keepOriginalInLibrary, let updatedSourceIdx = candidate.series.firstIndex(where: { $0.id == preview.sourceSeries.id }) {
+            candidate.series[updatedSourceIdx].inLibrary = false
+        }
+        try commit(candidate)
+    }
     private func directory(_ id: String) throws -> URL {
         let pagesRoot = root.appendingPathComponent("Pages", isDirectory: true)
         if let uuid = UUID(uuidString: id) {

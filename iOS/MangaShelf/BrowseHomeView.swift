@@ -25,14 +25,7 @@ struct BrowseView: View {
             }.padding(.bottom, 12)
             if segment == 0 { AvailableSourcesView() }
             else if segment == 1 { ExtensionsCatalogView() }
-            else {
-                VStack(spacing: 12) {
-                    Spacer()
-                    ShelfEmptyState(title: L10n.string("Source migration"), message: L10n.string("Moving a title to another source is not available in this version."))
-                    NavigationLink(L10n.string("Manage repositories")) { RepositoriesView() }
-                    Spacer()
-                }
-            }
+            else { MigrationHubView() }
         }.shelfRoot(L10n.string("Browse"), left: {
             NavigationLink { HelpView() } label: { ShelfIcon(symbol: "questionmark.circle.fill") }
                 .buttonStyle(.plain).accessibilityLabel(L10n.string("Help"))
@@ -112,6 +105,7 @@ private struct AvailableSourcesView: View {
     private var installed: [BrowseSource] { BrowseSource.available(in: model) }
     private var sources: [BrowseSource] {
         [BrowseSource(id: "local", name: L10n.string("Local source"), language: "", packageName: nil, iconURL: nil),
+         BrowseSource(id: "remote-servers", name: L10n.string("Komga, Kavita, Suwayomi"), language: "", packageName: nil, iconURL: nil),
          BrowseSource(id: "mangadex", name: "MangaDex", language: "multi", packageName: nil, iconURL: nil)] + installed
     }
     private var pins: Set<String> { Set((try? JSONDecoder().decode([String].self, from: Data(pinnedJSON.utf8))) ?? []) }
@@ -129,11 +123,13 @@ private struct AvailableSourcesView: View {
     }
     @ViewBuilder private func destination(_ source: BrowseSource) -> some View {
         if source.id == "local" { LibraryView(isRoot: false).onAppear { lastUsed = source.id } }
+        else if source.id == "remote-servers" { RemoteServersHubView() }
         else { SourceCatalogView(sourceId: source.id, sourceTitle: source.name, sourceLanguage: source.language)
             .onAppear { lastUsed = source.id } }
     }
     @ViewBuilder private func settings(_ source: BrowseSource) -> some View {
         if source.id == "local" { LibraryPreferencesView() }
+        else if source.id == "remote-servers" { RemoteServersHubView() }
         else if source.id == "mangadex" { SourcePreferencesView() }
         else { SourceEnginePreferencesView(sourceID: source.id, sourceTitle: source.name) }
     }
