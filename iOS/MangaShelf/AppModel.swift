@@ -109,6 +109,7 @@ enum AppError {
         catch {
             DiagnosticsCenter.shared.recordFailure(L10n.string("Library operation"), error)
             errorMessage = AppError.describe(error)
+            StatusBannerCenter.shared.postError(error, title: L10n.string("Library operation"))
         }
     }
     func importFiles(_ urls: [URL]) async {
@@ -374,7 +375,11 @@ enum AppError {
     func refreshAllRepositories() async {
         guard !refreshingRepositories else { return }
         refreshingRepositories = true
-        defer { refreshingRepositories = false }
+        StatusBannerCenter.shared.post(state: .processing, title: L10n.string("Updating repositories…"), autoDismissAfter: nil)
+        defer {
+            refreshingRepositories = false
+            StatusBannerCenter.shared.dismiss(state: .processing)
+        }
         var failures = 0
         for repository in state.repositories {
             if Task.isCancelled { return }
@@ -382,7 +387,13 @@ enum AppError {
             catch is CancellationError { return }
             catch { failures += 1 }
         }
-        if failures > 0 { errorMessage = L10n.format("Could not update %@ repositories. Their previous indexes were preserved.", String(describing: failures)) }
+        if failures > 0 {
+            let msg = L10n.format("Could not update %@ repositories. Their previous indexes were preserved.", String(describing: failures))
+            errorMessage = msg
+            StatusBannerCenter.shared.post(state: .warning, title: L10n.string("Repositories"), message: msg)
+        } else if !state.repositories.isEmpty {
+            StatusBannerCenter.shared.post(state: .success, title: L10n.string("Repositories updated"))
+        }
     }
     func storageUsage() async throws -> [String: Int64] {
         guard let store else { throw ReaderFailure(L10n.string("The library is not ready.")) }

@@ -149,15 +149,21 @@ struct ShelfHeader<Left: View, Right: View>: View {
 
 struct ShelfTabBar: View {
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.locale) private var interfaceLocale
     @Environment(\.shelfTabSelection) private var selection
     @Environment(\.dynamicTypeSize) private var typeSize
     @ScaledMetric(relativeTo: .caption2) private var labelSize = 11.0
+    @Namespace private var activeTabHighlight
     var body: some View {
         HStack(spacing: 0) {
             // Physical order follows the reference: library on the left, more on the right.
             ForEach(InterfaceState.shared.visibleTabs) { tab in
-                Button { selection.wrappedValue = tab.rawValue } label: {
+                Button {
+                    withAnimation(DesignTokens.Motion.snappy(reduceMotion: reduceMotion)) {
+                        selection.wrappedValue = tab.rawValue
+                    }
+                } label: {
                     VStack(spacing: 2) {
                         if tab == .library { ShelfBooksIcon().scaleEffect(x: 1.1, y: 0.95) }
                         else { TachiIcon(symbol: tab.symbol, size: tab == .more ? 30 : 28) }
@@ -173,6 +179,7 @@ struct ShelfTabBar: View {
                         .background {
                             if selection.wrappedValue == tab.rawValue {
                                 Capsule().fill(ShelfStyle.selected)
+                                    .matchedGeometryEffect(id: "shelf.tab.pill", in: activeTabHighlight)
                                     .frame(height: typeSize.isAccessibilitySize ? nil : 52)
                                     .padding(.horizontal, -3)
                             }

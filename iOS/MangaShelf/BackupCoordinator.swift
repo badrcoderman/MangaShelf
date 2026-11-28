@@ -88,13 +88,19 @@ struct StoredBackup: Identifiable {
             if automatic {
                 UserDefaults.standard.set(Date(), forKey: "backup.lastAutomatic")
                 do { try applyRetention() }
-                catch { failure = L10n.string("Backup created, but older automatic backups could not be removed.") }
+                catch {
+                    failure = L10n.string("Backup created, but older automatic backups could not be removed.")
+                    StatusBannerCenter.shared.post(state: .warning, title: L10n.string("Backup cleanup warning"), message: failure)
+                }
             }
             message = L10n.string("Backup created.")
+            StatusBannerCenter.shared.post(state: .success, title: L10n.string("Backup created."))
         } catch is CancellationError {
             message = L10n.string("Backup canceled.")
+            StatusBannerCenter.shared.post(state: .information, title: L10n.string("Backup canceled."))
         } catch {
             failure = describe(error)
+            StatusBannerCenter.shared.post(state: .error, title: L10n.string("Backup failed"), message: failure)
             DiagnosticsCenter.shared.recordFailure(L10n.string("Create backup"), error)
         }
     }

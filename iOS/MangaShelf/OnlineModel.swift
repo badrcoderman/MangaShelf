@@ -251,7 +251,17 @@ struct LibraryUpdateSummary: Codable {
                                            cancelled: Task.isCancelled, results: libraryUpdateResults)
         libraryUpdateSummary = summary
         if let data = try? JSONEncoder().encode(summary) { UserDefaults.standard.set(data, forKey: "library.lastUpdateSummary") }
-        if failed > 0 { errorMessage = L10n.format("Could not update %@ titles. Saved chapters remain available.", String(failed)) }
+        if failed > 0 {
+            let msg = L10n.format("Could not update %@ titles. Saved chapters remain available.", String(failed))
+            errorMessage = msg
+            StatusBannerCenter.shared.post(state: .warning, title: L10n.string("Library update"), message: msg)
+        } else if newChapters > 0 {
+            StatusBannerCenter.shared.post(
+                state: .success,
+                title: L10n.string("Library update complete"),
+                message: L10n.format("%@ new chapters available.", String(newChapters))
+            )
+        }
     }
     func pages(_ chapter: MangaChapter, refresh: Bool = false) async throws -> ChapterPages {
         guard !BackupMaintenance.shared.isActive else { throw CancellationError() }

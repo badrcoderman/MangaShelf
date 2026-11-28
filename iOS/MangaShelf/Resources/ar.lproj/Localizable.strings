@@ -1497,3 +1497,12 @@
 "Enabled" = "مفعّلة";
 "Failed" = "فشلت";
 "This source requires interactive browser verification. Open it in WebView to continue." = "يتطلب هذا المصدر تحققًا تفاعليًا عبر المتصفح. افتحه في عرض الويب للمتابعة.";
+"Updating repositories…" = "جارٍ تحديث المستودعات…";
+"Repositories updated" = "تم تحديث المستودعات";
+"Backup cleanup warning" = "تحذير تنظيف النسخ الاحتياطية";
+"Backup failed" = "فشل النسخ الاحتياطي";
+"Library update complete" = "اكتمل تحديث المكتبة";
+"%@ new chapters available." = "تتوفر %@ فصول جديدة.";
+"Offline mode" = "وضع عدم الاتصال";
+"Downloaded books and saved chapters remain available." = "تظل الكتب المحمّلة والفصول المحفوظة متاحة.";
+"Dismiss" = "إغلاق";

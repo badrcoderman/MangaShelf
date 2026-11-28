@@ -1497,3 +1497,12 @@
 "Enabled" = "Enabled";
 "Failed" = "Failed";
 "This source requires interactive browser verification. Open it in WebView to continue." = "This source requires interactive browser verification. Open it in WebView to continue.";
+"Updating repositories…" = "Updating repositories…";
+"Repositories updated" = "Repositories updated";
+"Backup cleanup warning" = "Backup cleanup warning";
+"Backup failed" = "Backup failed";
+"Library update complete" = "Library update complete";
+"%@ new chapters available." = "%@ new chapters available.";
+"Offline mode" = "Offline mode";
+"Downloaded books and saved chapters remain available." = "Downloaded books and saved chapters remain available.";
+"Dismiss" = "Dismiss";

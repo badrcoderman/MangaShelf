@@ -16,6 +16,12 @@ import ReaderCore
                 .accessibilityHidden(privacy.locked)
                 .overlay { if privacy.locked { AppLockedView(privacy: privacy) } }
                 .background(AppPrivacyWindowShield(privacy: privacy).frame(width: 0, height: 0))
+                .overlay(alignment: .top) {
+                    StatusBannerOverlay()
+                }
+                .onAppear {
+                    StatusBannerCenter.shared.startMonitoring()
+                }
                 .background(BackupMaintenanceWindowShield(maintenance: maintenance).frame(width: 0, height: 0))
                 .shelfFont(.body)
                 .environmentObject(model)
