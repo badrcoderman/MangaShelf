@@ -109,10 +109,12 @@ struct ReaderView: View {
     @State private var extracting = false
     @State private var recognized = ""
     @State private var textOpen = false
+    @State private var translationSheetOpen = false
+    @StateObject private var translation = ReaderTranslationCoordinator()
     private var titleKey: String { "local:" + bookID.uuidString }
     private var settings: ReaderSettings { model.state.readerSettings(for: titleKey) }
     private var bookmark: Bool { model.book(bookID)?.bookmarks.contains(page) ?? false }
-    private var suspended: Bool { phase != .active || settingsOpen || textOpen || bookmarksOpen }
+    private var suspended: Bool { phase != .active || settingsOpen || textOpen || bookmarksOpen || translationSheetOpen }
 
     var body: some View {
         ZStack {
@@ -128,6 +130,11 @@ struct ReaderView: View {
                              onNavigate: jump,
                              onControls: { autoScrolling = false; controls.toggle() },
                              onTouch: { autoScrolling = false }, onPreview: { previewImage = $0 })
+                    .overlay {
+                        if translation.showOverlay, translation.activePage == page, let result = translation.currentResult {
+                            PageTranslationOverlayView(result: result, showOriginal: translation.showOriginalText)
+                        }
+                    }
                     .ignoresSafeArea()
             } else { ProgressView(L10n.string("Opening book…")).tint(ShelfStyle.accent) }
             Color.black.opacity(min(0.75, max(0, settings.dimming))).allowsHitTesting(false).ignoresSafeArea()
@@ -157,6 +164,11 @@ struct ReaderView: View {
                     tool("Bookmarks", symbol: "bookmark.square") { bookmarksOpen = true }
                     tool("Extract text", symbol: extracting ? "hourglass" : "text.viewfinder") { Task { await extractText() } }
                         .disabled(extracting || position?.page != page)
+                    tool("Translate page", symbol: translation.busy ? "hourglass" : "character.bubble") {
+                        autoScrolling = false
+                        translationSheetOpen = true
+                    }
+                    .disabled(position?.page != page)
                 }
             } else if settings.showPageNumber, pageCount > 0 { ReaderPageBadge(page: page, count: pageCount) }
         }
@@ -182,6 +194,27 @@ struct ReaderView: View {
             }.tachiSheet()
         }
         .sheet(isPresented: $textOpen) { ReaderExtractedTextView(text: recognized) }
+        .sheet(isPresented: $translationSheetOpen) {
+            if let session {
+                ReaderTranslationSheet(
+                    coordinator: translation,
+                    page: page,
+                    pageCount: pageCount,
+                    translateCurrent: {
+                        translation.translatePage(page: page, image: previewImage) {
+                            try await session.pageData(at: page)
+                        }
+                    },
+                    translateRange: { range in
+                        translation.translateBatch(pages: range) { idx in
+                            let data = try await session.pageData(at: idx)
+                            return (image: nil, data: data)
+                        }
+                    }
+                )
+            }
+        }
+        .modifier(AppleTranslationTaskHost(coordinator: translation))
         .task {
             await ReaderDisplaySettingsMigration.apply(to: model)
             previousIdleSetting = UIApplication.shared.isIdleTimerDisabled

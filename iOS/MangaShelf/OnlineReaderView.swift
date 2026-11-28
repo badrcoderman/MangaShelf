@@ -22,6 +22,8 @@ struct OnlineReaderView: View {
     @State private var extracting = false
     @State private var recognized = ""
     @State private var textOpen = false
+    @State private var translationSheetOpen = false
+    @StateObject private var translation = ReaderTranslationCoordinator()
     @State private var retry = 0
     @State private var previewImage: UIImage?
     @State private var autoScrolling = false
@@ -44,7 +46,7 @@ struct OnlineReaderView: View {
               ["https", "http"].contains(url.scheme?.lowercased() ?? "") else { return nil }
         return url
     }
-    private var suspended: Bool { phase != .active || settingsOpen || textOpen || bookmarksOpen || chapterListOpen }
+    private var suspended: Bool { phase != .active || settingsOpen || textOpen || bookmarksOpen || chapterListOpen || translationSheetOpen }
     var body: some View {
         ZStack {
             Color(settings.background.uiColor).ignoresSafeArea()
@@ -62,6 +64,11 @@ struct OnlineReaderView: View {
                 }, onPosition: { value in page = value.page; position = value }, onNavigate: jump,
                              onControls: { autoScrolling = false; controls.toggle() }, onTouch: { autoScrolling = false },
                              onPreview: { previewImage = $0 }, pageAccessibilityPrefix: "online.reader.image")
+                    .overlay {
+                        if translation.showOverlay, translation.activePage == page, let result = translation.currentResult {
+                            PageTranslationOverlayView(result: result, showOriginal: translation.showOriginalText)
+                        }
+                    }
                     .ignoresSafeArea()
             } else { ProgressView(L10n.string("Loading chapter pages…")).tint(ShelfStyle.accent) }
             Color.black.opacity(min(0.75, max(0, settings.dimming))).allowsHitTesting(false).ignoresSafeArea()
@@ -92,6 +99,11 @@ struct OnlineReaderView: View {
                     tool("Bookmarks", symbol: "bookmark.square") { bookmarksOpen = true }
                     tool("Extract text", symbol: extracting ? "hourglass" : "text.viewfinder") { Task { await extractText() } }
                         .disabled(extracting || position?.page != page)
+                    tool("Translate page", symbol: translation.busy ? "hourglass" : "character.bubble") {
+                        autoScrolling = false
+                        translationSheetOpen = true
+                    }
+                    .disabled(position?.page != page)
                     tool("Download chapter", symbol: "arrow.down.circle") { Task { await online.enqueue([chapter]) } }
                 }
                 if let pages, (previous != nil && page == 0) || (next != nil && page == pages.urls.count - 1) {
@@ -177,6 +189,27 @@ struct OnlineReaderView: View {
             }.tachiSheet()
         }
         .sheet(isPresented: $textOpen) { ReaderExtractedTextView(text: recognized) }
+        .sheet(isPresented: $translationSheetOpen) {
+            if let pages {
+                ReaderTranslationSheet(
+                    coordinator: translation,
+                    page: page,
+                    pageCount: pages.urls.count,
+                    translateCurrent: {
+                        translation.translatePage(page: page, image: previewImage) {
+                            try await online.imageData(chapter: chapter, pages: pages, index: page)
+                        }
+                    },
+                    translateRange: { range in
+                        translation.translateBatch(pages: range) { idx in
+                            let data = try await online.imageData(chapter: chapter, pages: pages, index: idx)
+                            return (image: nil, data: data)
+                        }
+                    }
+                )
+            }
+        }
+        .modifier(AppleTranslationTaskHost(coordinator: translation))
     }
     private func tool(_ title: String, symbol: String, action: @escaping () -> Void) -> some View {
         TachiButton(L10n.string(title), systemImage: symbol, action: action).labelStyle(.iconOnly).frame(maxWidth: .infinity, minHeight: 44)
