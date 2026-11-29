@@ -312,11 +312,14 @@ public enum MihonBackup {
             chapters.append(chapter)
 
             if raw.read || raw.lastPageRead > 0 || raw.bookmark {
+                let clampedPage = min(4095, max(0, raw.lastPageRead))
+                let resolvedPageCount = (clampedPage > 0 || raw.bookmark) ? (clampedPage + 1) : 0
                 var chProgress = ChapterProgress()
                 chProgress.read = raw.read
-                chProgress.page = max(0, raw.lastPageRead)
-                if raw.bookmark {
-                    chProgress.bookmarks.insert(max(0, raw.lastPageRead))
+                chProgress.pageCount = resolvedPageCount
+                chProgress.page = clampedPage
+                if raw.bookmark && resolvedPageCount > 0 {
+                    chProgress.bookmarks.insert(clampedPage)
                 }
                 if raw.read { chProgress.lastReadAt = dateAdded }
                 progress[chID] = chProgress

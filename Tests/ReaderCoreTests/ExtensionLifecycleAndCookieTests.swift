@@ -19,9 +19,12 @@ final class ExtensionLifecycleAndCookieTests: XCTestCase {
     private func buildExtensionJAR(package: String = "com.example.extension", versionCode: UInt64, versionName: String) throws -> Data {
         let xmlData = Data(manifestXML(package: package, versionCode: versionCode, versionName: versionName).utf8)
         let manifestMF = Data("Manifest-Version: 1.0\n\n".utf8)
+        let classEntryPath = package.replacingOccurrences(of: ".", with: "/") + "/SourceFactory.class"
+        let classBytes = Data([0xCA, 0xFE, 0xBA, 0xBE, 0x00, 0x00, 0x00, 0x34, 0x00, 0x01])
         return try LocalFolderContainer.buildStoredZip(entries: [
             ("AndroidManifest.xml", xmlData),
-            ("META-INF/MANIFEST.MF", manifestMF)
+            ("META-INF/MANIFEST.MF", manifestMF),
+            (classEntryPath, classBytes)
         ])
     }
 

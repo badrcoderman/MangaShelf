@@ -136,8 +136,8 @@
   },
   {
     "path": "Sources/ReaderCore/MihonBackup.swift",
-    "bytes": 16640,
-    "sha256": "692b9cc72c30ec7c31c185d844edd2495f36824c808e11f52e2fef6b912c6ccd"
+    "bytes": 16864,
+    "sha256": "6d66f7fbc62eaf023ed9163cdf449f1763b587726d676addbfce06938fb9265d"
   },
   {
     "path": "Sources/ReaderCore/NativeBridge.swift",
@@ -306,8 +306,8 @@
   },
   {
     "path": "Tests/ReaderCoreTests/ExtensionLifecycleAndCookieTests.swift",
-    "bytes": 5234,
-    "sha256": "5d4bc852360a53f0c8f44b2f578088a23b0ea0b5b689f95906b9a5a2484c3cda"
+    "bytes": 5471,
+    "sha256": "99360d7f870e6bea4a4fd9401dbd40b9316111b3736b618f74987daa6fe34578"
   },
   {
     "path": "Tests/ReaderCoreTests/ExtensionManifestTests.swift",
