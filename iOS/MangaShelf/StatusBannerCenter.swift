@@ -190,66 +190,70 @@ struct StatusBannerOverlay: View {
     var body: some View {
         VStack(spacing: DesignTokens.Spacing.xs) {
             ForEach(center.items) { item in
-                HStack(spacing: DesignTokens.Spacing.sm) {
-                    if item.state == .processing {
-                        ProgressView()
-                            .tint(item.state.tint)
-                    } else {
-                        Image(systemName: item.state.symbol)
-                            .font(.system(size: 18, weight: .semibold))
-                            .foregroundStyle(item.state.tint)
-                    }
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(item.title)
-                            .shelfFont(.subheadline)
-                            .foregroundStyle(ShelfStyle.text)
-                            .lineLimit(2)
-                        if let message = item.message, !message.isEmpty {
-                            Text(message)
-                                .shelfFont(.caption)
-                                .foregroundStyle(ShelfStyle.secondary)
-                                .lineLimit(3)
-                        }
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    if let actionTitle = item.actionTitle, let action = item.action {
-                        Button(actionTitle) {
-                            action()
-                            center.dismiss(item.id)
-                        }
-                        .shelfFont(.caption)
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 6)
-                        .background(item.state.tint.opacity(0.18), in: Capsule())
-                        .foregroundStyle(item.state.tint)
-                    }
-                    if item.dismissible {
-                        Button {
-                            center.dismiss(item.id)
-                        } label: {
-                            Image(systemName: "xmark")
-                                .font(.system(size: 13, weight: .semibold))
-                                .foregroundStyle(ShelfStyle.secondary)
-                                .frame(width: 28, height: 28)
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel(L10n.string("Dismiss"))
-                    }
-                }
-                .padding(.horizontal, DesignTokens.Spacing.md)
-                .padding(.vertical, DesignTokens.Spacing.sm)
-                .background(ShelfStyle.card, in: RoundedRectangle(cornerRadius: DesignTokens.Radius.md))
-                .overlay(
-                    RoundedRectangle(cornerRadius: DesignTokens.Radius.md)
-                        .stroke(item.state.tint.opacity(0.45), lineWidth: 1)
-                )
-                .shadow(color: DesignTokens.Elevation.cardShadow, radius: 10, y: 4)
-                .accessibilityIdentifier("status.banner.\(item.state.rawValue)")
-                .transition(.move(edge: .top).combined(with: .opacity))
+                bannerRow(item)
             }
         }
         .padding(.horizontal, DesignTokens.Spacing.md)
         .padding(.top, DesignTokens.Spacing.xs)
         .animation(DesignTokens.Motion.snappy(reduceMotion: reduceMotion), value: center.items.map(\.id))
+    }
+
+    @ViewBuilder private func bannerRow(_ item: StatusBannerItem) -> some View {
+        HStack(spacing: DesignTokens.Spacing.sm) {
+            if item.state == .processing {
+                ProgressView()
+                    .tint(item.state.tint)
+            } else {
+                Image(systemName: item.state.symbol)
+                    .font(.system(size: 18, weight: .semibold))
+                    .foregroundStyle(item.state.tint)
+            }
+            VStack(alignment: .leading, spacing: 2) {
+                Text(item.title)
+                    .shelfFont(.subheadline)
+                    .foregroundStyle(ShelfStyle.text)
+                    .lineLimit(2)
+                if let message = item.message, !message.isEmpty {
+                    Text(message)
+                        .shelfFont(.caption)
+                        .foregroundStyle(ShelfStyle.secondary)
+                        .lineLimit(3)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            if let actionTitle = item.actionTitle, let action = item.action {
+                Button(actionTitle) {
+                    action()
+                    center.dismiss(item.id)
+                }
+                .shelfFont(.caption)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 6)
+                .background(item.state.tint.opacity(0.18), in: Capsule())
+                .foregroundStyle(item.state.tint)
+            }
+            if item.dismissible {
+                Button {
+                    center.dismiss(item.id)
+                } label: {
+                    Image(systemName: "xmark")
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(ShelfStyle.secondary)
+                        .frame(width: 28, height: 28)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(L10n.string("Dismiss"))
+            }
+        }
+        .padding(.horizontal, DesignTokens.Spacing.md)
+        .padding(.vertical, DesignTokens.Spacing.sm)
+        .background(ShelfStyle.card, in: RoundedRectangle(cornerRadius: DesignTokens.Radius.md))
+        .overlay(
+            RoundedRectangle(cornerRadius: DesignTokens.Radius.md)
+                .stroke(item.state.tint.opacity(0.45), lineWidth: 1)
+        )
+        .shadow(color: DesignTokens.Elevation.cardShadow, radius: 10, y: 4)
+        .accessibilityIdentifier("status.banner.\(item.state.rawValue)")
+        .transition(.move(edge: .top).combined(with: .opacity))
     }
 }

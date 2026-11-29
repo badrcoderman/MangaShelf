@@ -19,56 +19,69 @@ final class MihonBackupTests: XCTestCase {
         varint((UInt64(field) << 3) | UInt64(wire))
     }
 
+    private func concat(_ parts: [Data]) -> Data {
+        var out = Data()
+        for part in parts { out.append(part) }
+        return out
+    }
+
     private func stringField(_ field: UInt32, _ text: String) -> Data {
         let bytes = Data(text.utf8)
-        return tag(field, wire: 2) + varint(UInt64(bytes.count)) + bytes
+        return concat([tag(field, wire: 2), varint(UInt64(bytes.count)), bytes])
     }
 
     private func messageField(_ field: UInt32, _ body: Data) -> Data {
-        tag(field, wire: 2) + varint(UInt64(body.count)) + body
+        concat([tag(field, wire: 2), varint(UInt64(body.count)), body])
     }
 
     private func varintField(_ field: UInt32, _ value: UInt64) -> Data {
-        tag(field, wire: 0) + varint(value)
+        concat([tag(field, wire: 0), varint(value)])
     }
 
     private func floatField(_ field: UInt32, _ value: Float) -> Data {
         var le = value.bitPattern.littleEndian
-        return tag(field, wire: 5) + Swift.withUnsafeBytes(of: &le) { Data($0) }
+        let bytes = Swift.withUnsafeBytes(of: &le) { Data($0) }
+        return concat([tag(field, wire: 5), bytes])
     }
 
     func testMihonProtobufParsesCategoriesSeriesChaptersAndProgress() throws {
-        let category = stringField(1, "Favorites") + varintField(2, 1)
-        let chapter1 = stringField(1, "/ch/1") +
-            stringField(2, "Chapter 1") +
-            stringField(3, "TeamA") +
-            varintField(4, 1) +
-            varintField(5, 1) +
-            varintField(6, 12) +
-            floatField(9, 1.0) +
+        let category = concat([stringField(1, "Favorites"), varintField(2, 1)])
+        let chapter1 = concat([
+            stringField(1, "/ch/1"),
+            stringField(2, "Chapter 1"),
+            stringField(3, "TeamA"),
+            varintField(4, 1),
+            varintField(5, 1),
+            varintField(6, 12),
+            floatField(9, 1.0),
             varintField(10, 1)
-        let chapter2 = stringField(1, "/ch/2") +
-            stringField(2, "Chapter 2") +
-            varintField(4, 0) +
-            floatField(9, 2.5) +
+        ])
+        let chapter2 = concat([
+            stringField(1, "/ch/2"),
+            stringField(2, "Chapter 2"),
+            varintField(4, 0),
+            floatField(9, 2.5),
             varintField(10, 2)
+        ])
 
-        let manga = varintField(1, 123456) +
-            stringField(2, "/manga/demo") +
-            stringField(3, "Demo Mihon Title") +
-            stringField(5, "Author Name") +
-            stringField(6, "Synopsis text") +
-            stringField(7, "Action") +
-            varintField(8, 1) +
-            stringField(9, "https://example.invalid/cover.jpg") +
-            varintField(13, 1_700_000_000_000) +
-            messageField(16, chapter1) +
-            messageField(16, chapter2) +
-            varintField(17, 0) +
+        let manga = concat([
+            varintField(1, 123456),
+            stringField(2, "/manga/demo"),
+            stringField(3, "Demo Mihon Title"),
+            stringField(5, "Author Name"),
+            stringField(6, "Synopsis text"),
+            stringField(7, "Action"),
+            varintField(8, 1),
+            stringField(9, "https://example.invalid/cover.jpg"),
+            varintField(13, 1_700_000_000_000),
+            messageField(16, chapter1),
+            messageField(16, chapter2),
+            varintField(17, 0),
             varintField(100, 1)
+        ])
 
-        let source = stringField(1, "Demo Source") + varintField(2, 123456)
-        let backup = messageField(1, manga) + messageField(2, category) + messageField(101, source)
+        let source = concat([stringField(1, "Demo Source"), varintField(2, 123456)])
+        let backup = concat([messageField(1, manga), messageField(2, category), messageField(101, source)])
 
         let decoded = try MihonBackup.parse(protobuf: backup)
         XCTAssertEqual(decoded.categories.map(\.name), ["Favorites"])

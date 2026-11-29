@@ -206,50 +206,11 @@ private struct MigrationWorkflowSheet: View {
                     }
 
                     if let preview {
-                        TachiSectionTitle(L10n.string("Migration preview"))
-                        VStack(alignment: .leading, spacing: 6) {
-                            Text(preview.targetSeries.title).shelfFont(.headline)
-                            Text(L10n.format("Matched %@ chapters (preserved %@ read).", String(preview.matchedChapters.count), String(preview.preservedReadCount)))
-                                .shelfFont(.subheadline)
-                            if !preview.unmatchedSourceChapters.isEmpty {
-                                Text(L10n.format("%@ source chapters could not be matched.", String(preview.unmatchedSourceChapters.count)))
-                                    .shelfFont(.caption)
-                                    .foregroundStyle(ShelfStyle.secondary)
-                            }
-                            Button {
-                                Task { await apply(preview: preview) }
-                            } label: {
-                                Text(L10n.string("Confirm migration"))
-                            }
-                            .buttonStyle(ShelfPrimaryButtonStyle())
-                            .disabled(migrating)
-                            .padding(.top, 8)
-                        }
-                        .padding(.horizontal, 18)
+                        previewSection(preview)
                     }
 
                     if !candidates.isEmpty {
-                        TachiSectionTitle(L10n.string("Matching titles"))
-                        ForEach(candidates) { candidate in
-                            Button {
-                                Task { await loadPreview(for: current, target: candidate) }
-                            } label: {
-                                HStack(spacing: 12) {
-                                    RemoteCover(url: candidate.coverURL)
-                                        .frame(width: 44, height: 60)
-                                        .clipShape(RoundedRectangle(cornerRadius: 6))
-                                    VStack(alignment: .leading, spacing: 2) {
-                                        Text(candidate.title).shelfFont(.body).foregroundStyle(ShelfStyle.text).lineLimit(2)
-                                        Text(candidate.status).shelfFont(.caption).foregroundStyle(ShelfStyle.secondary)
-                                    }
-                                    Spacer()
-                                }
-                                .padding(.horizontal, 18)
-                                .padding(.vertical, 6)
-                                .contentShape(Rectangle())
-                            }
-                            .buttonStyle(.plain)
-                        }
+                        candidatesSection(for: current)
                     }
                 }
             }
@@ -271,6 +232,53 @@ private struct MigrationWorkflowSheet: View {
             }
         }
         .tachiSheet()
+    }
+
+    @ViewBuilder private func previewSection(_ preview: SourceMigrationPreview) -> some View {
+        TachiSectionTitle(L10n.string("Migration preview"))
+        VStack(alignment: .leading, spacing: 6) {
+            Text(preview.targetSeries.title).shelfFont(.headline)
+            Text(L10n.format("Matched %@ chapters (preserved %@ read).", String(preview.matchedChapters.count), String(preview.preservedReadCount)))
+                .shelfFont(.subheadline)
+            if !preview.unmatchedSourceChapters.isEmpty {
+                Text(L10n.format("%@ source chapters could not be matched.", String(preview.unmatchedSourceChapters.count)))
+                    .shelfFont(.caption)
+                    .foregroundStyle(ShelfStyle.secondary)
+            }
+            Button {
+                Task { await apply(preview: preview) }
+            } label: {
+                Text(L10n.string("Confirm migration"))
+            }
+            .buttonStyle(ShelfPrimaryButtonStyle())
+            .disabled(migrating)
+            .padding(.top, 8)
+        }
+        .padding(.horizontal, 18)
+    }
+
+    @ViewBuilder private func candidatesSection(for current: SavedSeries) -> some View {
+        TachiSectionTitle(L10n.string("Matching titles"))
+        ForEach(candidates) { candidate in
+            Button {
+                Task { await loadPreview(for: current, target: candidate) }
+            } label: {
+                HStack(spacing: 12) {
+                    RemoteCover(url: candidate.coverURL)
+                        .frame(width: 44, height: 60)
+                        .clipShape(RoundedRectangle(cornerRadius: 6))
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(candidate.title).shelfFont(.body).foregroundStyle(ShelfStyle.text).lineLimit(2)
+                        Text(candidate.status).shelfFont(.caption).foregroundStyle(ShelfStyle.secondary)
+                    }
+                    Spacer()
+                }
+                .padding(.horizontal, 18)
+                .padding(.vertical, 6)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+        }
     }
 
     @MainActor private func searchTargets() async {

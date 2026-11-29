@@ -349,37 +349,40 @@ struct PageTranslationOverlayView: View {
         GeometryReader { geometry in
             ZStack(alignment: .topLeading) {
                 ForEach(result.regions) { entry in
-                    let bounds = entry.region.bounds
-                    let rectW = max(56, CGFloat(bounds.width) * geometry.size.width)
-                    let rectH = max(24, CGFloat(bounds.height) * geometry.size.height)
-                    let centerX = (CGFloat(bounds.x) + CGFloat(bounds.width) * 0.5) * geometry.size.width
-                    let centerY = (CGFloat(bounds.y) + CGFloat(bounds.height) * 0.5) * geometry.size.height
-                    let text = showOriginal ? entry.region.sourceText : entry.translatedText
-
-                    Text(text)
-                        .font(.system(size: 11, weight: .semibold))
-                        .foregroundStyle(Color.black)
-                        .multilineTextAlignment(.center)
-                        .lineLimit(4)
-                        .minimumScaleFactor(0.6)
-                        .padding(.horizontal, 6)
-                        .padding(.vertical, 3)
-                        .frame(maxWidth: max(rectW, 130), minHeight: rectH)
-                        .background(Color.white.opacity(0.92), in: RoundedRectangle(cornerRadius: 8))
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 8)
-                                .stroke(Color.black.opacity(0.3), lineWidth: 0.75)
-                        )
-                        .shadow(color: .black.opacity(0.25), radius: 3, y: 1)
-                        .position(
-                            x: min(max(centerX, 34), max(34, geometry.size.width - 34)),
-                            y: min(max(centerY, 16), max(16, geometry.size.height - 16))
-                        )
+                    regionBubble(entry, size: geometry.size)
                 }
             }
         }
         .allowsHitTesting(false)
         .accessibilityIdentifier("reader.translation.overlay")
+    }
+
+    @ViewBuilder private func regionBubble(_ entry: TranslatedRegion, size: CGSize) -> some View {
+        let bounds = entry.region.bounds
+        let rectW = max(56.0, CGFloat(bounds.width) * size.width)
+        let rectH = max(24.0, CGFloat(bounds.height) * size.height)
+        let centerX = (CGFloat(bounds.x) + CGFloat(bounds.width) * 0.5) * size.width
+        let centerY = (CGFloat(bounds.y) + CGFloat(bounds.height) * 0.5) * size.height
+        let posX = min(max(centerX, 34.0), max(34.0, size.width - 34.0))
+        let posY = min(max(centerY, 16.0), max(16.0, size.height - 16.0))
+        let text = showOriginal ? entry.region.sourceText : entry.translatedText
+
+        Text(text)
+            .font(.system(size: 11, weight: .semibold))
+            .foregroundStyle(Color.black)
+            .multilineTextAlignment(.center)
+            .lineLimit(4)
+            .minimumScaleFactor(0.6)
+            .padding(.horizontal, 6)
+            .padding(.vertical, 3)
+            .frame(maxWidth: max(rectW, 130.0), minHeight: rectH)
+            .background(Color.white.opacity(0.92), in: RoundedRectangle(cornerRadius: 8))
+            .overlay(
+                RoundedRectangle(cornerRadius: 8)
+                    .stroke(Color.black.opacity(0.3), lineWidth: 0.75)
+            )
+            .shadow(color: .black.opacity(0.25), radius: 3, y: 1)
+            .position(x: posX, y: posY)
     }
 }
 

@@ -376,8 +376,8 @@
   },
   {
     "path": "Tests/ReaderCoreTests/MihonBackupTests.swift",
-    "bytes": 4658,
-    "sha256": "e2f715ce30425ffeb7a59560b0237858412eadce815566e79bc08f5215ecbed5"
+    "bytes": 4966,
+    "sha256": "7387adc09a82fdd3471338ded8280fbf43e3cca8af0f77efbf7837028b1bbb79"
   },
   {
     "path": "Tests/ReaderCoreTests/NativeBridgeTests.swift",
@@ -1011,8 +1011,8 @@
   },
   {
     "path": "iOS/MangaShelf/MigrationView.swift",
-    "bytes": 15806,
-    "sha256": "c1b3d8be634985da94b00c01b1f7128d9d5a8d7513aa19d44ae19c374df3f842"
+    "bytes": 15452,
+    "sha256": "d099e18347c7483bf72d5110894e7ace32495b62e8b76446884b6ece10bc2839"
   },
   {
     "path": "iOS/MangaShelf/OnlineLibraryViews.swift",
@@ -1051,8 +1051,8 @@
   },
   {
     "path": "iOS/MangaShelf/ReaderTranslation.swift",
-    "bytes": 23644,
-    "sha256": "77bd1bf2f8f10586c2c88cdd4e013d35763286ca6ae0a9223b1a2b8310d5a642"
+    "bytes": 23477,
+    "sha256": "4e5c336c2b88b35caf9b5aa42f27e49fbe66f758c1cce6d9245651c4923ad810"
   },
   {
     "path": "iOS/MangaShelf/ReaderView.swift",
@@ -1421,8 +1421,8 @@
   },
   {
     "path": "iOS/MangaShelf/StatusBannerCenter.swift",
-    "bytes": 10188,
-    "sha256": "c48ec451ac54d44f0fd1ff92945d2c17baa9c2e34ed8d18ae06b8c8f46a1986d"
+    "bytes": 9860,
+    "sha256": "0b91d181f40247789eedd5f2251ad1cbef8a6914b75b17057a40513079b3eee9"
   },
   {
     "path": "iOS/MangaShelf/SupportingSettingsViews.swift",
