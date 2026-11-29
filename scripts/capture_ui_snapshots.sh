@@ -143,8 +143,11 @@ provenance = {
 }
 (output / "provenance.json").write_text(json.dumps(provenance, indent=2) + "\n")
 (output / "simulator-udid.txt").write_text(udid + "\n")
+effective_target = "26.0" if runtime["version"].startswith("26.") else "27.2"
+(output / "effective-target.txt").write_text(effective_target + "\n")
 PY
 simulator_udid=$(cat "$artifact_dir/simulator-udid.txt")
+effective_target=$(cat "$artifact_dir/effective-target.txt")
 xcrun simctl boot "$simulator_udid"
 xcrun simctl bootstatus "$simulator_udid" -b
 xcrun simctl ui "$simulator_udid" appearance dark
@@ -155,7 +158,8 @@ python3 scripts/check_ui_resources.py
 python3 scripts/generate_xcode_project.py --ui-tests
 xcodebuild -project iOS/MangaShelfUI.xcodeproj -scheme MangaShelfUI \
   -configuration Debug -sdk iphonesimulator -destination "platform=iOS Simulator,id=$simulator_udid" \
-  -derivedDataPath build/UISnapshotDerivedData CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES build-for-testing \
+  -derivedDataPath build/UISnapshotDerivedData IPHONEOS_DEPLOYMENT_TARGET="$effective_target" \
+  CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES build-for-testing \
   2>&1 | tee "$artifact_dir/build.log"
 app_path="$project_root/build/UISnapshotDerivedData/Build/Products/Debug-iphonesimulator/MangaShelf.app"
 python3 - "$app_path" "$artifact_dir" <<'PY'

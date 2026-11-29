@@ -21,8 +21,8 @@
   },
   {
     "path": ".github/workflows/ui-snapshots.yml",
-    "bytes": 1165,
-    "sha256": "b493261eabedf941e6a5b894ff091786f0debb82f4cd5ec220965268a5f5b05d"
+    "bytes": 1427,
+    "sha256": "d381e220413617ecb690acac549d4c8ba1b105ac0bd32eaa38ae04b889d0e080"
   },
   {
     "path": ".gitignore",
@@ -36,8 +36,8 @@
   },
   {
     "path": "AGENT.md",
-    "bytes": 13956,
-    "sha256": "8e7ff9ee9360e6e1582173ff98476ad44a6eceab5c5382f03927239d70e73023"
+    "bytes": 13967,
+    "sha256": "92d0409ede2b67a7a661640f1165fbecf797513062f9c1cddbd4433a61c876e9"
   },
   {
     "path": "CHANGELOG.md",
@@ -2546,8 +2546,8 @@
   },
   {
     "path": "scripts/build-ios.sh",
-    "bytes": 2949,
-    "sha256": "2b46e0307fba06f230a07bad3cde6832428140445dbe955960e6956c567d6859"
+    "bytes": 3321,
+    "sha256": "3058cb4b99252972cf504aec93a2632610de9ccc755c313ec8ccb809f15f1a6d"
   },
   {
     "path": "scripts/build-native-runtime-probe.py",
@@ -2576,8 +2576,8 @@
   },
   {
     "path": "scripts/capture_ui_snapshots.sh",
-    "bytes": 10171,
-    "sha256": "60d8a8fcff72170ebed8a6810d14fbf6d281b3de38489488a13159523f4bda88"
+    "bytes": 10431,
+    "sha256": "05836b4f9c5c93ce60887d06d63529e6c0a494cc8ea2f8e2bcccf7b7138be86f"
   },
   {
     "path": "scripts/check-mangadex-host.py",

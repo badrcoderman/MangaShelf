@@ -1,8 +1,14 @@
 name: Capture native iPhone UI
 on:
   workflow_dispatch:
+    inputs:
+      allow_ios26_fallback:
+        description: Allow Xcode 26 simulator SDK fallback if Xcode 27 is not installed yet
+        required: false
+        default: true
+        type: boolean
   push:
-    branches: [main, improve/ios-engine-image, improve/tachimanga-5.1-reader, feat/ios27-product-rebuild]
+    branches: [main]
     paths:
       - .github/workflows/ui-snapshots.yml
       - iOS/MangaShelfUISnapshots/**
@@ -22,6 +28,8 @@ jobs:
         with:
           persist-credentials: false
       - name: Build, install, launch and capture the real app
+        env:
+          ALLOW_IOS26_FALLBACK: ${{ github.event_name == 'workflow_dispatch' && inputs.allow_ios26_fallback == false && '0' || '1' }}
         run: bash scripts/capture_ui_snapshots.sh
       - name: Upload screenshots, xcresult and provenance
         if: always()

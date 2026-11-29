@@ -7,6 +7,15 @@ if ! command -v xcodebuild >/dev/null 2>&1; then
 fi
 cd "$project_root"
 mode="${1:-simulator}"
+sdk_for_mode="iphoneos"
+if [ "$mode" = "simulator" ]; then
+  sdk_for_mode="iphonesimulator"
+fi
+sdk_ver=$(xcrun --sdk "$sdk_for_mode" --show-sdk-version 2>/dev/null || echo "27.2")
+effective_target="27.2"
+if [ "${sdk_ver%%.*}" = "26" ]; then
+  effective_target="26.0"
+fi
 engine_options=()
 if [ -n "${MSL_ENGINE_INPUTS:-}" ]; then
   if [ "$mode" != unsigned ]; then
@@ -22,7 +31,7 @@ case "$mode" in
     swift test
     xcodebuild -project iOS/MangaShelf.xcodeproj -scheme MangaShelf \
       -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
-      -derivedDataPath build/DerivedData CODE_SIGNING_ALLOWED=NO build
+      -derivedDataPath build/DerivedData IPHONEOS_DEPLOYMENT_TARGET="$effective_target" CODE_SIGNING_ALLOWED=NO build
     ;;
   unsigned)
     # A fresh, task-owned build directory prevents stale signing files from
@@ -35,7 +44,8 @@ case "$mode" in
     xcodebuild -project iOS/MangaShelf.xcodeproj -scheme MangaShelf \
       -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
       "${engine_options[@]}" \
-      -derivedDataPath "$unsigned_build" ARCHS=arm64 ONLY_ACTIVE_ARCH=NO \
+      -derivedDataPath "$unsigned_build" IPHONEOS_DEPLOYMENT_TARGET="$effective_target" \
+      ARCHS=arm64 ONLY_ACTIVE_ARCH=NO \
       CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY='' build
     if [ -n "${MSL_ENGINE_INPUTS:-}" ]; then
       python3 scripts/copy-ios-app-engine.py --inputs "$MSL_ENGINE_INPUTS" \
