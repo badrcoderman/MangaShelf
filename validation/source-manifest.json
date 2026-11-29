@@ -1051,8 +1051,8 @@
   },
   {
     "path": "iOS/MangaShelf/ReaderTranslation.swift",
-    "bytes": 23477,
-    "sha256": "4e5c336c2b88b35caf9b5aa42f27e49fbe66f758c1cce6d9245651c4923ad810"
+    "bytes": 23439,
+    "sha256": "09c4a68b02410084ef3247b795db5b30e576dff492d989d2ecce863d461505ad"
   },
   {
     "path": "iOS/MangaShelf/ReaderView.swift",

@@ -201,9 +201,8 @@ import Translation
             let requests = pending.regions.enumerated().map { idx, region in
                 TranslationSession.Request(sourceText: region.sourceText, clientIdentifier: String(idx))
             }
-            let responses = try await session.translate(batch: requests)
             var map: [String: String] = [:]
-            for response in responses {
+            for try await response in session.translate(batch: requests) {
                 if let id = response.clientIdentifier {
                     map[id] = response.targetText
                 }
