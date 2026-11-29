@@ -38,7 +38,8 @@ final class SourceMigrationAndServersTests: XCTestCase {
         let dstCh1 = MangaChapter(id: "dst-c1", seriesID: "dst-1", title: "Chapter 1", number: "1")
         let dstCh2 = MangaChapter(id: "dst-c2", seriesID: "dst-1", title: "Chapter 2", number: "2")
 
-        let savedSource = try XCTUnwrap(await store.snapshot().series.first { $0.id == "src-1" })
+        let initialSnap = await store.snapshot()
+        let savedSource = try XCTUnwrap(initialSnap.series.first { $0.id == "src-1" })
         let preview = SourceMigrationEngine.computePreview(
             sourceSeries: savedSource,
             targetSeries: targetSeries,
@@ -105,18 +106,21 @@ final class SourceMigrationAndServersTests: XCTestCase {
             XCTAssertEqual(req.url.host, "api.bgm.tv")
             return TrackingHTTPResponse(data: Data(#"{"id":55,"username":"bgmuser","nickname":"BGM"}"#.utf8), status: 200)
         })
-        XCTAssertEqual(try await bangumi.viewer(credential: cred).name, "BGM")
+        let bgmViewer = try await bangumi.viewer(credential: cred)
+        XCTAssertEqual(bgmViewer.name, "BGM")
 
         let mu = TrackingAPI(service: .mangaupdates, transport: MockTrackTransport { req in
             XCTAssertEqual(req.url.host, "api.mangaupdates.com")
             return TrackingHTTPResponse(data: Data(#"{"user_id":12,"username":"muuser"}"#.utf8), status: 200)
         })
-        XCTAssertEqual(try await mu.viewer(credential: cred).name, "muuser")
+        let muViewer = try await mu.viewer(credential: cred)
+        XCTAssertEqual(muViewer.name, "muuser")
 
         let baka = TrackingAPI(service: .mangabaka, transport: MockTrackTransport { req in
             XCTAssertEqual(req.url.host, "api.mangabaka.dev")
             return TrackingHTTPResponse(data: Data(#"{"id":"u1","username":"mbuser"}"#.utf8), status: 200)
         })
-        XCTAssertEqual(try await baka.viewer(credential: cred).name, "mbuser")
+        let bakaViewer = try await baka.viewer(credential: cred)
+        XCTAssertEqual(bakaViewer.name, "mbuser")
     }
 }

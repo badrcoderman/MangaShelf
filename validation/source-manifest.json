@@ -306,8 +306,8 @@
   },
   {
     "path": "Tests/ReaderCoreTests/ExtensionLifecycleAndCookieTests.swift",
-    "bytes": 5156,
-    "sha256": "74982156280409f20d2dc12326ec6bb00f487deae838f3685d9461f2e2c4cf71"
+    "bytes": 5234,
+    "sha256": "5d4bc852360a53f0c8f44b2f578088a23b0ea0b5b689f95906b9a5a2484c3cda"
   },
   {
     "path": "Tests/ReaderCoreTests/ExtensionManifestTests.swift",
@@ -441,8 +441,8 @@
   },
   {
     "path": "Tests/ReaderCoreTests/SourceMigrationAndServersTests.swift",
-    "bytes": 6617,
-    "sha256": "dd3020ac6fccaeb44463deb03c8b18fb140f8a2eecc38985df7f74289b04a472"
+    "bytes": 6757,
+    "sha256": "c64f5472d8012349410e939651a3b6f77e2f86a0d27c47ce382c605c66a11716"
   },
   {
     "path": "Tests/ReaderCoreTests/SourcePreferenceProtocolTests.swift",
@@ -1011,8 +1011,8 @@
   },
   {
     "path": "iOS/MangaShelf/MigrationView.swift",
-    "bytes": 15773,
-    "sha256": "08003e1480b8d704af4ced6c805ada9e18da8c568faca0906923664d94dfcc7d"
+    "bytes": 15806,
+    "sha256": "c1b3d8be634985da94b00c01b1f7128d9d5a8d7513aa19d44ae19c374df3f842"
   },
   {
     "path": "iOS/MangaShelf/OnlineLibraryViews.swift",
@@ -1066,8 +1066,8 @@
   },
   {
     "path": "iOS/MangaShelf/RemoteServerViews.swift",
-    "bytes": 21014,
-    "sha256": "4552f4a245f11d75fa5f7c6175ed2e6d896535297e07662fe2f057b878e2474a"
+    "bytes": 21047,
+    "sha256": "bf723da51cab40cd97fc6840b04417d597df45121157e823fd31a3a41dd462e7"
   },
   {
     "path": "iOS/MangaShelf/Resources/CupertinoIcons.ttf",

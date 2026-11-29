@@ -273,7 +273,7 @@ private struct MigrationWorkflowSheet: View {
         .tachiSheet()
     }
 
-    private func searchTargets() async {
+    @MainActor private func searchTargets() async {
         searching = true; error = nil; preview = nil
         defer { searching = false }
         do {
@@ -297,7 +297,7 @@ private struct MigrationWorkflowSheet: View {
         }
     }
 
-    private func loadPreview(for current: SavedSeries, target: MangaSeries) async {
+    @MainActor private func loadPreview(for current: SavedSeries, target: MangaSeries) async {
         loadingPreview = true; error = nil
         defer { loadingPreview = false }
         do {
@@ -326,7 +326,7 @@ private struct MigrationWorkflowSheet: View {
         }
     }
 
-    private func apply(preview: SourceMigrationPreview) async {
+    @MainActor private func apply(preview: SourceMigrationPreview) async {
         migrating = true; error = nil
         defer { migrating = false }
         await online.mutate { store in

@@ -47,11 +47,13 @@ final class ExtensionLifecycleAndCookieTests: XCTestCase {
             sources: [SourceRecord(id: "73", name: "Demo Source", language: "en", homeURL: "https://example.invalid")]
         )
         try await store.setTrust(packageName: "com.example.extension", trusted: true, verification: verification1, expectedDigest: v1Digest)
-        let trusted1 = try XCTUnwrap(await store.snapshot().first)
+        let snap1 = await store.snapshot()
+        let trusted1 = try XCTUnwrap(snap1.first)
         XCTAssertEqual(trusted1.lifecycleState(), .disabled)
 
         try await store.setActive(packageName: "com.example.extension", active: true)
-        let active1 = try XCTUnwrap(await store.snapshot().first)
+        let snap2 = await store.snapshot()
+        let active1 = try XCTUnwrap(snap2.first)
         XCTAssertEqual(active1.lifecycleState(), .enabled)
         XCTAssertEqual(active1.lifecycleState(loadedPackages: ["com.example.extension"]), .loaded)
 
@@ -63,7 +65,8 @@ final class ExtensionLifecycleAndCookieTests: XCTestCase {
         XCTAssertEqual(staged2.previousVersion?.digest, v1Digest)
 
         try await store.setLastError(packageName: "com.example.extension", message: "ClassNotFound")
-        let failed2 = try XCTUnwrap(await store.snapshot().first)
+        let snap3 = await store.snapshot()
+        let failed2 = try XCTUnwrap(snap3.first)
         XCTAssertEqual(failed2.lifecycleState(), .failed)
         XCTAssertEqual(failed2.lastError, "ClassNotFound")
 

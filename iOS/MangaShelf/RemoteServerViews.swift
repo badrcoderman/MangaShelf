@@ -263,7 +263,7 @@ private struct RemoteServerEditorSheet: View {
         )
     }
 
-    private func test() async {
+    @MainActor private func test() async {
         testing = true; statusMessage = nil; testSucceeded = false
         defer { testing = false }
         do {
@@ -276,7 +276,7 @@ private struct RemoteServerEditorSheet: View {
         }
     }
 
-    private func save() async {
+    @MainActor private func save() async {
         saving = true; statusMessage = nil
         defer { saving = false }
         do {
@@ -330,7 +330,7 @@ struct RemoteServerCatalogView: View {
         }
     }
 
-    private func load() async {
+    @MainActor private func load() async {
         loading = true; error = nil
         defer { loading = false }
         do {
