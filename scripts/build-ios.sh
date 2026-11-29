@@ -40,10 +40,10 @@ case "$mode" in
     swift test
     mkdir -p build/Export
     unsigned_build="$(mktemp -d "$project_root/build/Unsigned-XXXXXX")"
-    trap 'rm -rf -- "$unsigned_build"' EXIT
+    trap 'rc=$?; rm -rf -- "$unsigned_build"; exit "$rc"' EXIT
     xcodebuild -project iOS/MangaShelf.xcodeproj -scheme MangaShelf \
       -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
-      "${engine_options[@]}" \
+      ${engine_options[@]+"${engine_options[@]}"} \
       -derivedDataPath "$unsigned_build" IPHONEOS_DEPLOYMENT_TARGET="$effective_target" \
       ARCHS=arm64 ONLY_ACTIVE_ARCH=NO \
       CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY='' build

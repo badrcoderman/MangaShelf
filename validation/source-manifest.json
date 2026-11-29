@@ -486,8 +486,8 @@
   },
   {
     "path": "codemagic.yaml",
-    "bytes": 1608,
-    "sha256": "850239a7847cab91e31848754febd90e11e50c80a3684079f67339bc157dc8b2"
+    "bytes": 1717,
+    "sha256": "0f472aa93e51eb2ef2756ae88670c91c62ffc4c0909cce61ed2224e1a9c57e80"
   },
   {
     "path": "docs/APP-ENGINE-BUNDLE-AR.md",
@@ -2551,8 +2551,8 @@
   },
   {
     "path": "scripts/build-ios.sh",
-    "bytes": 3321,
-    "sha256": "3058cb4b99252972cf504aec93a2632610de9ccc755c313ec8ccb809f15f1a6d"
+    "bytes": 3361,
+    "sha256": "5db514326455e57b88e3affbb448e8033345037f6e83b1429dc4ce6a753bbd6b"
   },
   {
     "path": "scripts/build-native-runtime-probe.py",

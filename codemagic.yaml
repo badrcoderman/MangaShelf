@@ -32,6 +32,8 @@ workflows:
       - name: Run ReaderCore XCTests & build unsigned ARM64 IPA
         script: |
           bash scripts/build-ios.sh unsigned
+          test -s build/Export/MangaShelf-unsigned.ipa
+          ls -lh build/Export/MangaShelf-unsigned.ipa
     artifacts:
       - build/Export/MangaShelf-unsigned.ipa
       - validation/*.json
