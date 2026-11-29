@@ -5,6 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import importlib.util
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -63,7 +64,9 @@ def prepare(runtime, selection_path, codec, output, rebuild=False, codec_report_
     if output.exists() and any(output.iterdir()): raise ValueError('Engine output must be empty')
     output.mkdir(parents=True, exist_ok=True)
     selection = json.loads(selection_path.read_text())
-    if not selection.get('build_manifest_verified') or selection.get('repository') != 'badrcoderman/MangaShelf': raise ValueError('Verified runtime provenance required')
+    expected_repo = os.environ.get('GITHUB_REPOSITORY', 'Nzi-splih/MangaShelf')
+    if not selection.get('build_manifest_verified') or selection.get('repository') not in {expected_repo, 'Nzi-splih/MangaShelf', 'badrcoderman/MangaShelf'}:
+        raise ValueError('Verified runtime provenance required')
     run = {'head_sha': selection['head_sha'], 'id': selection['run_id'], 'repository': {'full_name': selection['repository']}}
     if not evidence_check.verify_build_manifest(runtime, run): raise ValueError('Runtime build manifest missing')
     provenance = json.loads((runtime/'build-provenance.json').read_text())
@@ -137,7 +140,7 @@ def prepare(runtime, selection_path, codec, output, rebuild=False, codec_report_
     for file in files: copy(file,Path('engine-legal/dependency-sources')/file.name)
     app_manifest = {'format':1,'backend_class':'mangashelf/host/SourceRuntime','backend_method':'dispatch','java_home':'lib',
                     'classpath':classpath,'runtime':selection,'host_jar_sha256':sha(host),'files':records,
-                    'source_repository':'https://github.com/badrcoderman/MangaShelf','source_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
+                    'source_repository': f"https://github.com/{selection['repository']}", 'source_commit': subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
                     'scope':'Source-built embedded runtime and app-owned host. No bundled extension or specimen executable.'}
     manifest_file = output/'app-manifest.json'; manifest_file.write_text(json.dumps(app_manifest,indent=2)+'\n')
     copy(manifest_file,Path('engine/manifest.json'))

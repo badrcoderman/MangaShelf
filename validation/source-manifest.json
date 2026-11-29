@@ -36,8 +36,8 @@
   },
   {
     "path": "AGENT.md",
-    "bytes": 13917,
-    "sha256": "f259e14ccabe66ad2d0bdbca59ab988e0c3fce7b2f1a83a12ac6c4f6af824f8b"
+    "bytes": 13956,
+    "sha256": "8e7ff9ee9360e6e1582173ff98476ad44a6eceab5c5382f03927239d70e73023"
   },
   {
     "path": "CHANGELOG.md",
@@ -2606,8 +2606,8 @@
   },
   {
     "path": "scripts/download-ios-jvm-evidence.py",
-    "bytes": 6809,
-    "sha256": "6c79131ef39265da225ff5fe823796da82935a159cbb112df4246b063249f401"
+    "bytes": 6956,
+    "sha256": "76e7c712cf579396eb1e7a2065165f324dbe003a132963b467d1447bb90fefd7"
   },
   {
     "path": "scripts/download-pinned-repository.py",
@@ -2626,8 +2626,8 @@
   },
   {
     "path": "scripts/inspect-ios-jvm-device.py",
-    "bytes": 22036,
-    "sha256": "5580d2d01f9fc3c37e67d52181a8aa5c3cc5933df46c25ad7b552206548f9302"
+    "bytes": 22080,
+    "sha256": "0445cd13146684796016f68f5835db7947e86d4d337510be329e9b4652536f1d"
   },
   {
     "path": "scripts/inspect-reference-extension.py",
@@ -2686,8 +2686,8 @@
   },
   {
     "path": "scripts/prepare-ios-app-engine.py",
-    "bytes": 11692,
-    "sha256": "c5824e96b8e28fccd78b1a59d32a85e4ee433434aae25437154b39d0b4730a04"
+    "bytes": 11841,
+    "sha256": "61124228d45ab349b62a2d7624b4b5fa390c2ecad9c884a043b246ab1bc2c5d1"
   },
   {
     "path": "scripts/prepare-ios-jvm-source.py",
