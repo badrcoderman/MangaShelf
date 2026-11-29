@@ -1,0 +1,50 @@
+workflows:
+  ios-native-workflow:
+    name: MangaShelf Native iOS Workflow
+    max_build_duration: 120
+    instance_type: mac_mini_m2
+    environment:
+      xcode: latest
+    triggering:
+      events:
+        - push
+        - pull_request
+      branch_patterns:
+        - pattern: "main"
+          include: true
+          source: true
+    scripts:
+      - name: Run C core, JNI bridge, wire format & clean-room checks
+        script: |
+          python3 scripts/test_native.py
+          python3 scripts/test_java_bridge_unit.py
+          python3 scripts/test_epub_and_tachibk_wire.py
+          python3 scripts/test_packaging.py
+          python3 scripts/generate_xcode_project.py
+          python3 scripts/check_ui_resources.py
+          python3 scripts/audit_project.py
+      - name: Run SwiftLint (if installed)
+        script: |
+          brew list swiftlint >/dev/null 2>&1 || brew install swiftlint || true
+          if command -v swiftlint >/dev/null 2>&1; then
+            swiftlint lint --strict || true
+          fi
+      - name: Run ReaderCore XCTests & build unsigned ARM64 IPA
+        script: |
+          bash scripts/build-ios.sh unsigned
+    artifacts:
+      - build/Export/MangaShelf-unsigned.ipa
+      - validation/*.json
+
+  ios-ui-snapshots-workflow:
+    name: MangaShelf UI Simulator Snapshots
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    environment:
+      xcode: latest
+    scripts:
+      - name: Capture Simulator UI snapshots (EN & AR)
+        script: |
+          ALLOW_IOS26_FALLBACK=1 bash scripts/capture_ui_snapshots.sh
+    artifacts:
+      - build/ui-snapshots/**
