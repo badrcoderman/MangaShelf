@@ -14,7 +14,7 @@ actor ImagePipeline {
     private let diskDirectory: URL
     private let maxDiskBytes: Int64 = 180 * 1024 * 1024
     private var revision = UUID()
-    private var memoryWarningObserver: NSObjectProtocol?
+    private nonisolated(unsafe) var memoryWarningObserver: NSObjectProtocol?
 
     init() {
         memoryCache.totalCostLimit = 96 * 1024 * 1024

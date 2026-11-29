@@ -191,18 +191,23 @@ struct OnlineReaderView: View {
         .sheet(isPresented: $textOpen) { ReaderExtractedTextView(text: recognized) }
         .sheet(isPresented: $translationSheetOpen) {
             if let pages {
+                let currentPage = page
+                let snapshotImage = previewImage
+                let currentChapter = chapter
+                let currentPages = pages
+                let onlineModel = online
                 ReaderTranslationSheet(
                     coordinator: translation,
                     page: page,
                     pageCount: pages.urls.count,
                     translateCurrent: {
-                        translation.translatePage(page: page, image: previewImage) {
-                            try await online.imageData(chapter: chapter, pages: pages, index: page)
+                        translation.translatePage(page: currentPage, image: snapshotImage) {
+                            try await onlineModel.imageData(chapter: currentChapter, pages: currentPages, index: currentPage)
                         }
                     },
                     translateRange: { range in
                         translation.translateBatch(pages: range) { idx in
-                            let data = try await online.imageData(chapter: chapter, pages: pages, index: idx)
+                            let data = try await onlineModel.imageData(chapter: currentChapter, pages: currentPages, index: idx)
                             return (image: nil, data: data)
                         }
                     }

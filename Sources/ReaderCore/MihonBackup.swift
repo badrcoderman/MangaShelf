@@ -26,8 +26,10 @@ public enum MihonBackup {
         let payload = try decodeGzipIfNeeded(rawData)
         let decoded = try parse(protobuf: payload)
 
-        let online = OnlineState(series: decoded.series)
-        let library = LibraryState(categories: decoded.categories)
+        var online = OnlineState()
+        online.series = decoded.series
+        var library = LibraryState()
+        library.categories = decoded.categories
         try library.validate()
         try online.validate()
 

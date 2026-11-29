@@ -196,18 +196,21 @@ struct ReaderView: View {
         .sheet(isPresented: $textOpen) { ReaderExtractedTextView(text: recognized) }
         .sheet(isPresented: $translationSheetOpen) {
             if let session {
+                let currentPage = page
+                let snapshotImage = previewImage
+                let currentSession = session
                 ReaderTranslationSheet(
                     coordinator: translation,
                     page: page,
                     pageCount: pageCount,
                     translateCurrent: {
-                        translation.translatePage(page: page, image: previewImage) {
-                            try await session.pageData(at: page)
+                        translation.translatePage(page: currentPage, image: snapshotImage) {
+                            try await currentSession.pageData(at: currentPage)
                         }
                     },
                     translateRange: { range in
                         translation.translateBatch(pages: range) { idx in
-                            let data = try await session.pageData(at: idx)
+                            let data = try await currentSession.pageData(at: idx)
                             return (image: nil, data: data)
                         }
                     }

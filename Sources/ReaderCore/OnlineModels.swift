@@ -87,7 +87,7 @@ public struct ChapterPages: Codable, Sendable {
     }
 }
 
-public struct ChapterProgress: Codable, Sendable {
+public struct ChapterProgress: Codable, Equatable, Sendable {
     public var page = 0
     public var webtoonOffset: Double = 0
     public var pageCount = 0
@@ -107,7 +107,7 @@ public struct ChapterProgress: Codable, Sendable {
     }
 }
 
-public struct SavedSeries: Codable, Identifiable, Sendable {
+public struct SavedSeries: Codable, Identifiable, Equatable, Sendable {
     public var id: String { series.id }
     public var series: MangaSeries
     public var inLibrary = false

@@ -36,8 +36,8 @@
   },
   {
     "path": "AGENT.md",
-    "bytes": 13967,
-    "sha256": "92d0409ede2b67a7a661640f1165fbecf797513062f9c1cddbd4433a61c876e9"
+    "bytes": 13928,
+    "sha256": "c2d42da30fb813a3c168a628f3688f7a78080fb4eb8853fd330a64a9d8fdf5e1"
   },
   {
     "path": "CHANGELOG.md",
@@ -136,8 +136,8 @@
   },
   {
     "path": "Sources/ReaderCore/MihonBackup.swift",
-    "bytes": 16605,
-    "sha256": "79a4e34158ecaf6e561595ac83e75e1da8c28cc3e64e85da439b605b95118ff0"
+    "bytes": 16640,
+    "sha256": "692b9cc72c30ec7c31c185d844edd2495f36824c808e11f52e2fef6b912c6ccd"
   },
   {
     "path": "Sources/ReaderCore/NativeBridge.swift",
@@ -156,8 +156,8 @@
   },
   {
     "path": "Sources/ReaderCore/OnlineModels.swift",
-    "bytes": 13620,
-    "sha256": "72a034856ff385c7183321ddfbe2536e2feca01d0e7485a46a0254631a24502e"
+    "bytes": 13642,
+    "sha256": "97e0e371fd7885685906d9254ad638e7d4427f6f0c1e6c7a5f6ed0accb0b0378"
   },
   {
     "path": "Sources/ReaderCore/OnlineStore.swift",
@@ -442,7 +442,7 @@
   {
     "path": "Tests/ReaderCoreTests/SourceMigrationAndServersTests.swift",
     "bytes": 6617,
-    "sha256": "faa953bdc9777052307f3f9ec11028aab8ea470e4ba2332fb38838013a5ea083"
+    "sha256": "dd3020ac6fccaeb44463deb03c8b18fb140f8a2eecc38985df7f74289b04a472"
   },
   {
     "path": "Tests/ReaderCoreTests/SourcePreferenceProtocolTests.swift",
@@ -483,6 +483,11 @@
     "path": "Tests/ReaderCoreTests/UnifiedBackupTests.swift",
     "bytes": 24149,
     "sha256": "999d14228a586265123c4aa0637eff05d7b7c9c9f8e1c188d38b8402d2aaa710"
+  },
+  {
+    "path": "codemagic.yaml",
+    "bytes": 1608,
+    "sha256": "850239a7847cab91e31848754febd90e11e50c80a3684079f67339bc157dc8b2"
   },
   {
     "path": "docs/APP-ENGINE-BUNDLE-AR.md",
@@ -951,8 +956,8 @@
   },
   {
     "path": "iOS/MangaShelf/ImagePipeline.swift",
-    "bytes": 8912,
-    "sha256": "75ea0320ab21a16b5a5c6d29a671067daeec4760bbebfa28b2d0e15f56e2783a"
+    "bytes": 8932,
+    "sha256": "dd122c1035f4425c7bad3be0c7ecf19e6c4f6e2132f671d0ada64d04b816a0ed"
   },
   {
     "path": "iOS/MangaShelf/Info.plist",
@@ -1021,8 +1026,8 @@
   },
   {
     "path": "iOS/MangaShelf/OnlineReaderView.swift",
-    "bytes": 14614,
-    "sha256": "fef020a774631feb336d43983bdfd599e4e547a6fcc8d0a9bd76dd7a33ed2ea2"
+    "bytes": 14882,
+    "sha256": "6eff8a6b3e89c36f6789c07d0dc8b0e0c42a0e53971b072f9c8f7859a03be0c7"
   },
   {
     "path": "iOS/MangaShelf/PrivacyInfo.xcprivacy",
@@ -1051,8 +1056,8 @@
   },
   {
     "path": "iOS/MangaShelf/ReaderView.swift",
-    "bytes": 18840,
-    "sha256": "69e280d055eb654977a478b851bf9015fa24db52956a8f61c97d64a76ab55afb"
+    "bytes": 19002,
+    "sha256": "fa81f50c5d5c5d7404c6e0289b1ef0c70eb537aeecade476f631073ccc39880e"
   },
   {
     "path": "iOS/MangaShelf/ReadingInsightsView.swift",
@@ -1061,8 +1066,8 @@
   },
   {
     "path": "iOS/MangaShelf/RemoteServerViews.swift",
-    "bytes": 20905,
-    "sha256": "5dc9f39f69e6e3d08b55d34e43fc1f588cab0d26cff7146f6d5a67a0ae928d2c"
+    "bytes": 21014,
+    "sha256": "4552f4a245f11d75fa5f7c6175ed2e6d896535297e07662fe2f057b878e2474a"
   },
   {
     "path": "iOS/MangaShelf/Resources/CupertinoIcons.ttf",
@@ -1411,8 +1416,8 @@
   },
   {
     "path": "iOS/MangaShelf/SourceWebViewSheet.swift",
-    "bytes": 6312,
-    "sha256": "434ef76bdab2d6bc1ad589a04b95aafa3f0dd83eca98b6916da5d499c46178e6"
+    "bytes": 6436,
+    "sha256": "da364f6a2f397a73e70107c70e6c3415e540c2a9cb2d0d6cf374a12af94e3922"
   },
   {
     "path": "iOS/MangaShelf/StatusBannerCenter.swift",
@@ -2626,8 +2631,8 @@
   },
   {
     "path": "scripts/inspect-ios-jvm-device.py",
-    "bytes": 22080,
-    "sha256": "0445cd13146684796016f68f5835db7947e86d4d337510be329e9b4652536f1d"
+    "bytes": 22083,
+    "sha256": "5f0a729a4d978cfb21567e013e3ae01da6581e69935954ea75c786217d4fb991"
   },
   {
     "path": "scripts/inspect-reference-extension.py",
@@ -2686,8 +2691,8 @@
   },
   {
     "path": "scripts/prepare-ios-app-engine.py",
-    "bytes": 11841,
-    "sha256": "61124228d45ab349b62a2d7624b4b5fa390c2ecad9c884a043b246ab1bc2c5d1"
+    "bytes": 11820,
+    "sha256": "04a26930d41a0a6ab078c9ee898f0c54007399691a3cd9a50f2f74addf38e77c"
   },
   {
     "path": "scripts/prepare-ios-jvm-source.py",

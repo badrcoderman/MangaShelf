@@ -77,13 +77,13 @@ struct SourceWebViewSheet: View {
         let host = currentURL.host ?? url.host ?? ""
         ExtensionCookieStore.shared.clearCookies(forHost: host)
         let store = WKWebsiteDataStore.default().httpCookieStore
-        let cookies = await withCheckedContinuation { continuation in
+        let cookies = await withCheckedContinuation { (continuation: CheckedContinuation<[HTTPCookie], Never>) in
             store.getAllCookies { continuation.resume(returning: $0) }
         }
         for cookie in cookies {
             let domain = cookie.domain.trimmingCharacters(in: CharacterSet(charactersIn: ".")).lowercased()
             if host.isEmpty || host.lowercased() == domain || host.lowercased().hasSuffix("." + domain) {
-                await withCheckedContinuation { continuation in
+                await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
                     store.delete(cookie) { continuation.resume() }
                 }
             }
@@ -93,7 +93,7 @@ struct SourceWebViewSheet: View {
 
     @MainActor private func finishAndCaptureCookies() async {
         let store = WKWebsiteDataStore.default().httpCookieStore
-        let cookies = await withCheckedContinuation { continuation in
+        let cookies = await withCheckedContinuation { (continuation: CheckedContinuation<[HTTPCookie], Never>) in
             store.getAllCookies { continuation.resume(returning: $0) }
         }
         let targetHost = (currentURL.host ?? url.host ?? "").lowercased()

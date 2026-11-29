@@ -440,6 +440,7 @@ private struct RemoteServerReaderView: View {
 
     @State private var pages: [RemoteServerPage] = []
     @State private var page = 0
+    @State private var jumpID = 0
     @State private var controls = true
     @State private var failure: String?
 
@@ -458,7 +459,7 @@ private struct RemoteServerReaderView: View {
                     pageCount: pages.count,
                     page: page,
                     initialOffset: 0,
-                    jumpID: UUID(),
+                    jumpID: jumpID,
                     settings: settings,
                     autoScrolling: false,
                     suspended: false,
@@ -470,7 +471,7 @@ private struct RemoteServerReaderView: View {
                         return try ImagePipeline.downsample(data: data, maxPixelDimension: 2048)
                     },
                     onPosition: { pos in page = pos.page },
-                    onNavigate: { page = max(0, min(pages.count - 1, $0)) },
+                    onNavigate: jump,
                     onControls: { controls.toggle() },
                     onTouch: {},
                     onPreview: { _ in }
@@ -488,7 +489,7 @@ private struct RemoteServerReaderView: View {
                     pageCount: pages.count,
                     direction: settings.direction,
                     onClose: { dismiss() },
-                    onJump: { page = max(0, min(max(0, pages.count - 1), $0)) }
+                    onJump: jump
                 ) {
                     EmptyView()
                 }
@@ -502,5 +503,11 @@ private struct RemoteServerReaderView: View {
                 failure = AppError.describe(error)
             }
         }
+    }
+
+    private func jump(_ index: Int) {
+        guard !pages.isEmpty else { return }
+        page = max(0, min(pages.count - 1, index))
+        jumpID += 1
     }
 }

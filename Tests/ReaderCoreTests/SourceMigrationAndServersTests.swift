@@ -103,19 +103,19 @@ final class SourceMigrationAndServersTests: XCTestCase {
 
         let bangumi = TrackingAPI(service: .bangumi, transport: MockTrackTransport { req in
             XCTAssertEqual(req.url.host, "api.bgm.tv")
-            return TrackingHTTPResponse(status: 200, body: Data(#"{"id":55,"username":"bgmuser","nickname":"BGM"}"#.utf8))
+            return TrackingHTTPResponse(data: Data(#"{"id":55,"username":"bgmuser","nickname":"BGM"}"#.utf8), status: 200)
         })
         XCTAssertEqual(try await bangumi.viewer(credential: cred).name, "BGM")
 
         let mu = TrackingAPI(service: .mangaupdates, transport: MockTrackTransport { req in
             XCTAssertEqual(req.url.host, "api.mangaupdates.com")
-            return TrackingHTTPResponse(status: 200, body: Data(#"{"user_id":12,"username":"muuser"}"#.utf8))
+            return TrackingHTTPResponse(data: Data(#"{"user_id":12,"username":"muuser"}"#.utf8), status: 200)
         })
         XCTAssertEqual(try await mu.viewer(credential: cred).name, "muuser")
 
         let baka = TrackingAPI(service: .mangabaka, transport: MockTrackTransport { req in
             XCTAssertEqual(req.url.host, "api.mangabaka.dev")
-            return TrackingHTTPResponse(status: 200, body: Data(#"{"id":"u1","username":"mbuser"}"#.utf8))
+            return TrackingHTTPResponse(data: Data(#"{"id":"u1","username":"mbuser"}"#.utf8), status: 200)
         })
         XCTAssertEqual(try await baka.viewer(credential: cred).name, "mbuser")
     }
