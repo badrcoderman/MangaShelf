@@ -22,7 +22,7 @@ The reports are evidence and constraints, not permission to make claims they do 
 
 - Branch: `main` (consolidated single-branch repo; rebuilt from `improve/ios-engine-image` commit `729ab0b`, app version `1.0.0`, build `20`)
 - Local repository: `MangaShelf/`
-- Remote: `https://github.com/Nzi-splih/MangaShelf.git` (migrated from `badrcoderman/MangaShelf`)
+- Remote: `https://github.com/badrcoderman/MangaShelf.git`
 - Target OS & toolchain: `iOS 27.2` (`IPHONEOS_DEPLOYMENT_TARGET = 27.2`), `Xcode 27` (`SWIFT_VERSION = 5.0` under Swift tools `6.0`), with explicit CI fallback toggle `allow_ios26_fallback` (`iOS 26.x`). Do not silently lower the deployment target.
 - The Linux workspace (Fedora 38) cannot run `swift`, `javac`, or `xcodebuild`. A passing C/JNI/Python/resource verification check is NOT a substitute for Xcode compilation or physical iPhone verification; always distinguish host `PASS` from `BLOCKED — missing Xcode` / `BLOCKED — missing device`.
 

@@ -64,8 +64,8 @@ def prepare(runtime, selection_path, codec, output, rebuild=False, codec_report_
     if output.exists() and any(output.iterdir()): raise ValueError('Engine output must be empty')
     output.mkdir(parents=True, exist_ok=True)
     selection = json.loads(selection_path.read_text())
-    expected_repo = os.environ.get('GITHUB_REPOSITORY', 'Nzi-splih/MangaShelf')
-    if not selection.get('build_manifest_verified') or selection.get('repository') not in {expected_repo, 'Nzi-splih/MangaShelf', 'badrcoderman/MangaShelf'}:
+    expected_repo = os.environ.get('GITHUB_REPOSITORY', 'badrcoderman/MangaShelf')
+    if not selection.get('build_manifest_verified') or selection.get('repository') not in {expected_repo, 'badrcoderman/MangaShelf'}:
         raise ValueError('Verified runtime provenance required')
     run = {'head_sha': selection['head_sha'], 'id': selection['run_id'], 'repository': {'full_name': selection['repository']}}
     if not evidence_check.verify_build_manifest(runtime, run): raise ValueError('Runtime build manifest missing')

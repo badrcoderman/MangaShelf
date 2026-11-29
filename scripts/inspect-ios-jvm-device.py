@@ -348,7 +348,7 @@ def main():
         parser.add_argument("--" + name, required=True, type=Path)
     parser.add_argument("--expected-device-commit", required=True)
     parser.add_argument("--runtime-run-id", required=True, type=int)
-    parser.add_argument("--repository", default=os.environ.get("GITHUB_REPOSITORY", "Nzi-splih/MangaShelf"))
+    parser.add_argument("--repository", default=os.environ.get("GITHUB_REPOSITORY", "badrcoderman/MangaShelf"))
     parser.add_argument("--expected-version", default="0.1.1")
     parser.add_argument("--expected-build", default="2")
     parser.add_argument("--legacy-runtime-without-utf8-fix", action="store_true",
