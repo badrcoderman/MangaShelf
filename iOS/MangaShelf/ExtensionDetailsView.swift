@@ -54,7 +54,7 @@ struct ExtensionDetailsView: View {
                         .foregroundStyle(ShelfStyle.secondary)
                         .padding(14)
                         .frame(maxWidth: .infinity, alignment: .leading)
-                        .background(ShelfStyle.surface, in: RoundedRectangle(cornerRadius: 12))
+                        .background(ShelfStyle.card, in: RoundedRectangle(cornerRadius: 12))
                         .padding(.horizontal, 16)
                         .padding(.bottom, 8)
                         .accessibilityIdentifier("extension.last-error")

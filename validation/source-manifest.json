@@ -946,8 +946,8 @@
   },
   {
     "path": "iOS/MangaShelf/ExtensionDetailsView.swift",
-    "bytes": 14583,
-    "sha256": "27caf5a39a3afed28d9a4e21010e593da0f7423b15e904e219085e433b2f0ed7"
+    "bytes": 14580,
+    "sha256": "db1587b29d50167e9079520b9aeae3b7495efb21f96cb1a6e473fee059bf0015"
   },
   {
     "path": "iOS/MangaShelf/HistoryView.swift",
