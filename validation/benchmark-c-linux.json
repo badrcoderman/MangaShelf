@@ -1,0 +1,63 @@
+{
+  "backend": "c",
+  "platform": "Linux-6.15.4-crashnt-3-x86_64-with-glibc2.37",
+  "machine": "x86_64",
+  "benchmarks": [
+    {
+      "name": "cbz_stored_40p_8mb_x3",
+      "median_ms": 56.4814,
+      "mean_ms": 56.4421,
+      "p95_ms": 56.5488,
+      "throughput_mb_s": 424.92,
+      "ops_per_sec": 2124.59
+    },
+    {
+      "name": "cbz_deflate_40p_8mb_x2",
+      "median_ms": 159.9067,
+      "mean_ms": 159.9527,
+      "p95_ms": 160.4007,
+      "throughput_mb_s": 100.06,
+      "ops_per_sec": 500.29
+    },
+    {
+      "name": "gzip_decode_4mb_x5",
+      "median_ms": 138.6328,
+      "mean_ms": 138.8623,
+      "p95_ms": 139.235,
+      "throughput_mb_s": 201.42,
+      "ops_per_sec": 36.07
+    },
+    {
+      "name": "protobuf_scan_x10",
+      "median_ms": 146.0164,
+      "mean_ms": 145.9811,
+      "p95_ms": 146.1244,
+      "throughput_mb_s": 382.47,
+      "ops_per_sec": 19723806.04
+    },
+    {
+      "name": "bridge_dispatch_1t_750k_ops",
+      "median_ms": 31.0146,
+      "mean_ms": 31.0157,
+      "p95_ms": 31.0514,
+      "throughput_mb_s": 0.0,
+      "ops_per_sec": 24182183.93
+    },
+    {
+      "name": "bridge_dispatch_4t_1500k_ops",
+      "median_ms": 283.5828,
+      "mean_ms": 284.1831,
+      "p95_ms": 292.8576,
+      "throughput_mb_s": 0.0,
+      "ops_per_sec": 5289459.78
+    },
+    {
+      "name": "fuzz_60k_inputs",
+      "median_ms": 722.053,
+      "mean_ms": 721.826,
+      "p95_ms": 722.053,
+      "throughput_mb_s": 0.0,
+      "ops_per_sec": 83096.39
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+#!/usr/bin/env python3
+"""Build MangaShelf's Rust native static/shared libraries for host, iOS device, or iOS Simulator."""
+import argparse
+import os
+import platform
+import shutil
+import subprocess
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+RUST_MANIFEST = ROOT / "rust" / "Cargo.toml"
+CARGO_TARGET = ROOT / "build" / "rust-target"
+
+
+def cargo_bin() -> str:
+    env_bin = shutil.which("cargo")
+    if env_bin:
+        return env_bin
+    home_cargo = Path.home() / ".cargo" / "bin" / "cargo"
+    if home_cargo.is_file():
+        return str(home_cargo)
+    raise RuntimeError("cargo is not installed. Ensure Rust/Cargo is on PATH or in ~/.cargo/bin.")
+
+
+def rustup_bin() -> str | None:
+    env_bin = shutil.which("rustup")
+    if env_bin:
+        return env_bin
+    home_rustup = Path.home() / ".cargo" / "bin" / "rustup"
+    if home_rustup.is_file():
+        return str(home_rustup)
+    return None
+
+
+def ensure_target(triple: str):
+    rustup = rustup_bin()
+    if not rustup:
+        return
+    installed = subprocess.check_output([rustup, "target", "list", "--installed"], text=True).splitlines()
+    if triple not in installed:
+        subprocess.run([rustup, "target", "add", triple], check=True)
+
+
+def host_triple() -> str:
+    sys_name = platform.system()
+    mach = platform.machine()
+    if sys_name == "Darwin":
+        return "aarch64-apple-darwin" if mach == "arm64" else "x86_64-apple-darwin"
+    if sys_name == "Linux":
+        return "aarch64-unknown-linux-gnu" if mach == "aarch64" else "x86_64-unknown-linux-gnu"
+    raise RuntimeError(f"Unsupported host platform: {sys_name}/{mach}")
+
+
+def build_native(target_mode: str, app_engine: bool = False, profile: str = "release") -> Path:
+    cargo = cargo_bin()
+    cargo_dir = str(Path(cargo).parent)
+    env = os.environ.copy()
+    env["PATH"] = f"{cargo_dir}{os.pathsep}{env.get('PATH', '')}"
+    env["CARGO_TARGET_DIR"] = str(CARGO_TARGET)
+
+    if target_mode == "host":
+        triple = host_triple()
+        rustflags = env.get("RUSTFLAGS", "")
+    elif target_mode == "ios":
+        triple = "aarch64-apple-ios"
+        rustflags = (env.get("RUSTFLAGS", "") + " -C target-feature=+crc").strip()
+    elif target_mode == "ios-sim":
+        triple = "aarch64-apple-ios-sim"
+        rustflags = (env.get("RUSTFLAGS", "") + " -C target-feature=+crc").strip()
+    else:
+        raise ValueError(f"Unsupported target mode: {target_mode}")
+
+    ensure_target(triple)
+    if rustflags:
+        env["RUSTFLAGS"] = rustflags
+
+    cmd = [cargo, "build", "--manifest-path", str(RUST_MANIFEST), "-p", "mangashelf-native", "--target", triple]
+    if profile == "release":
+        cmd.append("--release")
+    if app_engine:
+        cmd.extend(["--features", "app-engine"])
+
+    subprocess.run(cmd, cwd=ROOT, env=env, check=True)
+
+    artifact_dir = CARGO_TARGET / triple / profile
+    out_dir = ROOT / "build" / "rust-lib" / target_mode
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    static_src = artifact_dir / "libmangashelf_native.a"
+    if not static_src.is_file():
+        raise RuntimeError(f"Expected Rust static library not found: {static_src}")
+    shutil.copyfile(static_src, out_dir / "libmangashelf_native.a")
+
+    if target_mode == "host":
+        for ext in (".so", ".dylib"):
+            dyn_src = artifact_dir / f"libmangashelf_native{ext}"
+            if dyn_src.is_file():
+                shutil.copyfile(dyn_src, out_dir / f"libmangashelf_native{ext}")
+
+    return out_dir / "libmangashelf_native.a"
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--target", choices=["host", "ios", "ios-sim"], default="host")
+    parser.add_argument("--app-engine", action="store_true")
+    parser.add_argument("--profile", choices=["release", "debug"], default="release")
+    args = parser.parse_args()
+    out = build_native(args.target, app_engine=args.app_engine, profile=args.profile)
+    print(f"Built Rust native library: {out}")
+
+
+if __name__ == "__main__":
+    main()

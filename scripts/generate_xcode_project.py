@@ -28,9 +28,6 @@ file_refs=[]; source_builds=[]
 for path in sorted((ROOT/"iOS/MangaShelf").glob("*.swift")):
     ref=add("file:"+path.name,"PBXFileReference",lastKnownFileType="sourcecode.swift",path="MangaShelf/"+path.name,sourceTree="<group>")
     file_refs.append(ref);source_builds.append(add("build:"+path.name,"PBXBuildFile",fileRef=ref))
-for name in ["MSJavaRuntime.c","MSJavaBridge.c","MSAppEngine.c"]:
-    ref=add("native-file:"+name,"PBXFileReference",lastKnownFileType="sourcecode.c.c",path="../runtime-native/"+name,sourceTree="<group>")
-    file_refs.append(ref);source_builds.append(add("native-build:"+name,"PBXBuildFile",fileRef=ref))
 engine_config=add("engine-config","PBXFileReference",lastKnownFileType="text.xcconfig",path="MangaShelf/EngineBase.xcconfig",sourceTree="<group>")
 file_refs.append(engine_config)
 privacy=add("privacy","PBXFileReference",lastKnownFileType="text.xml",path="MangaShelf/PrivacyInfo.xcprivacy",sourceTree="<group>")

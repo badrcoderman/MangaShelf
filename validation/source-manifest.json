@@ -16,8 +16,8 @@
   },
   {
     "path": ".github/workflows/ios.yml",
-    "bytes": 5762,
-    "sha256": "fd061639320c0ac11277a72d8af8b47af1d3bc6b1637d3cccee7c61154ddd910"
+    "bytes": 6092,
+    "sha256": "98b3b12afe64bc53c2a13af8edde3d64d100c6b6b3717d5b63210760d2c3f437"
   },
   {
     "path": ".github/workflows/ui-snapshots.yml",
@@ -26,8 +26,8 @@
   },
   {
     "path": ".gitignore",
-    "bytes": 151,
-    "sha256": "b119952d76c97b5afdf175796932b0440281c17dbc2a1da46021d70d159a6ca3"
+    "bytes": 159,
+    "sha256": "f86f9469a42d5a572f75fe9b277dc512fc73815cfa8c1feb737517627f050e32"
   },
   {
     "path": ".swiftlint.yml",
@@ -51,23 +51,13 @@
   },
   {
     "path": "Package.swift",
-    "bytes": 847,
-    "sha256": "a83c1c89febee5032a02093d0807b33c5f5cab88effc0007dca09b00a9b60510"
+    "bytes": 836,
+    "sha256": "3267a1ab4a6133fbe08f31df7abc6e6515413e9bb9354d72ae2b180821e9c277"
   },
   {
     "path": "README-AR.md",
     "bytes": 10053,
     "sha256": "1d1592f3fbdfe8d4bcf92991d56b8bd015086366f220ed286e0e93d9296310a7"
-  },
-  {
-    "path": "Sources/CSafeArchive/MSJNIBridge.c",
-    "bytes": 5553,
-    "sha256": "ab24a6573e5ec58ca9d76c0abe7188b7fe2cfd564ba70f629d1fef1a0ca32ded"
-  },
-  {
-    "path": "Sources/CSafeArchive/archive.c",
-    "bytes": 9524,
-    "sha256": "4a90c1d060bf777ad6667b6f7cc1490384ac205973a5af3c89b7b4a8144ccaf9"
   },
   {
     "path": "Sources/CSafeArchive/include/CSafeArchive.h",
@@ -78,6 +68,11 @@
     "path": "Sources/CSafeArchive/include/MSJNIBridge.h",
     "bytes": 4733,
     "sha256": "82e3c0b91bd05be62c2e0fabc7b492494bf0ddeefe33cd8598d4a2b5c36d9e55"
+  },
+  {
+    "path": "Sources/CSafeArchive/module.modulemap",
+    "bytes": 82,
+    "sha256": "c555072336310a3b91803020500195ca42a6f50d75ad3dd844712e7a08dbd953"
   },
   {
     "path": "Sources/ReaderCore/Archive.swift",
@@ -390,6 +385,11 @@
     "sha256": "fd8fae3d0b1a6d3ee14f672702e03525cecfabe75dc4db69bb968a07edecc405"
   },
   {
+    "path": "Tests/ReaderCoreTests/PerformanceBenchmarkTests.swift",
+    "bytes": 2263,
+    "sha256": "a460d239c7a9455d6b73c14928f02f3126ecf2c0ad94c32c8d01340640600cec"
+  },
+  {
     "path": "Tests/ReaderCoreTests/PhaseThreeLibraryTests.swift",
     "bytes": 8298,
     "sha256": "9cf5b6dd719204a8716883796fa38fbfe0fb0f3e002da69e4ba5ccea143e9efb"
@@ -486,8 +486,8 @@
   },
   {
     "path": "codemagic.yaml",
-    "bytes": 1717,
-    "sha256": "0f472aa93e51eb2ef2756ae88670c91c62ffc4c0909cce61ed2224e1a9c57e80"
+    "bytes": 3306,
+    "sha256": "c88e21d5b1173cda06cadb9d153ea5263f0ee028acc7d55c512f6ad840edff62"
   },
   {
     "path": "docs/APP-ENGINE-BUNDLE-AR.md",
@@ -941,8 +941,8 @@
   },
   {
     "path": "iOS/MangaShelf/EngineBase.xcconfig",
-    "bytes": 370,
-    "sha256": "879049be4f1c7a1f2ba93c8fbf35e3cdb4b90beb42e4eccfbe4ed54507e469eb"
+    "bytes": 653,
+    "sha256": "95d8f2450d3b36c90ba440279b17aafc8c90fd79df4dfbe07f49335edd79856a"
   },
   {
     "path": "iOS/MangaShelf/ExtensionDetailsView.swift",
@@ -1456,8 +1456,8 @@
   },
   {
     "path": "iOS/MangaShelf.xcodeproj/project.pbxproj",
-    "bytes": 28250,
-    "sha256": "ae2a742eae5b9e6dd33ea55fa9d1f6b729ee360e04bb141b4209b2a2664843af"
+    "bytes": 27191,
+    "sha256": "9cafa64cfe6b00c1543b4bfae672d440ffc6748441690cc911cf1faec4166d42"
   },
   {
     "path": "iOS/MangaShelf.xcodeproj/xcshareddata/xcschemes/MangaShelf.xcscheme",
@@ -2060,19 +2060,9 @@
     "sha256": "e93e031636ebb14c39e4a67fb00cd877678fcc47672c16e8fea749b36bde1762"
   },
   {
-    "path": "runtime-native/MSAppEngine.c",
-    "bytes": 985,
-    "sha256": "28e69cc167c3587b7a14c56ce6236f192f128d84980a84084200b5d65a90c91e"
-  },
-  {
     "path": "runtime-native/MSAppEngine.h",
     "bytes": 666,
     "sha256": "c80810cee1a1016aceee429dbffaffb76ad68405ab7da2f38da4821c826e5e75"
-  },
-  {
-    "path": "runtime-native/MSJavaBridge.c",
-    "bytes": 7365,
-    "sha256": "91319c6f32890290af9fedb383513acf07f8dba9e8ef930df906f32cacd20215"
   },
   {
     "path": "runtime-native/MSJavaBridge.h",
@@ -2080,19 +2070,9 @@
     "sha256": "35b7a909ab24ea1f304a41e04881ae86f77d7f9f44fdee7df8b0ff83ad6a2518"
   },
   {
-    "path": "runtime-native/MSJavaRuntime.c",
-    "bytes": 17850,
-    "sha256": "095bda656e0dce84f6697f40bad8538dbc21cf2c14fe46500af9c72e4a050bdf"
-  },
-  {
     "path": "runtime-native/MSJavaRuntime.h",
     "bytes": 4108,
     "sha256": "bf604d03f93a5db7a318704376d827319334a190d12ae888090e15b677cf50a6"
-  },
-  {
-    "path": "runtime-native/MSZstdJNI.c",
-    "bytes": 17789,
-    "sha256": "ebb9b243a6486657b8ea66f4a6c813f79aa8d42dcfcd067a3b03f529f962af36"
   },
   {
     "path": "runtime-native/MSZstdJNI.h",
@@ -2103,11 +2083,6 @@
     "path": "runtime-native/README.md",
     "bytes": 6294,
     "sha256": "fff6bb596c1d6c01a5cb833b75c8289c14dc8a4bb4a9eb08f74192300770663d"
-  },
-  {
-    "path": "runtime-native/host_probe.c",
-    "bytes": 16633,
-    "sha256": "27299909331eeab6a10342af4d01f9b870bbd66aec8cdea15dc966d290f0f368"
   },
   {
     "path": "runtime-native/ios-probe/main.m",
@@ -2128,16 +2103,6 @@
     "path": "runtime-native/tests/BridgeFixture.java",
     "bytes": 1968,
     "sha256": "ecd977c91078c4c8d4202a8b183484abd7bc8301746c66e5cef82a3c4783e7f4"
-  },
-  {
-    "path": "runtime-native/tests/java_bridge_net_unit.c",
-    "bytes": 4650,
-    "sha256": "5c8e0014061233b5e61150630fdb5b01808a1059e70712a90d907109b46ca932"
-  },
-  {
-    "path": "runtime-native/tests/java_bridge_test.c",
-    "bytes": 11395,
-    "sha256": "8f01ffa6f293844202158ad58f0dcfb1ea1e5e6f3c5a3b324dbf083459e10b96"
   },
   {
     "path": "runtime-native/third_party/openjdk-jni/ADDITIONAL_LICENSE_INFO",
@@ -2490,11 +2455,6 @@
     "sha256": "66a8c3f71d12ea6e797e4f622f31f3f8f81c41b36f48cad4f5de7d8bfb6aac0a"
   },
   {
-    "path": "runtime-native/zstd_host_check.c",
-    "bytes": 2689,
-    "sha256": "f3fa3f8e7140a230daad2fc8ffb2b535b274afc4b0612757fb3cd45d359ecc89"
-  },
-  {
     "path": "runtime-probe/plugin/probe/SourceProbe.java",
     "bytes": 232,
     "sha256": "8c483b5bbf236b79bf25e2bf1e17ce9c922b5dee3425a7dd207ab640c21e86c4"
@@ -2525,19 +2485,99 @@
     "sha256": "8d344d6193a49e3d32090c97b8a42684a5a6faf1fb170daa9d7d8ef29b4352d7"
   },
   {
+    "path": "rust/Cargo.lock",
+    "bytes": 221,
+    "sha256": "0e4240ff1646e4e5cf441aa89ce0f650c163f1454eba2c29805e205bbfcdec24"
+  },
+  {
+    "path": "rust/Cargo.toml",
+    "bytes": 162,
+    "sha256": "6abd3a41cd0d9eb64770ca2363433a9c071f1e2641a505efacd7ace460561df0"
+  },
+  {
+    "path": "rust/mangashelf-native/Cargo.toml",
+    "bytes": 227,
+    "sha256": "d233cd69efb0062f053e4fb9df5f9c28c9b4cb93830663df46ace96295a9fdf3"
+  },
+  {
+    "path": "rust/mangashelf-native/build.rs",
+    "bytes": 54,
+    "sha256": "67c06ee2a565214840c40b2d5bc125f7e9571b0d681267ee7e9e22dfbc1363ab"
+  },
+  {
+    "path": "rust/mangashelf-native/src/app_engine.rs",
+    "bytes": 1734,
+    "sha256": "95f2c59ff251f67c48d5f6ddf502b78c03619b11f78ad43da7a70b471cb21b31"
+  },
+  {
+    "path": "rust/mangashelf-native/src/archive.rs",
+    "bytes": 21679,
+    "sha256": "1428d9996efaaae4a514a6933e543f10396174254f5d7a33192722da76aff1ad"
+  },
+  {
+    "path": "rust/mangashelf-native/src/bin/fuzz_native.rs",
+    "bytes": 2683,
+    "sha256": "84d0bf84f37d1740f73d4267c2c79429c8ed745bd79a73e5ded202c8544cd054"
+  },
+  {
+    "path": "rust/mangashelf-native/src/bridge.rs",
+    "bytes": 9331,
+    "sha256": "996c505ebd1ad040c4ba6132aaa89eec5571e85f5d81a6aed10c70aa237f72e8"
+  },
+  {
+    "path": "rust/mangashelf-native/src/java_bridge.rs",
+    "bytes": 11488,
+    "sha256": "e7b9cd2d50a8ae89eeb54ab7c5d34fcb37660ab0a14e440847246a92331763ac"
+  },
+  {
+    "path": "rust/mangashelf-native/src/java_runtime.rs",
+    "bytes": 28990,
+    "sha256": "64863c7abd33ec43c81ddad5146bbf2828370c5715184ae087bd5ef79033335f"
+  },
+  {
+    "path": "rust/mangashelf-native/src/jni_sys.rs",
+    "bytes": 26086,
+    "sha256": "7266bf6486701961c461ed8ec83ecabe3f50b95f44c7b583c84b88360de24c16"
+  },
+  {
+    "path": "rust/mangashelf-native/src/lib.rs",
+    "bytes": 225,
+    "sha256": "948efa6c1a949c7b84657d3c834e05846d295821b31d9654bd7bfa1ca41ad920"
+  },
+  {
+    "path": "rust/mangashelf-native/tests/bridge_regression.rs",
+    "bytes": 15041,
+    "sha256": "24c91d47b047fcb8552ff7bd87e1c65c15cf1bc31b2074fecac3617d1c60300d"
+  },
+  {
+    "path": "rust/mangashelf-native/tests/java_bridge_net_unit.rs",
+    "bytes": 6248,
+    "sha256": "db9290c08937ad03ee4c58d8f1a69c05b0c84ca585622ae3f39832ea3207d623"
+  },
+  {
+    "path": "rust/mangashelf-zstd-jni/Cargo.toml",
+    "bytes": 217,
+    "sha256": "00e24bfbc86bfa68329646fee0c8532a16d64b05638488602bd381bc94c68652"
+  },
+  {
+    "path": "rust/mangashelf-zstd-jni/src/lib.rs",
+    "bytes": 25588,
+    "sha256": "013dbaa0b3fbdc047de680784df15aa0589c16fd046a08b9ff6cb83383ae8c2b"
+  },
+  {
     "path": "scripts/analyze_tachimanga_package.py",
     "bytes": 13410,
     "sha256": "8190211a22f7ecc638d946cd10e12cc7a16c63a2a897e95e3e85b6c8939a229a"
   },
   {
     "path": "scripts/audit_project.py",
-    "bytes": 4051,
-    "sha256": "7aadeffd67bf4ee3ca12a29e2dda9676580fa7d6d2495aef9c067ee0f3bb17b1"
+    "bytes": 4066,
+    "sha256": "a539a7b0f76bbd0af681078c6107203c207883331c353295591429ccd6d03397"
   },
   {
-    "path": "scripts/bridge_regression.c",
-    "bytes": 13290,
-    "sha256": "5a3321b52bfea3129266ebd227bba8b0d9befae85101c29ad5038c937108b607"
+    "path": "scripts/benchmark_native.py",
+    "bytes": 15173,
+    "sha256": "d6aa58ab2ed0050d5f49eb6f2b0e81a239d276efff1c39af773b6e117ae8c9d2"
   },
   {
     "path": "scripts/build-ios-jvm-device-probe.sh",
@@ -2551,8 +2591,8 @@
   },
   {
     "path": "scripts/build-ios.sh",
-    "bytes": 3361,
-    "sha256": "5db514326455e57b88e3affbb448e8033345037f6e83b1429dc4ce6a753bbd6b"
+    "bytes": 3912,
+    "sha256": "eb29c37ec63c43cd21ac2a33176e5e4fc009b88211d0ab1d411ddfeb6cd2d58e"
   },
   {
     "path": "scripts/build-native-runtime-probe.py",
@@ -2570,9 +2610,14 @@
     "sha256": "ef7394922eac721ae796ec2f745f889e73669e2256cb9f1815868d6313282d92"
   },
   {
+    "path": "scripts/build-rust-native.py",
+    "bytes": 4013,
+    "sha256": "9d86f04483aebec6ae58424490770d7cf36bcc80d6505165bc6a131c03e31f05"
+  },
+  {
     "path": "scripts/build-zstd-native.py",
-    "bytes": 8515,
-    "sha256": "31f61dbd64ce2b5187a26878522531503bc8844f0fa9597926d36cdf22d16c33"
+    "bytes": 11944,
+    "sha256": "f418147b0bcbedfb15082d089d2a0d0babef894e8a8a1c9ce89243caad91b9f6"
   },
   {
     "path": "scripts/build_ui_comparison.py",
@@ -2620,14 +2665,9 @@
     "sha256": "d5657e1393af5bb474bc53f2d551db8e37774d1e381248020825a46506318786"
   },
   {
-    "path": "scripts/fuzz_native.c",
-    "bytes": 1539,
-    "sha256": "e9d5a1cc24cdfba659f52c695b32849a673c8a7abad704c89e3b5e01d5038054"
-  },
-  {
     "path": "scripts/generate_xcode_project.py",
-    "bytes": 11094,
-    "sha256": "dbfbf7fe46e71c30814237e15552d51238e723f787194ec6e1d01b03336741c7"
+    "bytes": 10788,
+    "sha256": "57582bb827cbbef718b6a15a7eb2af748c1fe5e97f846cd822b091f1ce41f621"
   },
   {
     "path": "scripts/inspect-ios-jvm-device.py",
@@ -2756,8 +2796,8 @@
   },
   {
     "path": "scripts/run_sanitizers.py",
-    "bytes": 1747,
-    "sha256": "a054cd9b3088f824d39ff4713c3246e45102d82ebe0dcca70f318b3b240f9993"
+    "bytes": 1665,
+    "sha256": "8106ae6a58271c7b5eb29d6a50585d58df2d2ca8e2fabe1d75c1531c2712fd20"
   },
   {
     "path": "scripts/seed_ui_simulator.py",
@@ -2831,13 +2871,13 @@
   },
   {
     "path": "scripts/test_bridge.py",
-    "bytes": 3468,
-    "sha256": "47200290b3770d90f817538cb9fec0f96447da30f48514ebdea65d442a2ba847"
+    "bytes": 2376,
+    "sha256": "126f0bbcdce333fa991b828467a0be5e07999236b95a671469620d3843f13bbb"
   },
   {
     "path": "scripts/test_epub_and_tachibk_wire.py",
-    "bytes": 6716,
-    "sha256": "c17e855bf958b58b0ccc6d9a12a4925623e8d2d5240c3710ae07327577a516ee"
+    "bytes": 6566,
+    "sha256": "cc6c453054189177065908f9b167d91fed5f3fc68cc790a64f6f7c81a11afa1f"
   },
   {
     "path": "scripts/test_extension_runner.py",
@@ -2861,13 +2901,13 @@
   },
   {
     "path": "scripts/test_java_bridge_unit.py",
-    "bytes": 1187,
-    "sha256": "743eee61643a4aaab42dc9d2cbd4e1d4878d6a8ec6db8cb18109e2fad9867c17"
+    "bytes": 844,
+    "sha256": "16e4e875cbf6acdda6cd0c40ef9e7d5b99a3c9f8947d7fdc68ff53aba3829f42"
   },
   {
     "path": "scripts/test_native.py",
-    "bytes": 11441,
-    "sha256": "7e4a674639b241aa9c829bd57ae7d5faaa2e56adae281126baf6c292210c2ffc"
+    "bytes": 11287,
+    "sha256": "cea1254465e33d5542312b239c3fd01bab6ef3a3183ffb94003c1361487d7bdf"
   },
   {
     "path": "scripts/test_packaging.py",

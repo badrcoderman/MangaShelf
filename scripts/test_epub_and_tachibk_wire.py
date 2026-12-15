@@ -1,19 +1,18 @@
 #!/usr/bin/env python3
-"""Linux C/Python wire tests for EPUB ZIP containers and Mihon .tachibk gzip+protobuf payloads."""
+"""Rust/Python wire tests for EPUB ZIP containers and Mihon .tachibk gzip+protobuf payloads."""
 
 import ctypes as C
 import gzip
 import io
 import pathlib
+import platform
 import struct
 import subprocess
-import tempfile
+import sys
 import unittest
 import zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-SRC = ROOT / "Sources/CSafeArchive/archive.c"
-INC = ROOT / "Sources/CSafeArchive/include"
 
 MS_OK = 0
 MS_DONE = 6
@@ -65,12 +64,10 @@ class MSPBField(C.Structure):
     ]
 
 
-def compile_library(tmpdir: pathlib.Path):
-    out = tmpdir / "libcsafearchive_wire.so"
-    subprocess.run(
-        ["cc", "-std=c11", "-shared", "-fPIC", "-O2", "-I", str(INC), str(SRC), "-lz", "-o", str(out)],
-        check=True,
-    )
+def compile_library():
+    subprocess.run([sys.executable, str(ROOT / "scripts/build-rust-native.py"), "--target", "host"], check=True)
+    ext = ".dylib" if platform.system() == "Darwin" else ".so"
+    out = ROOT / "build/rust-lib/host" / f"libmangashelf_native{ext}"
     lib = C.CDLL(str(out))
     lib.ms_zip_open.argtypes = [C.c_void_p, C.c_size_t, MSZipLimits, C.POINTER(MSZip)]
     lib.ms_zip_open.restype = C.c_int
@@ -115,12 +112,11 @@ def pb_float32(field: int, val: float) -> bytes:
 class EPUBAndTachibkWireTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls._tmpdir = tempfile.TemporaryDirectory()
-        cls.lib = compile_library(pathlib.Path(cls._tmpdir.name))
+        cls.lib = compile_library()
 
     @classmethod
     def tearDownClass(cls):
-        cls._tmpdir.cleanup()
+        pass
 
     def test_synthetic_epub_container_opens_and_extracts_through_csafearchive(self):
         buf = io.BytesIO()

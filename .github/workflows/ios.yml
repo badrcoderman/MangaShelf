@@ -33,8 +33,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Run C native, JNI bridge, resource & clean-room audit checks
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-unknown-linux-gnu,x86_64-unknown-linux-gnu
+      - name: Run Rust native, JNI bridge, resource & clean-room audit checks
         run: |
+          python3 scripts/build-rust-native.py --target host
           python3 scripts/test_native.py
           python3 scripts/run_sanitizers.py
           python3 scripts/test_bridge.py
@@ -84,6 +88,9 @@ jobs:
           swift --version
           SDK_VERSION=$(xcrun --sdk iphoneos --show-sdk-version)
           echo "SDK_VERSION=$SDK_VERSION" >> "$GITHUB_ENV"
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin,aarch64-apple-ios,aarch64-apple-ios-sim
       - name: SwiftLint strict check
         run: |
           if command -v swiftlint >/dev/null 2>&1; then

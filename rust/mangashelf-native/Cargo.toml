@@ -1,0 +1,15 @@
+[package]
+name = "mangashelf-native"
+version = "1.0.0"
+edition = "2021"
+build = "build.rs"
+
+[lib]
+name = "mangashelf_native"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[features]
+default = []
+app-engine = []
+
+[dependencies]

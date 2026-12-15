@@ -9,7 +9,7 @@ import xml.etree.ElementTree as ET
 import zipfile
 
 ROOT=Path(__file__).resolve().parents[1]
-ignored={".git",".build","build","build-artifacts","__pycache__","validation",".agents"}
+ignored={".git",".build","build","target","build-artifacts","__pycache__","validation",".agents"}
 forbidden_suffixes={".ipa",".dylib",".so",".a",".class",".jar",".apk",".framework"}
 magic={b"\xcf\xfa\xed\xfe",b"\xfe\xed\xfa\xcf",b"\xca\xfe\xba\xbe",b"\x7fELF"}
 # These three pinned test archives contain deliberately truncated 10-byte class
@@ -30,7 +30,7 @@ for path in sorted(ROOT.rglob("*")):
     if path.suffix in forbidden_suffixes and not pinned_fixture:failures.append(f"prebuilt executable: {relative}")
     if data[:4] in magic:failures.append(f"binary executable signature: {relative}")
     if path.name in {"res.zip","modules","Tachimanga"}:failures.append(f"specimen payload: {relative}")
-    if path.suffix in {".swift",".c",".h",".pbxproj"}:
+    if path.suffix in {".swift",".c",".h",".rs",".pbxproj"}:
         text=data.decode()
         for term in ["dlopen(","Firebase", "blatantsPatch", "MobileSubstrate", "NSAllowsArbitraryLoads"]:
             if term in text:failures.append(f"unexpected implementation dependency {term}: {relative}")

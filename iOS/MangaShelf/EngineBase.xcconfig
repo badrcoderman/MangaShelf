@@ -1,2 +1,4 @@
 SWIFT_OBJC_BRIDGING_HEADER = $(SRCROOT)/MangaShelf/MangaShelf-Bridging-Header.h
 HEADER_SEARCH_PATHS = $(inherited) "$(SRCROOT)/../runtime-native" "$(SRCROOT)/../Sources/CSafeArchive/include" "$(SRCROOT)/../runtime-native/third_party/openjdk-jni/src/java.base/share/native/include" "$(SRCROOT)/../runtime-native/third_party/openjdk-jni/src/java.base/unix/native/include"
+OTHER_LDFLAGS[sdk=iphoneos*] = $(inherited) -Xlinker -force_load -Xlinker "$(SRCROOT)/../build/rust-lib/ios/libmangashelf_native.a" -lz
+OTHER_LDFLAGS[sdk=iphonesimulator*] = $(inherited) -Xlinker -force_load -Xlinker "$(SRCROOT)/../build/rust-lib/ios-sim/libmangashelf_native.a" -lz

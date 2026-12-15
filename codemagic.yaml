@@ -5,6 +5,10 @@ workflows:
     instance_type: mac_mini_m2
     environment:
       xcode: latest
+    cache:
+      cache_paths:
+        - ~/.cargo
+        - ~/.rustup
     triggering:
       events:
         - push
@@ -14,16 +18,31 @@ workflows:
           include: true
           source: true
     scripts:
-      - name: Run C native, JNI bridge, wire format & clean-room checks
+      - name: Ensure Rust toolchain & Apple targets
         script: |
+          export PATH="$HOME/.cargo/bin:$PATH"
+          if ! command -v rustup >/dev/null 2>&1; then
+            curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain stable --profile minimal
+          fi
+          rustup target add aarch64-apple-ios aarch64-apple-ios-sim aarch64-apple-darwin
+          rustc --version
+          cargo --version
+      - name: Run Rust native, JNI bridge, wire format, fuzz & clean-room checks
+        script: |
+          export PATH="$HOME/.cargo/bin:$PATH"
+          export CARGO_TARGET_DIR="$PWD/build/rust-target"
+          python3 scripts/build-rust-native.py --target host
+          cargo test --manifest-path rust/Cargo.toml -- --test-threads=1
           python3 scripts/test_native.py
+          python3 scripts/test_bridge.py
           python3 scripts/test_java_bridge_unit.py
           python3 scripts/test_epub_and_tachibk_wire.py
+          python3 scripts/run_sanitizers.py
           python3 scripts/test_packaging.py
           python3 scripts/generate_xcode_project.py
           python3 scripts/check_ui_resources.py
           python3 scripts/audit_project.py
-          python3 scripts/benchmark_native.py --backend c --output validation/benchmark-c-macos.json
+          python3 scripts/benchmark_native.py --backend rust --output validation/benchmark-rust-macos.json
       - name: Run SwiftLint (if installed)
         script: |
           brew list swiftlint >/dev/null 2>&1 || brew install swiftlint || true
@@ -32,6 +51,7 @@ workflows:
           fi
       - name: Run ReaderCore XCTests & build unsigned ARM64 IPA
         script: |
+          export PATH="$HOME/.cargo/bin:$PATH"
           bash scripts/build-ios.sh unsigned
           test -s build/Export/MangaShelf-unsigned.ipa
           ls -lh build/Export/MangaShelf-unsigned.ipa
@@ -46,8 +66,18 @@ workflows:
     environment:
       xcode: latest
     scripts:
+      - name: Ensure Rust toolchain & Apple targets
+        script: |
+          export PATH="$HOME/.cargo/bin:$PATH"
+          if ! command -v rustup >/dev/null 2>&1; then
+            curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain stable --profile minimal
+          fi
+          rustup target add aarch64-apple-ios aarch64-apple-ios-sim aarch64-apple-darwin
+          python3 scripts/build-rust-native.py --target ios-sim
+          python3 scripts/build-rust-native.py --target host
       - name: Capture Simulator UI snapshots (EN & AR)
         script: |
+          export PATH="$HOME/.cargo/bin:$PATH"
           ALLOW_IOS26_FALLBACK=1 bash scripts/capture_ui_snapshots.sh
     artifacts:
       - build/ui-snapshots/**

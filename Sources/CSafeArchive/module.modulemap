@@ -1,0 +1,4 @@
+module CSafeArchive [system] {
+    header "include/CSafeArchive.h"
+    export *
+}

@@ -1,0 +1,15 @@
+[package]
+name = "mangashelf-zstd-jni"
+version = "1.0.0"
+edition = "2021"
+
+[lib]
+name = "mslzstd_jni"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[features]
+default = []
+static-jni = []
+testing = []
+
+[dependencies]

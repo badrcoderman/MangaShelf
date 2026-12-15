@@ -1,23 +1,22 @@
 #!/usr/bin/env python3
-"""Compile and exercise the exact C core consumed by the iOS Swift package."""
+"""Compile and exercise the Rust core consumed by the iOS Swift package."""
 import ctypes as C
 import gzip
 import io
 import json
 from pathlib import Path
+import platform
 import random
 import struct
 import subprocess
-import tempfile
+import sys
 import unittest
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-TEMP = tempfile.TemporaryDirectory(prefix="mangashelf-native-")
-LIB = Path(TEMP.name) / "libmangashelf.so"
-subprocess.run(["cc", "-std=c11", "-Wall", "-Wextra", "-Wconversion", "-Werror", "-O2", "-shared", "-fPIC",
-                "-I", str(ROOT / "Sources/CSafeArchive/include"), str(ROOT / "Sources/CSafeArchive/archive.c"),
-                "-lz", "-o", str(LIB)], check=True)
+subprocess.run([sys.executable, str(ROOT / "scripts/build-rust-native.py"), "--target", "host"], check=True)
+ext = ".dylib" if platform.system() == "Darwin" else ".so"
+LIB = ROOT / "build/rust-lib/host" / f"libmangashelf_native{ext}"
 lib = C.CDLL(str(LIB))
 
 class Limits(C.Structure):
@@ -180,8 +179,8 @@ if __name__ == "__main__":
     result=unittest.TextTestRunner(verbosity=2).run(suite)
     report={"native_tests":result.testsRun,"failures":len(result.failures),"errors":len(result.errors),
             "random_pb_and_zip_cases":3000,"mutated_zip_cases":1500,
-            "compiler":"system cc with -Wall -Wextra -Wconversion -Werror", "swift_tests":"not run on Linux without Swift",
-            "ios_build":"not run; Xcode is unavailable"}
+            "compiler":"rustc release (mangashelf-native cdylib)", "swift_tests":"run separately via swift test",
+            "ios_build":"see ios build workflow"}
     destination=ROOT/"validation"; destination.mkdir(exist_ok=True)
     (destination/"native-test-results.json").write_text(json.dumps(report,indent=2)+"\n")
     raise SystemExit(0 if result.wasSuccessful() else 1)

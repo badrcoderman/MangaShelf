@@ -30,7 +30,7 @@ def digest(path): return hashlib.sha256(path.read_bytes()).hexdigest()
 def build(target='host'):
     lock, vendor = source.verify()
     out = ROOT/'build/zstd-native'/target; out.mkdir(parents=True, exist_ok=True)
-    inputs = [Path(__file__), *source.inputs(), ROOT/'runtime-native/MSZstdJNI.c', ROOT/'runtime-native/MSZstdJNI.h']
+    inputs = [Path(__file__), *source.inputs(), ROOT/'rust/mangashelf-zstd-jni/src/lib.rs', ROOT/'rust/mangashelf-zstd-jni/Cargo.toml', ROOT/'runtime-native/MSZstdJNI.h']
     if target == 'ios': inputs.append(ROOT/'scripts/verify_ios_archive.py')
     report = {'recorded_at': datetime.now(timezone.utc).isoformat(), 'passed': False,
               'scope': 'Pinned source-built native codec and authored JNI adapter. iOS target is compile/link inspection only, never device execution.',
@@ -51,7 +51,16 @@ def build(target='host'):
             raise RuntimeError('Supported native targets are Linux/macOS host or iOS device on macOS')
         if target == 'ios' and (platform.system() != 'Darwin' or not shutil.which('xcrun')):
             raise RuntimeError('iOS compilation requires macOS/Xcode; no host fallback')
-        compiler = ['xcrun', '--sdk', 'iphoneos', 'clang'] if target == 'ios' else [shutil.which('clang') or 'cc']
+        def pick_host_cc():
+            candidates = []
+            if os.environ.get('CC'): candidates.append(os.environ['CC'])
+            for c in [shutil.which('cc'), '/usr/bin/clang', shutil.which('clang'), 'gcc']:
+                if c and c not in candidates: candidates.append(c)
+            for c in candidates:
+                probe, _ = run([c, '--version'])
+                if probe.returncode == 0: return [c]
+            return ['cc']
+        compiler = ['xcrun', '--sdk', 'iphoneos', 'clang'] if target == 'ios' else pick_host_cc()
         report['compiler'] = checked([*compiler, '--version']).stdout
         common = ['-std=c11', '-O2', '-fvisibility=hidden', '-DZSTD_DISABLE_ASM=1',
                   '-DZSTDLIB_VISIBLE=__attribute__((visibility("hidden")))']
@@ -78,25 +87,67 @@ def build(target='host'):
         failed = [entry for result, entry in results if result.returncode]
         if failed: raise RuntimeError('Zstd C compilation failed: '+failed[0]['stderr'][-4000:])
 
-        def adapter(label, defines):
-            output = out/('MSZstdJNI-'+label+'.o')
-            checked([*compiler, *common, *includes, '-Wall', '-Wextra', '-Werror', *defines,
-                     '-c', ROOT/'runtime-native/MSZstdJNI.c', '-o', output])
-            return output
+        cargo_bin = shutil.which('cargo') or str(Path.home()/'.cargo/bin/cargo')
+        rustup_bin = shutil.which('rustup') or str(Path.home()/'.cargo/bin/rustup')
+        if target == 'ios':
+            rust_triple = 'aarch64-apple-ios'
+        elif platform.system() == 'Darwin':
+            rust_triple = 'aarch64-apple-darwin' if platform.machine() == 'arm64' else 'x86_64-apple-darwin'
+        else:
+            rust_triple = 'aarch64-unknown-linux-gnu' if platform.machine() == 'aarch64' else 'x86_64-unknown-linux-gnu'
+        if Path(rustup_bin).is_file() or shutil.which('rustup'):
+            installed_targets = subprocess.check_output([rustup_bin, 'target', 'list', '--installed'], text=True).splitlines()
+            if rust_triple not in installed_targets:
+                checked([rustup_bin, 'target', 'add', rust_triple])
 
-        def archive(label, extra):
+        zstd_upstream = out/'libzstd_upstream.a'; zstd_upstream.unlink(missing_ok=True)
+        if target == 'ios': checked(['xcrun', '--sdk', 'iphoneos', 'ar', 'rcs', zstd_upstream, *objects])
+        else: checked(['ar', 'rcs', zstd_upstream, *objects])
+
+        def build_rust_jni(features):
+            cargo_env = os.environ.copy()
+            cargo_env['CARGO_TARGET_DIR'] = str(ROOT/'build/rust-target')
+            cargo_env['PATH'] = f"{Path(cargo_bin).parent}{os.pathsep}{cargo_env.get('PATH', '')}"
+            if target == 'ios':
+                cargo_env['RUSTFLAGS'] = (cargo_env.get('RUSTFLAGS', '') + ' -C target-feature=+crc').strip()
+            cmd = [cargo_bin, 'build', '--manifest-path', str(ROOT/'rust/Cargo.toml'),
+                   '-p', 'mangashelf-zstd-jni', '--target', rust_triple, '--release']
+            if features:
+                cmd += ['--no-default-features', '--features', ','.join(features)]
+            res = subprocess.run(cmd, cwd=ROOT, env=cargo_env, capture_output=True, text=True, timeout=180)
+            report['commands'].append({'command': cmd, 'exit_code': res.returncode, 'stdout': res.stdout, 'stderr': res.stderr})
+            if res.returncode: raise RuntimeError('Rust Zstd JNI build failed: '+res.stderr[-4000:])
+            src_a = ROOT/'build/rust-target'/rust_triple/'release/libmslzstd_jni.a'
+            dst_a = out/('libmslzstd_jni-'+('-'.join(features) or 'dyn')+'.a')
+            shutil.copyfile(src_a, dst_a)
+            return dst_a
+
+        def merge_archives(label, jni_archive):
             output = out/label; output.unlink(missing_ok=True)
-            if target == 'ios': checked(['xcrun', '--sdk', 'iphoneos', 'ar', 'rcs', output, *objects, extra])
-            else: checked(['ar', 'rcs', output, *objects, extra])
+            if target == 'ios':
+                checked(['xcrun', '--sdk', 'iphoneos', 'libtool', '-static', '-o', output, zstd_upstream, jni_archive])
+            elif platform.system() == 'Darwin':
+                checked(['xcrun', 'libtool', '-static', '-o', output, zstd_upstream, jni_archive])
+            else:
+                out_rel = output.name
+                zstd_rel = zstd_upstream.relative_to(out)
+                jni_rel = jni_archive.relative_to(out)
+                mri = f'CREATE {out_rel}\nADDLIB {zstd_rel}\nADDLIB {jni_rel}\nSAVE\nEND\n'
+                res = subprocess.run(['ar', '-M'], input=mri, cwd=out, capture_output=True, text=True, timeout=60)
+                report['commands'].append({'command': ['ar', '-M'], 'exit_code': res.returncode, 'stdout': res.stdout, 'stderr': res.stderr})
+                if res.returncode: raise RuntimeError('ar merge failed: '+res.stderr)
             return output
 
-        production = archive('libmslzstd.a', adapter('static', ['-DMSL_ZSTD_STATIC=1']))
+        production = merge_archives('libmslzstd.a', build_rust_jni(['static-jni']))
         artifacts = [production]
         if target == 'host':
-            test_static = archive('libmslzstd-test.a', adapter('test-static', ['-DMSL_ZSTD_STATIC=1', '-DMSL_ZSTD_TESTING=1']))
-            dynamic_adapter = adapter('test-dynamic', ['-DMSL_ZSTD_TESTING=1'])
+            test_static = merge_archives('libmslzstd-test.a', build_rust_jni(['static-jni', 'testing']))
+            dynamic_jni = build_rust_jni(['testing'])
             shared = out/('libmslzstd.dylib' if platform.system() == 'Darwin' else 'libmslzstd.so')
-            checked([*compiler, '-dynamiclib' if platform.system() == 'Darwin' else '-shared', *objects, dynamic_adapter, '-pthread', '-o', shared])
+            if platform.system() == 'Darwin':
+                checked([*compiler, '-dynamiclib', *objects, '-Wl,-force_load,'+str(dynamic_jni), '-pthread', '-o', shared])
+            else:
+                checked([*compiler, '-shared', *objects, '-Wl,--whole-archive', dynamic_jni, '-Wl,--no-whole-archive', '-pthread', '-ldl', '-lm', '-o', shared])
             artifacts += [test_static, shared]
         else:
             platform_result = checked(['python3', ROOT/'scripts/verify_ios_archive.py', production])
