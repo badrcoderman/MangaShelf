@@ -14,7 +14,7 @@ workflows:
           include: true
           source: true
     scripts:
-      - name: Run C core, JNI bridge, wire format & clean-room checks
+      - name: Run C native, JNI bridge, wire format & clean-room checks
         script: |
           python3 scripts/test_native.py
           python3 scripts/test_java_bridge_unit.py
@@ -23,6 +23,7 @@ workflows:
           python3 scripts/generate_xcode_project.py
           python3 scripts/check_ui_resources.py
           python3 scripts/audit_project.py
+          python3 scripts/benchmark_native.py --backend c --output validation/benchmark-c-macos.json
       - name: Run SwiftLint (if installed)
         script: |
           brew list swiftlint >/dev/null 2>&1 || brew install swiftlint || true
