@@ -486,8 +486,8 @@
   },
   {
     "path": "codemagic.yaml",
-    "bytes": 7069,
-    "sha256": "91cd769e9a42d4d50ab469dad93b656c108ea0a05771a5fd57d42674b7685582"
+    "bytes": 7179,
+    "sha256": "03a44b3de270379d31382d253e45035d5d441772c348d32b924b27943e9f65f5"
   },
   {
     "path": "docs/APP-ENGINE-BUNDLE-AR.md",
@@ -1406,8 +1406,8 @@
   },
   {
     "path": "iOS/MangaShelf/ShelfOverflow.swift",
-    "bytes": 6082,
-    "sha256": "52e3c3ab95249ff7e165e42ae345623dc21dba9832c0f1b3d48b87a3834a7fc5"
+    "bytes": 5921,
+    "sha256": "09266b2b880acc16b0d6e9704a71e96c813ef3c45af8368562e4441fab06ba57"
   },
   {
     "path": "iOS/MangaShelf/ShelfScreenPreviews.swift",

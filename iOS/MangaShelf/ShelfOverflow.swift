@@ -39,7 +39,7 @@ private struct ShelfOverflowModifier: ViewModifier {
             .overlay {
                 if isPresented {
                     GeometryReader { geometry in
-                        ZStack(alignment: direction == .rightToLeft ? .topLeading : .topTrailing) {
+                        ZStack(alignment: .topLeading) {
                             Color.clear
                                 .contentShape(Rectangle())
                                 .onTapGesture { dismiss() }
@@ -94,9 +94,8 @@ private struct ShelfOverflowModifier: ViewModifier {
                             .focusEffectDisabled()
                             .focused($keyboardFocused)
                             .onKeyPress(.escape) { dismiss(); return .handled }
-                            .padding(.top, 52)
-                            .padding(.trailing, direction == .rightToLeft ? 0 : 12)
-                            .padding(.leading, direction == .rightToLeft ? 12 : 0)
+                            .padding(.top, 8)
+                            .padding(.leading, 8)
                             .transition(.opacity)
                         }.environment(\.layoutDirection, .leftToRight)
                     }

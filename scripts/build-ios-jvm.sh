@@ -55,7 +55,6 @@ host_sdk="$(xcrun --sdk macosx --show-sdk-path)"
 (
   cd "$mobile"
   bash configure --with-conf-name=mangashelf-host-tools \
-    --enable-headless-only \
     --disable-warnings-as-errors --with-jvm-variants=server \
     --with-debug-level=release --with-native-debug-symbols=none \
     --with-boot-jdk="$JAVA_HOME" \
@@ -68,7 +67,6 @@ test -x "$build_jdk/bin/jlink"
 (
   cd "$mobile"
   bash configure --with-conf-name=mangashelf-ios-zero \
-    --enable-headless-only \
     --disable-warnings-as-errors --openjdk-target=aarch64-macos-ios \
     --with-jvm-variants=zero --with-debug-level=release \
     --with-boot-jdk="$JAVA_HOME" --with-build-jdk="$build_jdk" --with-sysroot="$sdk" \
