@@ -22,8 +22,10 @@ final class StageTwoThreeSnapshots: XCTestCase {
     @MainActor private func tap(_ id: String, app: XCUIApplication) {
         let control = element(id, app: app)
         XCTAssertTrue(control.waitForExistence(timeout: 15), id)
-        for _ in 0..<5 {
-            if control.isHittable { break }
+        for _ in 0..<6 {
+            let tabBar = !id.hasPrefix("tab.") ? app.buttons["tab.2"].firstMatch : nil
+            let tabTop = (tabBar?.exists == true) ? (tabBar!.frame.minY - 4) : app.frame.maxY
+            if control.isHittable && control.frame.maxY <= tabTop { break }
             app.scrollViews.firstMatch.swipeUp()
         }
         XCTAssertTrue(control.isHittable, id); control.tap()

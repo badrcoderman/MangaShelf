@@ -64,10 +64,14 @@ workflows:
           export IOS_DEPLOYMENT_TARGET="$IOS_TARGET"
           echo "iOS SDK: $SDK_VER -> Deployment target: $IOS_DEPLOYMENT_TARGET"
 
+          export HOMEBREW_NO_AUTO_UPDATE=1
           for pkg in autoconf automake libtool texinfo; do
             brew list "$pkg" >/dev/null 2>&1 || brew install "$pkg"
           done
-          xcrun --sdk macosx -f metal >/dev/null 2>&1 || xcodebuild -downloadComponent MetalToolchain || true
+          if ! xcrun metal -v >/dev/null 2>&1; then
+            xcodebuild -downloadComponent MetalToolchain
+          fi
+          xcrun metal -v
 
           mkdir -p ~/.cache/temurin-26 ~/.cache/temurin-25
           if ! python3 -c 'import sys; from pathlib import Path; sys.exit(0 if any(Path.home().joinpath(".cache/temurin-26").rglob("Contents/Home/bin/java")) else 1)'; then

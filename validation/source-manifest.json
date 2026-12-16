@@ -486,8 +486,8 @@
   },
   {
     "path": "codemagic.yaml",
-    "bytes": 7179,
-    "sha256": "03a44b3de270379d31382d253e45035d5d441772c348d32b924b27943e9f65f5"
+    "bytes": 7259,
+    "sha256": "4f25cdabf914acd2d4ac4e6e895e81d0f58a7cc99b9e71d41b0c67733cf0817c"
   },
   {
     "path": "docs/APP-ENGINE-BUNDLE-AR.md",
@@ -1491,13 +1491,13 @@
   },
   {
     "path": "iOS/MangaShelfUISnapshots/StageTwoThreeSnapshots.swift",
-    "bytes": 10281,
-    "sha256": "88dc1ca370faf856e0a5b946adbdc7ed8045aa162eb74acbcd533693165e6f7b"
+    "bytes": 10494,
+    "sha256": "3ead4a35548a8170e2bab22983dfc231f9f4585c91911bf7ce482155d5abeef9"
   },
   {
     "path": "iOS/MangaShelfUISnapshots/TabSnapshots.swift",
-    "bytes": 15511,
-    "sha256": "1837bde8f459e982714772c2a8932792ad0ccd0106b9947c5b08f9db497df605"
+    "bytes": 15849,
+    "sha256": "d21c3e22ce12a5c4bacd2ca4a68efde7e741ca57b85a4a2b7feba65df1f03ccb"
   },
   {
     "path": "runtime-host/README.md",

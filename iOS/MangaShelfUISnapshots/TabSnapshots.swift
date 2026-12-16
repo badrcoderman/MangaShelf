@@ -31,7 +31,9 @@ final class TabSnapshots: XCTestCase {
     @MainActor private func reveal(_ row: XCUIElement, app: XCUIApplication, towardBottom: Bool) {
         XCTAssertTrue(row.waitForExistence(timeout: 10))
         for _ in 0..<6 {
-            if row.isHittable { break }
+            let tabBar = app.buttons["tab.2"].firstMatch
+            let tabTop = tabBar.exists ? tabBar.frame.minY - 4 : app.frame.maxY
+            if row.isHittable && row.frame.maxY <= tabTop { break }
             if towardBottom { app.scrollViews.firstMatch.swipeUp() }
             else { app.scrollViews.firstMatch.swipeDown() }
         }
@@ -189,8 +191,10 @@ final class TabSnapshots: XCTestCase {
         for (page, symbol) in settings {
             let row = app.buttons["settings." + symbol].firstMatch
             XCTAssertTrue(row.waitForExistence(timeout: 10))
-            for _ in 0..<5 {
-                if row.isHittable { break }
+            for _ in 0..<6 {
+                let tabBar = app.buttons["tab.2"].firstMatch
+                let tabTop = tabBar.exists ? tabBar.frame.minY - 4 : app.frame.maxY
+                if row.isHittable && row.frame.maxY <= tabTop { break }
                 app.scrollViews.firstMatch.swipeUp()
             }
             XCTAssertTrue(row.isHittable, "The settings destination must be reachable through the real More page.")
