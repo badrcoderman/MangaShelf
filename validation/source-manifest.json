@@ -2761,8 +2761,8 @@
   },
   {
     "path": "scripts/prepare-ios-app-engine.py",
-    "bytes": 11820,
-    "sha256": "04a26930d41a0a6ab078c9ee898f0c54007399691a3cd9a50f2f74addf38e77c"
+    "bytes": 13284,
+    "sha256": "2f57f5f4f91ecc08a930671d892d3155e3fea40f3ba3fe6a017d999e47906f38"
   },
   {
     "path": "scripts/prepare-ios-jvm-source.py",

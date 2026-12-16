@@ -60,6 +60,25 @@ def checked_legal(item, cache):
     return path
 
 
+def dedupe_rust_runtime(archive):
+    """libmslzstd.a and libmangashelf_native.a are both force-loaded Rust staticlibs and each
+    embeds the same std/core/compiler_builtins objects (832 duplicate symbols at link time).
+    Keep only this crate's own objects and the Zstd C objects; the runtime comes from the other archive."""
+    import re
+    ar = ['xcrun', '--sdk', 'iphoneos', 'ar'] if shutil.which('xcrun') else ['ar']
+    ranlib = ['xcrun', '--sdk', 'iphoneos', 'ranlib'] if shutil.which('xcrun') else ['ranlib']
+    members = subprocess.run([*ar, 't', str(archive)], check=True, capture_output=True, text=True).stdout.split('\n')
+    own = re.compile(r'^mslzstd_jni-[0-9a-f]+\.mslzstd_jni\.')
+    doomed = [m for m in members if m and (m.startswith('compiler_builtins-') or (m.startswith('mslzstd_jni-') and not own.match(m)))]
+    if not any(own.match(m) for m in members): raise ValueError('Codec archive lost its own Rust objects')
+    for index in range(0, len(doomed), 40):
+        subprocess.run([*ar, 'd', str(archive), *doomed[index:index+40]], check=True)
+    subprocess.run([*ranlib, str(archive)], check=True)
+    remaining = subprocess.run([*ar, 't', str(archive)], check=True, capture_output=True, text=True).stdout.split('\n')
+    if any(m.startswith('compiler_builtins-') for m in remaining): raise ValueError('Duplicate Rust runtime members remain')
+    return len(doomed)
+
+
 def prepare(runtime, selection_path, codec, output, rebuild=False, codec_report_path=None):
     if output.exists() and any(output.iterdir()): raise ValueError('Engine output must be empty')
     output.mkdir(parents=True, exist_ok=True)
@@ -98,8 +117,9 @@ def prepare(runtime, selection_path, codec, output, rebuild=False, codec_report_
     archives = [runtime/f'static-libs/lib/lib{name}.a' for name in ['java','net','nio','zip','jimage','verify']]
     archives += [runtime/'static-libs/lib/zero/libjvm.a', runtime/'ffi/lib/libffi.a', codec_archive]
     for archive in archives:
-        check = platform_check.verify(archive.read_bytes())
         target = native/archive.name; shutil.copyfile(archive, target)
+        if archive == codec_archive: dedupe_rust_runtime(target)
+        check = platform_check.verify(target.read_bytes())
         native_records.append({'path': str(target.relative_to(output)), 'bytes': target.stat().st_size, 'sha256': sha(target), 'platform_check': check})
 
     image = (runtime/'jre').resolve()
