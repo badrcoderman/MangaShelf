@@ -60,25 +60,6 @@ def checked_legal(item, cache):
     return path
 
 
-def dedupe_rust_runtime(archive):
-    """libmslzstd.a and libmangashelf_native.a are both force-loaded Rust staticlibs and each
-    embeds the same std/core/compiler_builtins objects (832 duplicate symbols at link time).
-    Keep only this crate's own objects and the Zstd C objects; the runtime comes from the other archive."""
-    import re
-    ar = ['xcrun', '--sdk', 'iphoneos', 'ar'] if shutil.which('xcrun') else ['ar']
-    ranlib = ['xcrun', '--sdk', 'iphoneos', 'ranlib'] if shutil.which('xcrun') else ['ranlib']
-    members = subprocess.run([*ar, 't', str(archive)], check=True, capture_output=True, text=True).stdout.split('\n')
-    own = re.compile(r'^mslzstd_jni-[0-9a-f]+\.mslzstd_jni\.')
-    doomed = [m for m in members if m and (m.startswith('compiler_builtins-') or (m.startswith('mslzstd_jni-') and not own.match(m)))]
-    if not any(own.match(m) for m in members): raise ValueError('Codec archive lost its own Rust objects')
-    for index in range(0, len(doomed), 40):
-        subprocess.run([*ar, 'd', str(archive), *doomed[index:index+40]], check=True)
-    subprocess.run([*ranlib, str(archive)], check=True)
-    remaining = subprocess.run([*ar, 't', str(archive)], check=True, capture_output=True, text=True).stdout.split('\n')
-    if any(m.startswith('compiler_builtins-') for m in remaining): raise ValueError('Duplicate Rust runtime members remain')
-    return len(doomed)
-
-
 def prepare(runtime, selection_path, codec, output, rebuild=False, codec_report_path=None):
     if output.exists() and any(output.iterdir()): raise ValueError('Engine output must be empty')
     output.mkdir(parents=True, exist_ok=True)
@@ -105,6 +86,11 @@ def prepare(runtime, selection_path, codec, output, rebuild=False, codec_report_
     codec_archive = codec/'libmslzstd.a'
     recorded = next(item for item in codec_report['artifacts'] if item['path'].endswith('/libmslzstd.a'))
     if sha(codec_archive) != recorded['sha256']: raise ValueError('Codec archive changed')
+    # The codec report verifies the standalone Rust+Zstd JNI archive; the app links only
+    # its C Zstd objects because the JNI adapter is embedded in libmangashelf_native.a.
+    codec_c_archive = codec/'libzstd_upstream.a'
+    recorded_c = next(item for item in codec_report['artifacts'] if item['path'].endswith('/libzstd_upstream.a'))
+    if sha(codec_c_archive) != recorded_c['sha256']: raise ValueError('Codec C archive changed')
 
     bundle = output/'bundle'; native = output/'native'; bundle.mkdir(); native.mkdir()
     records = []; native_records = []
@@ -113,12 +99,11 @@ def prepare(runtime, selection_path, codec, output, rebuild=False, codec_report_
         destination.parent.mkdir(parents=True, exist_ok=True); shutil.copyfile(source, destination)
         records.append({'path': str(relative), 'bytes': destination.stat().st_size, 'sha256': sha(destination)})
     # Exactly the VM/native libraries already exercised by the source-built iPhone
-    # fixture, plus the production codec. No launcher, debugger or specimen code.
+    # fixture, plus the verified C Zstd codec objects. No launcher, debugger or specimen code.
     archives = [runtime/f'static-libs/lib/lib{name}.a' for name in ['java','net','nio','zip','jimage','verify']]
-    archives += [runtime/'static-libs/lib/zero/libjvm.a', runtime/'ffi/lib/libffi.a', codec_archive]
+    archives += [runtime/'static-libs/lib/zero/libjvm.a', runtime/'ffi/lib/libffi.a', codec_c_archive]
     for archive in archives:
         target = native/archive.name; shutil.copyfile(archive, target)
-        if archive == codec_archive: dedupe_rust_runtime(target)
         check = platform_check.verify(target.read_bytes())
         native_records.append({'path': str(target.relative_to(output)), 'bytes': target.stat().st_size, 'sha256': sha(target), 'platform_check': check})
 

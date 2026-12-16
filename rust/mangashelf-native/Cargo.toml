@@ -11,5 +11,7 @@ crate-type = ["staticlib", "cdylib", "rlib"]
 [features]
 default = []
 app-engine = []
+embedded-zstd = ["dep:mangashelf-zstd-jni", "mangashelf-zstd-jni/static-jni"]
 
 [dependencies]
+mangashelf-zstd-jni = { path = "../mangashelf-zstd-jni", optional = true }

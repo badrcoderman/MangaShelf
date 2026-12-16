@@ -5,6 +5,9 @@ version = 4
 [[package]]
 name = "mangashelf-native"
 version = "1.0.0"
+dependencies = [
+ "mangashelf-zstd-jni",
+]
 
 [[package]]
 name = "mangashelf-zstd-jni"

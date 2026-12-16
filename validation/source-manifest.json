@@ -2511,8 +2511,8 @@
   },
   {
     "path": "rust/Cargo.lock",
-    "bytes": 221,
-    "sha256": "0e4240ff1646e4e5cf441aa89ce0f650c163f1454eba2c29805e205bbfcdec24"
+    "bytes": 264,
+    "sha256": "c8adcbac8573c480421446f9aba1084e84fcf59c04b82ad49b45138d8a39dcf7"
   },
   {
     "path": "rust/Cargo.toml",
@@ -2521,8 +2521,8 @@
   },
   {
     "path": "rust/mangashelf-native/Cargo.toml",
-    "bytes": 227,
-    "sha256": "d233cd69efb0062f053e4fb9df5f9c28c9b4cb93830663df46ace96295a9fdf3"
+    "bytes": 380,
+    "sha256": "58c6f45f8f66a390c5465a75bc76529c98d3b83818a53f6fe01461bd4e1df631"
   },
   {
     "path": "rust/mangashelf-native/build.rs",
@@ -2566,8 +2566,8 @@
   },
   {
     "path": "rust/mangashelf-native/src/lib.rs",
-    "bytes": 225,
-    "sha256": "948efa6c1a949c7b84657d3c834e05846d295821b31d9654bd7bfa1ca41ad920"
+    "bytes": 1538,
+    "sha256": "7f46ddd2a21ccfef083688748724dec30f924ff890b5f42f1d555031aa866462"
   },
   {
     "path": "rust/mangashelf-native/tests/bridge_regression.rs",
@@ -2581,8 +2581,8 @@
   },
   {
     "path": "rust/mangashelf-zstd-jni/Cargo.toml",
-    "bytes": 199,
-    "sha256": "058f1cd753f838cf6fb0f96adb5efcadce0a9b74a271ba84276b3b390708bdac"
+    "bytes": 207,
+    "sha256": "8f37fda2b5963075896d39b4a445110b19fe542895a240e68eea7978ce0238b6"
   },
   {
     "path": "rust/mangashelf-zstd-jni/src/lib.rs",
@@ -2636,13 +2636,13 @@
   },
   {
     "path": "scripts/build-rust-native.py",
-    "bytes": 4523,
-    "sha256": "6caa6a86415fb1ec37b9484aee1b14be58ccaecdf1d98a78078dbc17a8e8cc01"
+    "bytes": 6365,
+    "sha256": "d4a1d5109624f6afbfcba0ac9d0a9d345d9912804a04fa25358b9b4af9c53cc4"
   },
   {
     "path": "scripts/build-zstd-native.py",
-    "bytes": 12050,
-    "sha256": "87cd9858b4ffdb1b9d75bde06965ecbfd313a25db209a6ece0d6dd086abd7574"
+    "bytes": 12065,
+    "sha256": "f601cb7f8aa770a34d62fd5973d49a94baf45f0914d564c29bce157440331815"
   },
   {
     "path": "scripts/build_ui_comparison.py",
@@ -2761,8 +2761,8 @@
   },
   {
     "path": "scripts/prepare-ios-app-engine.py",
-    "bytes": 13284,
-    "sha256": "2f57f5f4f91ecc08a930671d892d3155e3fea40f3ba3fe6a017d999e47906f38"
+    "bytes": 12271,
+    "sha256": "e40013221db793045628d7de6306051afdb9fc03f6a46eece1dec0ffbb3d4410"
   },
   {
     "path": "scripts/prepare-ios-jvm-source.py",

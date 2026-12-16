@@ -140,7 +140,7 @@ def build(target='host'):
             return output
 
         production = merge_archives('libmslzstd.a', build_rust_jni(['static-jni']))
-        artifacts = [production]
+        artifacts = [production, zstd_upstream]
         if target == 'host':
             test_static = merge_archives('libmslzstd-test.a', build_rust_jni(['static-jni', 'testing']))
             dynamic_jni = build_rust_jni(['testing'])

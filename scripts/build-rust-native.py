@@ -51,6 +51,34 @@ def host_triple() -> str:
     raise RuntimeError(f"Unsupported host platform: {sys_name}/{mach}")
 
 
+def verify_embedded_codec_exports(archive: Path):
+    required = {
+        "JNI_OnLoad_mslzstd", "JNI_OnUnload_mslzstd", "msl_zstd_shutdown",
+        "Java_com_squareup_zstd_JniZstdKt_createJniZstd",
+        "Java_com_squareup_zstd_JniZstdKt_jniGetErrorName",
+        "Java_com_squareup_zstd_JniZstdKt_createZstdCompressor",
+        "Java_com_squareup_zstd_JniZstdKt_createZstdDecompressor",
+        "Java_com_squareup_zstd_JniZstdCompressor_setParameter",
+        "Java_com_squareup_zstd_JniZstdCompressor_compressStream2",
+        "Java_com_squareup_zstd_JniZstdCompressor_close",
+        "Java_com_squareup_zstd_JniZstdDecompressor_decompressStream",
+        "Java_com_squareup_zstd_JniZstdDecompressor_close",
+    }
+    nm = shutil.which("nm") or "nm"
+    args = [nm, "-gU", str(archive)] if platform.system() == "Darwin" else [nm, "-g", "--defined-only", str(archive)]
+    output = subprocess.check_output(args, text=True)
+    defined = set()
+    for line in output.splitlines():
+        fields = line.split()
+        if len(fields) >= 3 and fields[-2] in "TDBRSVW":
+            defined.add(fields[-1].removeprefix("_"))
+    missing = sorted(required - defined)
+    if missing:
+        raise RuntimeError(f"Embedded codec JNI exports missing from {archive}: {', '.join(missing)}")
+    if any(name.startswith("Java_mangashelf_host_ZstdNativeTestHooks") for name in defined):
+        raise RuntimeError(f"Embedded codec test hooks leaked into {archive}")
+
+
 def build_native(target_mode: str, app_engine: bool = False, profile: str = "release") -> Path:
     cargo = cargo_bin()
     cargo_dir = str(Path(cargo).parent)
@@ -81,7 +109,10 @@ def build_native(target_mode: str, app_engine: bool = False, profile: str = "rel
         if profile == "release":
             cmd.append("--release")
         if app_engine:
-            cmd.extend(["--features", "app-engine"])
+            # The device engine links a single Rust staticlib. Embedding the codec JNI
+            # crate here shares one std/hashbrown copy instead of force-loading two
+            # Rust staticlibs with duplicate runtime symbols.
+            cmd.extend(["--features", "app-engine,embedded-zstd"])
         cmd.extend(["--lib", "--crate-type", "staticlib"])
     else:
         cmd = [cargo, "build", "--manifest-path", str(RUST_MANIFEST), "-p", "mangashelf-native", "--target", triple]
@@ -99,7 +130,10 @@ def build_native(target_mode: str, app_engine: bool = False, profile: str = "rel
     static_src = artifact_dir / "libmangashelf_native.a"
     if not static_src.is_file():
         raise RuntimeError(f"Expected Rust static library not found: {static_src}")
-    shutil.copyfile(static_src, out_dir / "libmangashelf_native.a")
+    static_dst = out_dir / "libmangashelf_native.a"
+    shutil.copyfile(static_src, static_dst)
+    if app_engine and target_mode in ("ios", "ios-sim"):
+        verify_embedded_codec_exports(static_dst)
 
     if target_mode == "host":
         for ext in (".so", ".dylib"):
