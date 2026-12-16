@@ -118,14 +118,48 @@ runtimes = [runtime for runtime in available["runtimes"]
             and tuple(int(part) for part in runtime["version"].split(".")[:2]) <= sdk_version[:2]]
 if not runtimes:
     raise SystemExit("No available iOS 26 simulator runtime is installed.")
-runtime = max(runtimes, key=lambda item: tuple(int(part) for part in item["version"].split(".")))
+runtimes.sort(
+    key=lambda item: (
+        tuple(int(part) for part in item["version"].split(".")),
+        1 if item["identifier"].count("-") <= 3 else 0,
+    ),
+    reverse=True,
+)
 device_types = {item["name"]: item for item in available["devicetypes"]}
-preferred = ("iPhone 11 Pro Max", "iPhone 17 Pro", "iPhone 17", "iPhone 16 Pro", "iPhone 16", "iPhone 16e")
-device_type = next((device_types[name] for name in preferred if name in device_types), None)
-if device_type is None:
-    raise SystemExit("No supported iPhone simulator device type is installed.")
+all_iphones = [item for item in available["devicetypes"] if item.get("productFamily") == "iPhone" or "iPhone" in item.get("name", "")]
+preferred = ("iPhone 17 Pro Max", "iPhone 17 Pro", "iPhone 17", "iPhone 16 Pro Max", "iPhone 16 Pro", "iPhone 16", "iPhone 16e", "iPhone 15 Pro Max", "iPhone 15 Pro", "iPhone 11 Pro Max")
 name = "MangaShelf UI " + os.environ.get("GITHUB_RUN_ID", datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S"))
-udid = subprocess.check_output(["xcrun", "simctl", "create", name, device_type["identifier"], runtime["identifier"]], text=True).strip()
+udid = None
+runtime = None
+device_type = None
+errors = []
+for cand_rt in runtimes:
+    rt_supported = [dt for dt in (cand_rt.get("supportedDeviceTypes") or []) if dt.get("productFamily") == "iPhone" or "iPhone" in dt.get("name", "")]
+    seen_ids = set()
+    candidates = []
+    for pname in preferred:
+        if pname in device_types and device_types[pname]["identifier"] not in seen_ids:
+            seen_ids.add(device_types[pname]["identifier"])
+            candidates.append(device_types[pname])
+    for dt in rt_supported + all_iphones:
+        if dt.get("identifier") and dt["identifier"] not in seen_ids:
+            seen_ids.add(dt["identifier"])
+            candidates.append(dt)
+    for cand_dt in candidates:
+        res = subprocess.run(
+            ["xcrun", "simctl", "create", name, cand_dt["identifier"], cand_rt["identifier"]],
+            capture_output=True, text=True,
+        )
+        if res.returncode == 0 and res.stdout.strip():
+            udid = res.stdout.strip()
+            runtime = cand_rt
+            device_type = cand_dt
+            break
+        errors.append(f"{cand_dt.get('name')} @ {cand_rt.get('identifier')}: {res.stderr.strip()}")
+    if udid:
+        break
+if not udid:
+    raise SystemExit("No compatible iPhone simulator could be created:\n" + "\n".join(errors[:10]))
 provenance = {
     "commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
     "dirty_files": subprocess.check_output(["git", "status", "--porcelain"], text=True).splitlines(),

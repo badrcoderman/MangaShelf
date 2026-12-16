@@ -40,6 +40,10 @@ for path in sorted((ROOT/"iOS/MangaShelf/Resources").iterdir()):
             path="MangaShelf/Resources/"+path.name,sourceTree="<group>")
     file_refs.append(ref)
     resource_builds.append(add("resource-build:"+path.name,"PBXBuildFile",fileRef=ref))
+assets_ref=add("resource:Assets.xcassets","PBXFileReference",lastKnownFileType="folder.assetcatalog",
+               path="MangaShelf/Assets.xcassets",sourceTree="<group>")
+file_refs.append(assets_ref)
+resource_builds.append(add("resource-build:Assets.xcassets","PBXBuildFile",fileRef=assets_ref))
 product=add("product","PBXFileReference",explicitFileType="wrapper.application",includeInIndex="0",path="MangaShelf.app",sourceTree="BUILT_PRODUCTS_DIR")
 products=add("products","PBXGroup",children=[product],name="Products",sourceTree="<group>")
 group=add("root-group","PBXGroup",children=file_refs+[products],sourceTree="<group>")
@@ -53,6 +57,7 @@ resources=add("resources","PBXResourcesBuildPhase",buildActionMask="2147483647",
 base={"SDKROOT":"iphoneos","IPHONEOS_DEPLOYMENT_TARGET":"27.2","SWIFT_VERSION":"5.0","CLANG_ENABLE_MODULES":"YES",
       "CLANG_ENABLE_OBJC_ARC":"YES","ENABLE_USER_SCRIPT_SANDBOXING":"YES","GCC_C_LANGUAGE_STANDARD":"c11"}
 target_settings={"PRODUCT_BUNDLE_IDENTIFIER":"app.mangashelf.reader","PRODUCT_NAME":"$(TARGET_NAME)","INFOPLIST_FILE":"MangaShelf/Info.plist",
+                 "ASSETCATALOG_COMPILER_APPICON_NAME":"AppIcon",
                  "GENERATE_INFOPLIST_FILE":"NO","TARGETED_DEVICE_FAMILY":"1,2","CODE_SIGN_STYLE":"Automatic",
                  "SWIFT_VERSION":"5.0","SWIFT_STRICT_CONCURRENCY":"targeted","SUPPORTED_PLATFORMS":"iphoneos iphonesimulator",
                  "ENABLE_PREVIEWS":"YES","LD_RUNPATH_SEARCH_PATHS":["$(inherited)","@executable_path/Frameworks"]}

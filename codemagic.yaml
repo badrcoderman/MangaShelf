@@ -54,6 +54,7 @@ workflows:
           fi
       - name: Prepare embedded OpenJDK Mobile Zero JVM & Zstd/Kotlin App Engine
         script: |
+          set -euo pipefail
           export PATH="$HOME/.cargo/bin:$PATH"
           SDK_VER=$(xcrun --sdk iphoneos --show-sdk-version)
           IOS_TARGET="27.2"
@@ -68,20 +69,20 @@ workflows:
           done
 
           mkdir -p ~/.cache/temurin-26 ~/.cache/temurin-25
-          if ! find ~/.cache/temurin-26 -path "*/Contents/Home/bin/java" -maxdepth 4 | grep -q .; then
+          if ! python3 -c 'import sys; from pathlib import Path; sys.exit(0 if any(Path.home().joinpath(".cache/temurin-26").rglob("Contents/Home/bin/java")) else 1)'; then
             rm -rf ~/.cache/temurin-26/*
             curl -fsSL "https://api.adoptium.net/v3/binary/latest/26/ga/mac/aarch64/jdk/hotspot/normal/eclipse" -o /tmp/temurin26.tar.gz
             tar -xzf /tmp/temurin26.tar.gz -C ~/.cache/temurin-26
             rm -f /tmp/temurin26.tar.gz
           fi
-          if ! find ~/.cache/temurin-25 -path "*/Contents/Home/bin/java" -maxdepth 4 | grep -q .; then
+          if ! python3 -c 'import sys; from pathlib import Path; sys.exit(0 if any(Path.home().joinpath(".cache/temurin-25").rglob("Contents/Home/bin/java")) else 1)'; then
             rm -rf ~/.cache/temurin-25/*
             curl -fsSL "https://api.adoptium.net/v3/binary/latest/25/ga/mac/aarch64/jdk/hotspot/normal/eclipse" -o /tmp/temurin25.tar.gz
             tar -xzf /tmp/temurin25.tar.gz -C ~/.cache/temurin-25
             rm -f /tmp/temurin25.tar.gz
           fi
-          BOOT_JDK_26="$(dirname "$(dirname "$(find ~/.cache/temurin-26 -path "*/Contents/Home/bin/java" -maxdepth 4 | head -n1)")")"
-          HOST_JDK_25="$(dirname "$(dirname "$(find ~/.cache/temurin-25 -path "*/Contents/Home/bin/java" -maxdepth 4 | head -n1)")")"
+          BOOT_JDK_26=$(python3 -c 'from pathlib import Path; p=next(Path.home().joinpath(".cache/temurin-26").rglob("Contents/Home/bin/java"), None); assert p, "Temurin 26 missing"; print(p.parents[1])')
+          HOST_JDK_25=$(python3 -c 'from pathlib import Path; p=next(Path.home().joinpath(".cache/temurin-25").rglob("Contents/Home/bin/java"), None); assert p, "Temurin 25 missing"; print(p.parents[1])')
           "$BOOT_JDK_26/bin/java" -version
           "$HOST_JDK_25/bin/java" -version
 
@@ -97,13 +98,14 @@ workflows:
             --runtime-selection "$PWD/build/ios-jvm-selection.json" \
             --output "$PWD/build/ios-app-engine"
 
-          JAVA_HOME="$HOST_JDK_25" PATH="$HOST_JDK_25/bin:$HOME/.cargo/bin:$PATH" ulimit -c 0
-          JAVA_HOME="$HOST_JDK_25" PATH="$HOST_JDK_25/bin:$HOME/.cargo/bin:$PATH" python3 scripts/test-java-bridge.py
+          ulimit -c 0 || true
+          JAVA_HOME="$HOST_JDK_25" PATH="$HOST_JDK_25/bin:$HOME/.cargo/bin:$PATH" python3 scripts/test-java-bridge.py --java-home "$HOST_JDK_25"
           JAVA_HOME="$HOST_JDK_25" PATH="$HOST_JDK_25/bin:$HOME/.cargo/bin:$PATH" python3 scripts/test-runtime-zstd.py
           JAVA_HOME="$HOST_JDK_25" PATH="$HOST_JDK_25/bin:$HOME/.cargo/bin:$PATH" python3 scripts/test-runtime-host.py
           JAVA_HOME="$HOST_JDK_25" PATH="$HOST_JDK_25/bin:$HOME/.cargo/bin:$PATH" python3 scripts/test-runtime-network.py
       - name: Run ReaderCore XCTests & build unsigned ARM64 IPA
         script: |
+          set -euo pipefail
           export PATH="$HOME/.cargo/bin:$PATH"
           MSL_ENGINE_INPUTS="$PWD/build/ios-app-engine/EngineInputs.json" bash scripts/build-ios.sh unsigned
           test -s build/Export/MangaShelf-unsigned.ipa

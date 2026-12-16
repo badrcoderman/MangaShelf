@@ -85,8 +85,13 @@ struct AboutView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 0) {
-                TachiIcon(symbol: "books.vertical.fill", size: 56)
-                    .foregroundStyle(ShelfStyle.text).frame(maxWidth: .infinity).frame(height: 90)
+                Image("BrandLogo")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 64, height: 64)
+                    .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 96)
                 TachiDivider()
                 Button {
                     guard !developerEnabled else { return }

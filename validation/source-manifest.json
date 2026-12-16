@@ -41,8 +41,8 @@
   },
   {
     "path": "CHANGELOG.md",
-    "bytes": 57918,
-    "sha256": "11a5d569980a7e90d385af2eac7ef440c55d56776be037285dbc613b12769c57"
+    "bytes": 58163,
+    "sha256": "cfb12db44e0b33e1986e6732040b43e5334c2d7f5410d4da7f117762ff723da3"
   },
   {
     "path": "DEPENDENCIES.json",
@@ -486,8 +486,8 @@
   },
   {
     "path": "codemagic.yaml",
-    "bytes": 6768,
-    "sha256": "da4acad0472887ed2f57d450ab726c53f45ef84cb818f3cf1a06eecdbefb6e36"
+    "bytes": 7069,
+    "sha256": "91cd769e9a42d4d50ab469dad93b656c108ea0a05771a5fd57d42674b7685582"
   },
   {
     "path": "docs/APP-ENGINE-BUNDLE-AR.md",
@@ -898,6 +898,31 @@
     "path": "iOS/MangaShelf/AppPrivacy.swift",
     "bytes": 9378,
     "sha256": "4a5ffc3ffa50b6f251a65679b41a9ac9f8b95a3d97e47758a727bd00388d4b0d"
+  },
+  {
+    "path": "iOS/MangaShelf/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
+    "bytes": 686961,
+    "sha256": "532bfad35545535ac9078dfa1f80d9d24f14c2fbaebb907c641a45fe3a761c6b"
+  },
+  {
+    "path": "iOS/MangaShelf/Assets.xcassets/AppIcon.appiconset/Contents.json",
+    "bytes": 208,
+    "sha256": "3c6addf3f20972a12a0c33e6f6fe9e0857a0bdb512dce5d59f4bd007b236c157"
+  },
+  {
+    "path": "iOS/MangaShelf/Assets.xcassets/BrandLogo.imageset/BrandLogo@3x.png",
+    "bytes": 52951,
+    "sha256": "ecb039e41342b00ced2d2afacbad6e6cabeca00ff52989bd6c3ff61732f40eeb"
+  },
+  {
+    "path": "iOS/MangaShelf/Assets.xcassets/BrandLogo.imageset/Contents.json",
+    "bytes": 177,
+    "sha256": "fc215c87c7a94da8e959b640889bf465a05860b5a5346ecf08b5207b7ec428f7"
+  },
+  {
+    "path": "iOS/MangaShelf/Assets.xcassets/Contents.json",
+    "bytes": 60,
+    "sha256": "f5fb0e1f3a8142892ed092efb5955c1c2cc537003a89ad7bbdb9dade7fe8985f"
   },
   {
     "path": "iOS/MangaShelf/BackupCoordinator.swift",
@@ -1371,8 +1396,8 @@
   },
   {
     "path": "iOS/MangaShelf/SettingsView.swift",
-    "bytes": 17313,
-    "sha256": "748cc8fcb9dd34a9776bb8c8685c97be72bc18a89c64fd319f87429d5badfd82"
+    "bytes": 17474,
+    "sha256": "3f38464d79658119505d2b6090ee09847c578deae2fbb1b625a6070cdea0ce25"
   },
   {
     "path": "iOS/MangaShelf/ShelfDetailHero.swift",
@@ -1456,8 +1481,8 @@
   },
   {
     "path": "iOS/MangaShelf.xcodeproj/project.pbxproj",
-    "bytes": 27191,
-    "sha256": "9cafa64cfe6b00c1543b4bfae672d440ffc6748441690cc911cf1faec4166d42"
+    "bytes": 27651,
+    "sha256": "6ffa64f264ce81642858513adbfb0ac3799d2dda99b6875df510b128795330e0"
   },
   {
     "path": "iOS/MangaShelf.xcodeproj/xcshareddata/xcschemes/MangaShelf.xcscheme",
@@ -2556,8 +2581,8 @@
   },
   {
     "path": "rust/mangashelf-zstd-jni/Cargo.toml",
-    "bytes": 217,
-    "sha256": "00e24bfbc86bfa68329646fee0c8532a16d64b05638488602bd381bc94c68652"
+    "bytes": 199,
+    "sha256": "058f1cd753f838cf6fb0f96adb5efcadce0a9b74a271ba84276b3b390708bdac"
   },
   {
     "path": "rust/mangashelf-zstd-jni/src/lib.rs",
@@ -2626,8 +2651,8 @@
   },
   {
     "path": "scripts/capture_ui_snapshots.sh",
-    "bytes": 10431,
-    "sha256": "05836b4f9c5c93ce60887d06d63529e6c0a494cc8ea2f8e2bcccf7b7138be86f"
+    "bytes": 11716,
+    "sha256": "5f97650813cc5d38832b748b06169951047201d0d1f610b23b39fcf7e116499b"
   },
   {
     "path": "scripts/check-mangadex-host.py",
@@ -2671,8 +2696,8 @@
   },
   {
     "path": "scripts/generate_xcode_project.py",
-    "bytes": 10788,
-    "sha256": "57582bb827cbbef718b6a15a7eb2af748c1fe5e97f846cd822b091f1ce41f621"
+    "bytes": 11151,
+    "sha256": "5b032df1621f5fd50b41a900d9107f2e22d91eca1017f7f769ac3e872eb19a6c"
   },
   {
     "path": "scripts/inspect-ios-jvm-device.py",

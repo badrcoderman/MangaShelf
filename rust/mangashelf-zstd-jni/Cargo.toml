@@ -5,7 +5,7 @@ edition = "2021"
 
 [lib]
 name = "mslzstd_jni"
-crate-type = ["staticlib", "cdylib", "rlib"]
+crate-type = ["staticlib"]
 
 [features]
 default = []
