@@ -1,5 +1,20 @@
 # سجل تغييرات MangaShelf
 
+## الإصدار 1.1.0 (21) — 16 ديسمبر 2026: محرك Rust الأصلي، إصلاحات JVM/JNI، وتصميم Tachimanga الكامل
+
+- **تحويل الطبقة الأصلية بالكامل من C إلى Rust (`0` ملف `.c` في المشروع):** نقل الأرشيف وGZIP/Deflate وProtobuf وجسر JNI ومحرك ضغط Zstd إلى `rust/mangashelf-native` و`rust/mangashelf-zstd-jni` دون تبعيات خارجية، مع تسريع يتراوح بين `1.44×` و`65.07×` واجتياز `60,000` مدخل fuzzing على المضيف.
+- **إصلاحات جذرية لمحرك JVM و`NativeNet` وZstd:**
+  - تسجيل دوال `NativeNet.call_utf8` و`NativeChannel.call_utf8` تلقائياً عبر `RegisterNatives` عند إقلاع JVM في `java_runtime.rs` لحل خطأ `UnsatisfiedLinkError` عند تعطيل `java.library.path` وإثبات المسار الحي على OpenJDK 21 (`-ljvm`).
+  - حماية دورة حياة ضغط Zstd عند الإغلاق المتزامن عبر عدّاد السياقات الحية `LIVE_CONTEXTS` في `rust/mangashelf-zstd-jni/src/lib.rs` (اجتاز `17/17` فحصاً في كل من `dynamic` و`builtin` تحت `-Xcheck:jni`).
+  - استعادة باني `NetworkHelper(Context)` ذي المعامل الواحد عبر `@JvmOverloads` لمطابقة عقد ABI المثبّت (`45` فئة و`278` عضواً) مع الإضافات القديمة والحديثة (`1.3`–`1.6`).
+  - دمج الرؤوس المكررة غير الحساسة لحالة الأحرف (`User-Agent` و`Cookie` و`Accept`) في `NativeNetInterceptor.kt` و`NativeNetworkContract.swift` ومزامنة الكوكيز ثنائية الاتجاه مع `MemoryCookieJar`.
+  - قصر استثناء `BrowserVerificationRequiredException` على صفحات تحدي Cloudflare الفعلية (`cf-mitigated` أو بصمات HTML المؤكدة) بدل كل استجابة `403`/`503` خلف Cloudflare.
+  - التقاط `navigator.userAgent` من `SourceWebViewSheet` وربطه لكل نطاق ونطاق فرعي في `ExtensionCookieStore` لمطابقة كوكي `cf_clearance`، وجعل مسح الكوكيز والكاش يعمل بأمان حتى قبل تهيئة VM.
+- **إعادة تصميم شاملة للواجهة بأسلوب Tachimanga iOS (`T3`–`T5`):**
+  - توحيد نظام الألوان الداكن/OLED/الفاتح وإضافة سمة `Blue` (`#0A84FF`/`#007AFF`)، واعتماد أغلفة بنسبة `2:3` وحواف `7pt` وشريط تبويب كبسولي عائم وترويسات جريئة `24pt` وأيقونات نظيفة تماماً بلا إطارات مربعة أو دوائر خلفية.
+  - تحديث شاشات المكتبة (شرائح التصنيفات بالعدادات وشريط التحديد المتعدد العائم)، تفاصيل المانجا (`ShelfDetailHero` المموه وشريط الإجراءات الرباعي ومؤشر التقدم الجزئي)، التصفح والمصادر (محدد كبسولي وبحث شامل و`SourceBadge` بلا إطار)، التحديثات (`.tachiSheet()`)، التاريخ المجمّع يومياً، التنزيلات، إعدادات القارئ، شاشة المزيد (`Downloaded only` و`Private reading`)، التتبع، والنسخ الاحتياطي، مع فحص `1,531` مفتاح تعريب EN/AR.
+- **تضمين محرك OpenJDK Mobile Zero الكامل (`~50 MB`) في مسار بناء Codemagic:** تجهيز `scripts/ensure-ios-jvm.py` وربطه بـ `scripts/prepare-ios-app-engine.py` داخل `codemagic.yaml` لإنتاج حزمة IPA كاملة الصلاحية لامتدادات JVM/Kotlin وبداية اختبارات المحاكي والهاتف.
+
 ## إعادة بناء 1.0.0 (20) — iOS 27.2 / Xcode 27 واستكمال ميزات القارئ والامتدادات
 
 - ترقية هدف النشر إلى iOS 27.2 (`Xcode 27`، مع خيار `allow_ios26_fallback` المؤقت في CI)، وتحديث `Package.swift` إلى Swift tools `6.0` (وضع لغة 5)، وإكمال `PrivacyInfo.xcprivacy` و`.swiftlint.yml`، وإصلاح فشل `-34018` لمفتاح Keychain على المحاكي في `TrackingKeychain`.

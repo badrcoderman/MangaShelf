@@ -54,7 +54,7 @@ def verify_build_manifest(runtime, run):
     if not path.is_file():
         return False  # Historical static-only artifacts have workflow provenance only.
     manifest = json.loads(path.read_text())
-    if manifest.get("target") not in {"arm64-apple-ios27.2", "arm64-apple-ios26.0"}:
+    if manifest.get("target") not in {"arm64-apple-ios27.2", "arm64-apple-ios27.0", "arm64-apple-ios26.0"}:
         raise ValueError("Runtime build manifest target disagrees with supported iOS targets")
     expected = {
         "format": 1, "vm_variant": "zero",

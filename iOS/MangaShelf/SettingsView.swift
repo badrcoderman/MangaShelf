@@ -118,6 +118,14 @@ struct AboutChangelogView: View {
     var body: some View {
         TachiList {
             DisclosureGroup(L10n.string("Changelog"), isExpanded: $showChanges) {
+                DisclosureGroup(L10n.string("Version 1.1.0 — Rust engine, JVM fixes & Tachimanga UI")) {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text(L10n.string("December 16, 2026")).shelfFont(.caption).foregroundStyle(.secondary)
+                        Text(L10n.string("Rewrote native archive, protobuf, JNI bridge, and Zstd codec layers in zero-dependency Rust."))
+                        Text(L10n.string("Fixed JVM NativeNet registration, header coalescing, Cloudflare challenge detection, and WebView User-Agent cookie binding."))
+                        Text(L10n.string("Redesigned Library, Details, Browse, Updates, History, Reader settings, and More screens with Tachimanga styling."))
+                    }.shelfFont(.footnote).padding(.vertical, 8)
+                }
                 DisclosureGroup(L10n.string("Sources and interface")) {
                     VStack(alignment: .leading, spacing: 8) {
                         Text(L10n.string("October 25, 2026")).shelfFont(.caption).foregroundStyle(.secondary)

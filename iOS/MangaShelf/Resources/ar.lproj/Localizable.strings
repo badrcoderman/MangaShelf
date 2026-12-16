@@ -1578,3 +1578,8 @@
 "Blue" = "أزرق";
 "Configure" = "تخصيص";
 "WebView" = "عرض الويب";
+"Version 1.1.0 — Rust engine, JVM fixes & Tachimanga UI" = "الإصدار 1.1.0 — محرك Rust وإصلاحات JVM وواجهة Tachimanga";
+"December 16, 2026" = "16 ديسمبر 2026";
+"Rewrote native archive, protobuf, JNI bridge, and Zstd codec layers in zero-dependency Rust." = "إعادة كتابة طبقات الأرشيف وProtobuf وجسر JNI وضغط Zstd بالكامل بلغة Rust دون تبعيات خارجية.";
+"Fixed JVM NativeNet registration, header coalescing, Cloudflare challenge detection, and WebView User-Agent cookie binding." = "إصلاح تسجيل NativeNet في JVM ودمج الرؤوس وكشف تحديات Cloudflare وربط User-Agent للكوكيز مع WebView.";
+"Redesigned Library, Details, Browse, Updates, History, Reader settings, and More screens with Tachimanga styling." = "إعادة تصميم المكتبة والتفاصيل والتصفح والتحديثات والتاريخ وإعدادات القارئ وشاشة المزيد بأسلوب Tachimanga.";

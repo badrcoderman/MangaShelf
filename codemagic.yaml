@@ -9,6 +9,9 @@ workflows:
       cache_paths:
         - ~/.cargo
         - ~/.rustup
+        - ~/.cache/temurin-26
+        - ~/.cache/temurin-25
+        - ~/.cache/mangashelf-ios-jvm
     triggering:
       events:
         - push
@@ -49,14 +52,70 @@ workflows:
           if command -v swiftlint >/dev/null 2>&1; then
             swiftlint lint --strict || true
           fi
+      - name: Prepare embedded OpenJDK Mobile Zero JVM & Zstd/Kotlin App Engine
+        script: |
+          export PATH="$HOME/.cargo/bin:$PATH"
+          SDK_VER=$(xcrun --sdk iphoneos --show-sdk-version)
+          IOS_TARGET="27.2"
+          if [ "${SDK_VER%%.*}" = "26" ]; then
+            IOS_TARGET="26.0"
+          fi
+          export IOS_DEPLOYMENT_TARGET="$IOS_TARGET"
+          echo "iOS SDK: $SDK_VER -> Deployment target: $IOS_DEPLOYMENT_TARGET"
+
+          for pkg in autoconf automake libtool texinfo; do
+            brew list "$pkg" >/dev/null 2>&1 || brew install "$pkg"
+          done
+
+          mkdir -p ~/.cache/temurin-26 ~/.cache/temurin-25
+          if ! find ~/.cache/temurin-26 -path "*/Contents/Home/bin/java" -maxdepth 4 | grep -q .; then
+            rm -rf ~/.cache/temurin-26/*
+            curl -fsSL "https://api.adoptium.net/v3/binary/latest/26/ga/mac/aarch64/jdk/hotspot/normal/eclipse" -o /tmp/temurin26.tar.gz
+            tar -xzf /tmp/temurin26.tar.gz -C ~/.cache/temurin-26
+            rm -f /tmp/temurin26.tar.gz
+          fi
+          if ! find ~/.cache/temurin-25 -path "*/Contents/Home/bin/java" -maxdepth 4 | grep -q .; then
+            rm -rf ~/.cache/temurin-25/*
+            curl -fsSL "https://api.adoptium.net/v3/binary/latest/25/ga/mac/aarch64/jdk/hotspot/normal/eclipse" -o /tmp/temurin25.tar.gz
+            tar -xzf /tmp/temurin25.tar.gz -C ~/.cache/temurin-25
+            rm -f /tmp/temurin25.tar.gz
+          fi
+          BOOT_JDK_26="$(dirname "$(dirname "$(find ~/.cache/temurin-26 -path "*/Contents/Home/bin/java" -maxdepth 4 | head -n1)")")"
+          HOST_JDK_25="$(dirname "$(dirname "$(find ~/.cache/temurin-25 -path "*/Contents/Home/bin/java" -maxdepth 4 | head -n1)")")"
+          "$BOOT_JDK_26/bin/java" -version
+          "$HOST_JDK_25/bin/java" -version
+
+          JAVA_HOME="$BOOT_JDK_26" PATH="$BOOT_JDK_26/bin:$HOME/.cargo/bin:$PATH" \
+            python3 scripts/ensure-ios-jvm.py \
+            --runtime-dir "$PWD/build/ios-jvm" \
+            --selection "$PWD/build/ios-jvm-selection.json"
+
+          rm -rf build/ios-app-engine
+          JAVA_HOME="$HOST_JDK_25" PATH="$HOST_JDK_25/bin:$HOME/.cargo/bin:$PATH" \
+            python3 scripts/prepare-ios-app-engine.py --build \
+            --runtime-evidence "$PWD/build/ios-jvm" \
+            --runtime-selection "$PWD/build/ios-jvm-selection.json" \
+            --output "$PWD/build/ios-app-engine"
+
+          JAVA_HOME="$HOST_JDK_25" PATH="$HOST_JDK_25/bin:$HOME/.cargo/bin:$PATH" ulimit -c 0
+          JAVA_HOME="$HOST_JDK_25" PATH="$HOST_JDK_25/bin:$HOME/.cargo/bin:$PATH" python3 scripts/test-java-bridge.py
+          JAVA_HOME="$HOST_JDK_25" PATH="$HOST_JDK_25/bin:$HOME/.cargo/bin:$PATH" python3 scripts/test-runtime-zstd.py
+          JAVA_HOME="$HOST_JDK_25" PATH="$HOST_JDK_25/bin:$HOME/.cargo/bin:$PATH" python3 scripts/test-runtime-host.py
+          JAVA_HOME="$HOST_JDK_25" PATH="$HOST_JDK_25/bin:$HOME/.cargo/bin:$PATH" python3 scripts/test-runtime-network.py
       - name: Run ReaderCore XCTests & build unsigned ARM64 IPA
         script: |
           export PATH="$HOME/.cargo/bin:$PATH"
-          bash scripts/build-ios.sh unsigned
+          MSL_ENGINE_INPUTS="$PWD/build/ios-app-engine/EngineInputs.json" bash scripts/build-ios.sh unsigned
           test -s build/Export/MangaShelf-unsigned.ipa
           ls -lh build/Export/MangaShelf-unsigned.ipa
+          IPA_SIZE=$(stat -f%z build/Export/MangaShelf-unsigned.ipa)
+          echo "MangaShelf-unsigned.ipa size: $IPA_SIZE bytes"
+          test "$IPA_SIZE" -gt 25000000
     artifacts:
       - build/Export/MangaShelf-unsigned.ipa
+      - build/ios-app-engine/EngineInputs.json
+      - build/ios-app-engine/app-manifest.json
+      - build/ios-app-engine/Engine.xcconfig
       - validation/*.json
 
   ios-ui-snapshots-workflow:

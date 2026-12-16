@@ -110,6 +110,7 @@ def build(target='host'):
             cargo_env['PATH'] = f"{Path(cargo_bin).parent}{os.pathsep}{cargo_env.get('PATH', '')}"
             if target == 'ios':
                 cargo_env['RUSTFLAGS'] = (cargo_env.get('RUSTFLAGS', '') + ' -C target-feature=+crc').strip()
+                cargo_env['IPHONEOS_DEPLOYMENT_TARGET'] = os.environ.get('IOS_DEPLOYMENT_TARGET', '27.2')
             cmd = [cargo_bin, 'build', '--manifest-path', str(ROOT/'rust/Cargo.toml'),
                    '-p', 'mangashelf-zstd-jni', '--target', rust_triple, '--release']
             if features:

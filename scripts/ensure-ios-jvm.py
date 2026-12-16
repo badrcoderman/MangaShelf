@@ -80,16 +80,19 @@ def clone_pinned_sources():
         subprocess.run(["git", "init", str(dest)], check=True)
         subprocess.run(["git", "-C", str(dest), "remote", "add", "origin", url], check=True)
         subprocess.run(["git", "-C", str(dest), "fetch", "--depth", "1", "origin", commit], check=True)
-        subprocess.run(["git", "-C", str(dest), "checkout", "--detach", commit], check=True)
+        subprocess.run(["git", "-C", str(dest), "checkout", "--detach", "FETCH_HEAD"], check=True)
+        resolved = subprocess.check_output(["git", "-C", str(dest), "rev-parse", "HEAD"], text=True).strip()
+        if resolved != commit:
+            raise RuntimeError(f"{name} checked out {resolved}, expected {commit}")
 
 
 def write_selection(runtime_dir: Path, selection_path: Path):
     head_sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     provenance = json.loads((runtime_dir / "build-provenance.json").read_text())
     selection = {
-        "repository": os.environ.get("GITHUB_REPOSITORY", "badrcoderman/MangaShelf"),
+        "repository": provenance.get("repository") or os.environ.get("GITHUB_REPOSITORY") or "badrcoderman/MangaShelf",
         "head_sha": provenance.get("head_sha") or head_sha,
-        "run_id": provenance.get("run_id") or os.environ.get("CM_BUILD_ID", "local-ci"),
+        "run_id": str(provenance.get("run_id") or os.environ.get("CM_BUILD_ID") or "local-ci"),
         "build_manifest_verified": True,
         "openjdk_commit": PINNED_OPENJDK,
         "libffi_commit": PINNED_LIBFFI,
@@ -104,16 +107,28 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--runtime-dir", type=Path, default=ROOT / "build/ios-jvm")
     parser.add_argument("--selection", type=Path, default=ROOT / "build/ios-jvm-selection.json")
+    parser.add_argument("--cache-dir", type=Path, default=Path.home() / ".cache/mangashelf-ios-jvm")
     parser.add_argument("--check-only", action="store_true")
     args = parser.parse_args()
 
     runtime_dir = args.runtime_dir.resolve()
     selection_path = args.selection.resolve()
+    cache_dir = args.cache_dir.resolve()
 
     if verify_runtime_dir(runtime_dir):
         write_selection(runtime_dir, selection_path)
         print(json.dumps({"status": "cached_verified", "runtime_dir": str(runtime_dir)}))
         return 0
+
+    if cache_dir != runtime_dir and verify_runtime_dir(cache_dir):
+        if runtime_dir.exists():
+            shutil.rmtree(runtime_dir)
+        runtime_dir.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copytree(cache_dir, runtime_dir)
+        if verify_runtime_dir(runtime_dir):
+            write_selection(runtime_dir, selection_path)
+            print(json.dumps({"status": "restored_from_cache", "runtime_dir": str(runtime_dir)}))
+            return 0
 
     if args.check_only:
         print(json.dumps({"status": "missing_or_unverified", "runtime_dir": str(runtime_dir)}))
@@ -126,6 +141,15 @@ def main() -> int:
     subprocess.run(["bash", str(ROOT / "scripts/build-ios-jvm.sh")], cwd=ROOT, check=True)
     if not verify_runtime_dir(runtime_dir):
         raise RuntimeError("scripts/build-ios-jvm.sh finished but failed verification.")
+    if cache_dir != runtime_dir:
+        tmp_cache = cache_dir.with_name(cache_dir.name + ".tmp")
+        if tmp_cache.exists():
+            shutil.rmtree(tmp_cache)
+        tmp_cache.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copytree(runtime_dir, tmp_cache)
+        if cache_dir.exists():
+            shutil.rmtree(cache_dir)
+        tmp_cache.replace(cache_dir)
     write_selection(runtime_dir, selection_path)
     print(json.dumps({"status": "built_and_verified", "runtime_dir": str(runtime_dir)}))
     return 0

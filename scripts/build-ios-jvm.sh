@@ -29,6 +29,7 @@ cp "$mobile/src/java.base/unix/native/libjava/java_props_md.c" "$out/logs/java_p
 sdk="$(xcrun --sdk iphoneos --show-sdk-path)"
 clang="$(xcrun --sdk iphoneos --find clang)"
 ios_target="${IOS_DEPLOYMENT_TARGET:-27.2}"
+jobs="$(sysctl -n hw.logicalcpu 2>/dev/null || echo 4)"
 # Check the new iOS API and JNI boundary before the longer host/target builds.
 headers="$mobile/src/java.base"
 "$clang" -target "arm64-apple-ios${ios_target}" -isysroot "$sdk" -D__IOS__ -fobjc-arc -fobjc-arc-exceptions \
@@ -43,7 +44,7 @@ headers="$mobile/src/java.base"
   CC="$clang" CFLAGS="-target arm64-apple-ios${ios_target} -isysroot $sdk -O2" \
     LDFLAGS="-target arm64-apple-ios${ios_target} -isysroot $sdk" \
     ./configure --host=aarch64-apple-darwin --disable-shared --enable-static --prefix="$out/ffi"
-  make -j3
+  make -j"$jobs"
   make install
 ) 2>&1 | tee "$out/logs/libffi.log"
 python3 scripts/verify_ios_archive.py "$out/ffi/lib/libffi.a" > "$out/logs/libffi-platform.json"
@@ -57,7 +58,7 @@ host_sdk="$(xcrun --sdk macosx --show-sdk-path)"
     --disable-warnings-as-errors --with-jvm-variants=server \
     --with-debug-level=release --with-native-debug-symbols=none \
     --with-boot-jdk="$JAVA_HOME" \
-    --with-sysroot="$host_sdk" --with-cups-include="$cups" --with-jobs=3
+    --with-sysroot="$host_sdk" --with-cups-include="$cups" --with-jobs="$jobs"
   make CONF=mangashelf-host-tools jdk-image
 ) 2>&1 | tee "$out/logs/host-tools.log"
 build_jdk="$mobile/build/mangashelf-host-tools/images/jdk"
@@ -70,7 +71,7 @@ test -x "$build_jdk/bin/jlink"
     --with-jvm-variants=zero --with-debug-level=release \
     --with-boot-jdk="$JAVA_HOME" --with-build-jdk="$build_jdk" --with-sysroot="$sdk" \
     --with-libffi-include="$out/ffi/include" --with-libffi-lib="$out/ffi/lib" \
-    --with-cups-include="$cups" --with-jobs=3
+    --with-cups-include="$cups" --with-jobs="$jobs"
   make CONF=mangashelf-ios-zero static-libs-image
 ) 2>&1 | tee "$out/logs/openjdk.log"
 archive="$mobile/build/mangashelf-ios-zero/images/static-libs/lib/zero/libjvm.a"
@@ -114,8 +115,9 @@ manifest = {
     'libffi_commit': '12ffd1f9dc56fcea79d2f742f424301ae668d663',
     'cups_ref': '2e5573560cfa2da65002f86b41bd1770c9853c4d',
     'cups_commit': '7d535f73e407a72dfb5c5e83549a5ba27219dfcd',
-    'repository': os.environ.get('GITHUB_REPOSITORY'),
-    'head_sha': os.environ.get('GITHUB_SHA'), 'run_id': os.environ.get('GITHUB_RUN_ID'),
+    'repository': os.environ.get('GITHUB_REPOSITORY') or 'badrcoderman/MangaShelf',
+    'head_sha': os.environ.get('GITHUB_SHA') or os.environ.get('CM_COMMIT') or subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
+    'run_id': str(os.environ.get('GITHUB_RUN_ID') or os.environ.get('CM_BUILD_ID') or 'local-ci'),
     'sdk_path': sys.argv[2],
     'xcode': subprocess.check_output(['xcodebuild', '-version'], text=True).strip(),
     'compiler': subprocess.check_output(['xcrun', '--sdk', 'iphoneos', 'clang', '--version'], text=True).strip(),

@@ -1578,3 +1578,8 @@
 "Blue" = "Blue";
 "Configure" = "Configure";
 "WebView" = "WebView";
+"Version 1.1.0 — Rust engine, JVM fixes & Tachimanga UI" = "Version 1.1.0 — Rust engine, JVM fixes & Tachimanga UI";
+"December 16, 2026" = "December 16, 2026";
+"Rewrote native archive, protobuf, JNI bridge, and Zstd codec layers in zero-dependency Rust." = "Rewrote native archive, protobuf, JNI bridge, and Zstd codec layers in zero-dependency Rust.";
+"Fixed JVM NativeNet registration, header coalescing, Cloudflare challenge detection, and WebView User-Agent cookie binding." = "Fixed JVM NativeNet registration, header coalescing, Cloudflare challenge detection, and WebView User-Agent cookie binding.";
+"Redesigned Library, Details, Browse, Updates, History, Reader settings, and More screens with Tachimanga styling." = "Redesigned Library, Details, Browse, Updates, History, Reader settings, and More screens with Tachimanga styling.";
