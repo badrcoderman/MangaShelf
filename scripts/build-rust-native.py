@@ -76,11 +76,19 @@ def build_native(target_mode: str, app_engine: bool = False, profile: str = "rel
     if rustflags:
         env["RUSTFLAGS"] = rustflags
 
-    cmd = [cargo, "build", "--manifest-path", str(RUST_MANIFEST), "-p", "mangashelf-native", "--target", triple]
-    if profile == "release":
-        cmd.append("--release")
-    if app_engine:
-        cmd.extend(["--features", "app-engine"])
+    if target_mode in ("ios", "ios-sim"):
+        cmd = [cargo, "rustc", "--manifest-path", str(RUST_MANIFEST), "-p", "mangashelf-native", "--target", triple]
+        if profile == "release":
+            cmd.append("--release")
+        if app_engine:
+            cmd.extend(["--features", "app-engine"])
+        cmd.extend(["--lib", "--crate-type", "staticlib"])
+    else:
+        cmd = [cargo, "build", "--manifest-path", str(RUST_MANIFEST), "-p", "mangashelf-native", "--target", triple]
+        if profile == "release":
+            cmd.append("--release")
+        if app_engine:
+            cmd.extend(["--features", "app-engine"])
 
     subprocess.run(cmd, cwd=ROOT, env=env, check=True)
 

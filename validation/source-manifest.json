@@ -1491,13 +1491,13 @@
   },
   {
     "path": "iOS/MangaShelfUISnapshots/StageTwoThreeSnapshots.swift",
-    "bytes": 10494,
-    "sha256": "3ead4a35548a8170e2bab22983dfc231f9f4585c91911bf7ce482155d5abeef9"
+    "bytes": 10677,
+    "sha256": "fdb96deebff23186a2f36dc24b7c5509937221ee41aefc751d96cf0e055d1972"
   },
   {
     "path": "iOS/MangaShelfUISnapshots/TabSnapshots.swift",
-    "bytes": 15849,
-    "sha256": "d21c3e22ce12a5c4bacd2ca4a68efde7e741ca57b85a4a2b7feba65df1f03ccb"
+    "bytes": 16231,
+    "sha256": "73970530ea7f4f194964aa18206ceeb169cd0951d7e0c81c757c0e20c0065c25"
   },
   {
     "path": "runtime-host/README.md",
@@ -2636,8 +2636,8 @@
   },
   {
     "path": "scripts/build-rust-native.py",
-    "bytes": 4130,
-    "sha256": "0ceb7246a44797d23b8a2d7e762e157d4a490526d1195bd056305f0973f81917"
+    "bytes": 4523,
+    "sha256": "6caa6a86415fb1ec37b9484aee1b14be58ccaecdf1d98a78078dbc17a8e8cc01"
   },
   {
     "path": "scripts/build-zstd-native.py",

@@ -30,11 +30,13 @@ final class TabSnapshots: XCTestCase {
 
     @MainActor private func reveal(_ row: XCUIElement, app: XCUIApplication, towardBottom: Bool) {
         XCTAssertTrue(row.waitForExistence(timeout: 10))
-        for _ in 0..<6 {
+        let topLimit: CGFloat = 96
+        for _ in 0..<8 {
             let tabBar = app.buttons["tab.2"].firstMatch
-            let tabTop = tabBar.exists ? tabBar.frame.minY - 4 : app.frame.maxY
-            if row.isHittable && row.frame.maxY <= tabTop { break }
-            if towardBottom { app.scrollViews.firstMatch.swipeUp() }
+            let bottomLimit = tabBar.exists ? tabBar.frame.minY - 8 : app.frame.maxY - 12
+            if row.isHittable && row.frame.minY >= topLimit && row.frame.maxY <= bottomLimit { break }
+            if row.frame.minY < topLimit { app.scrollViews.firstMatch.swipeDown() }
+            else if row.frame.maxY > bottomLimit || towardBottom { app.scrollViews.firstMatch.swipeUp() }
             else { app.scrollViews.firstMatch.swipeDown() }
         }
         XCTAssertTrue(row.isHittable)
@@ -191,11 +193,13 @@ final class TabSnapshots: XCTestCase {
         for (page, symbol) in settings {
             let row = app.buttons["settings." + symbol].firstMatch
             XCTAssertTrue(row.waitForExistence(timeout: 10))
-            for _ in 0..<6 {
+            let topLimit: CGFloat = 96
+            for _ in 0..<8 {
                 let tabBar = app.buttons["tab.2"].firstMatch
-                let tabTop = tabBar.exists ? tabBar.frame.minY - 4 : app.frame.maxY
-                if row.isHittable && row.frame.maxY <= tabTop { break }
-                app.scrollViews.firstMatch.swipeUp()
+                let bottomLimit = tabBar.exists ? tabBar.frame.minY - 8 : app.frame.maxY - 12
+                if row.isHittable && row.frame.minY >= topLimit && row.frame.maxY <= bottomLimit { break }
+                if row.frame.minY < topLimit { app.scrollViews.firstMatch.swipeDown() }
+                else { app.scrollViews.firstMatch.swipeUp() }
             }
             XCTAssertTrue(row.isHittable, "The settings destination must be reachable through the real More page.")
             row.tap()
