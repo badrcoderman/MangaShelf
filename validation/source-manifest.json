@@ -16,13 +16,13 @@
   },
   {
     "path": ".github/workflows/ios.yml",
-    "bytes": 6092,
-    "sha256": "98b3b12afe64bc53c2a13af8edde3d64d100c6b6b3717d5b63210760d2c3f437"
+    "bytes": 9445,
+    "sha256": "cfe499801dc2b4a003309669451d47b5eda10304747479c7444d802f440b68cf"
   },
   {
     "path": ".github/workflows/ui-snapshots.yml",
-    "bytes": 1427,
-    "sha256": "d381e220413617ecb690acac549d4c8ba1b105ac0bd32eaa38ae04b889d0e080"
+    "bytes": 1227,
+    "sha256": "8cc7b0ac43dd1ca99bbae098fea46869899bf5f4114205585fb0eec1c45e8c0e"
   },
   {
     "path": ".gitignore",

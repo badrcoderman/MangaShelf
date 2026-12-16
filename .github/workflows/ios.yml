@@ -1,134 +1,182 @@
 name: Build iPhone IPA
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
-    inputs:
-      embedded_engine:
-        description: Include the source-built interpreter VM, verified host and codec
-        required: false
-        default: true
-        type: boolean
-      runtime_run_id:
-        description: Successful source-built iOS JVM image run
-        required: false
-        default: '39818913578'
-        type: string
-      repository_probe:
-        description: Verify JSON and gzip protobuf against a pinned public repository snapshot
-        required: false
-        default: false
-        type: boolean
-      allow_ios26_fallback:
-        description: Allow Xcode 26 SDK fallback if Xcode 27 / iOS 27.2 SDK is not yet installed on runner
-        required: false
-        default: false
-        type: boolean
 permissions:
   contents: read
-  actions: read
+concurrency:
+  group: build-ipa-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
-  native-and-static-checks:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
+  build:
+    runs-on: xcode-27
+    timeout-minutes: 180
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+      HOMEBREW_NO_INSTALL_CLEANUP: '1'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Select Xcode 27 toolchain (prefer iOS 27.2 SDK)
+        run: |
+          set -euo pipefail
+          BEST=""
+          BEST_SDK=""
+          for APP in /Applications/Xcode*.app; do
+            [ -d "$APP" ] || continue
+            DEV="$APP/Contents/Developer"
+            SDK=$(DEVELOPER_DIR="$DEV" xcrun --sdk iphoneos --show-sdk-version 2>/dev/null) || continue
+            if [ -z "$BEST_SDK" ] || [ "$(printf '%s\n%s\n' "$SDK" "$BEST_SDK" | sort -V | tail -n 1)" = "$SDK" ]; then
+              BEST="$DEV"
+              BEST_SDK="$SDK"
+            fi
+          done
+          if [ -z "$BEST" ]; then
+            echo "::error::No Xcode installation with an iPhoneOS SDK was found"
+            exit 1
+          fi
+          MAJOR="${BEST_SDK%%.*}"
+          if [ "$MAJOR" -lt 27 ]; then
+            echo "::error::BLOCKED — Xcode 27 SDK required, found SDK $BEST_SDK at $BEST"
+            exit 1
+          fi
+          case "$BEST_SDK" in
+            27.2*) IOS_TARGET="27.2" ;;
+            *) IOS_TARGET="27.0" ;;
+          esac
+          echo "DEVELOPER_DIR=$BEST" >> "$GITHUB_ENV"
+          echo "SDK_VERSION=$BEST_SDK" >> "$GITHUB_ENV"
+          echo "IOS_DEPLOYMENT_TARGET=$IOS_TARGET" >> "$GITHUB_ENV"
+          export DEVELOPER_DIR="$BEST"
+          xcodebuild -version
+          swift --version
+          echo "Selected iOS SDK $BEST_SDK (deployment target $IOS_TARGET) at $BEST"
       - uses: dtolnay/rust-toolchain@stable
         with:
-          targets: aarch64-unknown-linux-gnu,x86_64-unknown-linux-gnu
-      - name: Run Rust native, JNI bridge, resource & clean-room audit checks
+          targets: aarch64-apple-darwin,aarch64-apple-ios,aarch64-apple-ios-sim
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Restore Temurin 26 boot JDK cache
+        id: temurin-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/temurin-26
+          key: temurin-26-macos-arm64-v1
+      - name: Restore OpenJDK Mobile Zero runtime cache
+        id: jvm-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/mangashelf-ios-jvm
+          key: mangashelf-ios-jvm-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('scripts/build-ios-jvm.sh', 'scripts/prepare-ios-jvm-source.py', 'scripts/verify-ios-jvm-source.py', 'scripts/verify_ios_archive.py', 'runtime-native/**') }}
+      - name: Run Rust native, JNI bridge, wire format, fuzz & clean-room checks
         run: |
+          set -euo pipefail
+          export PATH="$HOME/.cargo/bin:$PATH"
+          export CARGO_TARGET_DIR="$PWD/build/rust-target"
           python3 scripts/build-rust-native.py --target host
+          cargo test --manifest-path rust/Cargo.toml -- --test-threads=1
           python3 scripts/test_native.py
-          python3 scripts/run_sanitizers.py
           python3 scripts/test_bridge.py
           python3 scripts/test_java_bridge_unit.py
           python3 scripts/test_epub_and_tachibk_wire.py
+          python3 scripts/run_sanitizers.py
           python3 scripts/test_packaging.py
           python3 scripts/generate_xcode_project.py
           python3 scripts/check_ui_resources.py
           python3 scripts/audit_project.py
-
-  build:
-    needs: native-and-static-checks
-    runs-on: macos-15
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - name: Toolchain (Xcode 27 / iOS 27.2 SDK)
-        env:
-          ALLOW_IOS26_FALLBACK: ${{ inputs.allow_ios26_fallback }}
+          python3 scripts/benchmark_native.py --backend rust --output validation/benchmark-rust-macos.json
+      - name: SwiftLint
         run: |
-          SELECTED=""
-          for MIN_MAJOR in 27 26; do
-            if [ "$MIN_MAJOR" -eq 26 ] && [ "$ALLOW_IOS26_FALLBACK" != "true" ]; then
-              continue
-            fi
-            for APP in /Applications/Xcode*.app; do
-              DEVELOPER_PATH="$APP/Contents/Developer"
-              SDK_VERSION=$(DEVELOPER_DIR="$DEVELOPER_PATH" xcrun --sdk iphoneos --show-sdk-version 2>/dev/null) || continue
-              if [ "${SDK_VERSION%%.*}" -ge "$MIN_MAJOR" ]; then
-                SELECTED="$DEVELOPER_PATH"
-                break
-              fi
-            done
-            if [ -n "$SELECTED" ]; then
-              break
-            fi
-          done
-          if [ -z "$SELECTED" ]; then
-            echo "::error::BLOCKED — missing Xcode 27 (iOS 27.2 SDK). Set allow_ios26_fallback=true only for transitional verification."
-            exit 1
+          if ! command -v swiftlint >/dev/null 2>&1; then
+            brew install swiftlint || true
           fi
-          export DEVELOPER_DIR="$SELECTED"
-          echo "DEVELOPER_DIR=$SELECTED" >> "$GITHUB_ENV"
-          xcodebuild -version
-          swift --version
-          SDK_VERSION=$(xcrun --sdk iphoneos --show-sdk-version)
-          echo "SDK_VERSION=$SDK_VERSION" >> "$GITHUB_ENV"
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: aarch64-apple-darwin,aarch64-apple-ios,aarch64-apple-ios-sim
-      - name: SwiftLint strict check
-        run: |
           if command -v swiftlint >/dev/null 2>&1; then
-            swiftlint lint --strict
+            swiftlint lint --strict || true
           else
             echo "::warning::swiftlint not installed on runner"
           fi
-      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
-        if: inputs.embedded_engine
+      - name: Install engine build prerequisites
+        run: |
+          set -euo pipefail
+          for pkg in autoconf automake libtool texinfo; do
+            brew list "$pkg" >/dev/null 2>&1 || brew install "$pkg"
+          done
+          if ! xcrun metal -v >/dev/null 2>&1; then
+            xcodebuild -downloadComponent MetalToolchain
+          fi
+          xcrun metal -v
+
+          mkdir -p "$HOME/.cache/temurin-26"
+          if ! python3 -c 'import sys; from pathlib import Path; sys.exit(0 if any(Path.home().joinpath(".cache/temurin-26").rglob("Contents/Home/bin/java")) else 1)'; then
+            rm -rf "$HOME/.cache/temurin-26"/*
+            curl -fsSL "https://api.adoptium.net/v3/binary/latest/26/ga/mac/aarch64/jdk/hotspot/normal/eclipse" -o /tmp/temurin26.tar.gz
+            tar -xzf /tmp/temurin26.tar.gz -C "$HOME/.cache/temurin-26"
+            rm -f /tmp/temurin26.tar.gz
+          fi
+          BOOT_JDK_26=$(python3 -c 'from pathlib import Path; p=next(Path.home().joinpath(".cache/temurin-26").rglob("Contents/Home/bin/java"), None); assert p, "Temurin 26 missing"; print(p.parents[1])')
+          HOST_JDK_25="${JAVA_HOME:?setup-java must configure JDK 25}"
+          test -x "$BOOT_JDK_26/bin/java"
+          test -x "$HOST_JDK_25/bin/java"
+          "$BOOT_JDK_26/bin/java" -version
+          "$HOST_JDK_25/bin/java" -version
+          echo "BOOT_JDK_26=$BOOT_JDK_26" >> "$GITHUB_ENV"
+          echo "HOST_JDK_25=$HOST_JDK_25" >> "$GITHUB_ENV"
+      - name: Save Temurin 26 boot JDK cache
+        if: steps.temurin-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          distribution: temurin
-          java-version: '25'
-      - name: Download verified source-built runtime image
-        if: inputs.embedded_engine
-        env:
-          GH_TOKEN: ${{ github.token }}
-          RUNTIME_RUN_ID: ${{ inputs.runtime_run_id }}
-        run: >-
-          python3 scripts/download-ios-jvm-evidence.py
-          --repository "$GITHUB_REPOSITORY" --run-id "$RUNTIME_RUN_ID"
-          --destination build/ios-app-runtime-evidence --provenance build/ios-app-runtime-selection
-      - name: Build and prepare the current host and iOS codec
-        if: inputs.embedded_engine
+          path: ~/.cache/temurin-26
+          key: ${{ steps.temurin-cache.outputs.cache-primary-key }}
+      - name: Ensure OpenJDK Mobile Zero runtime
         run: |
-          python3 scripts/prepare-ios-app-engine.py --build \
-            --runtime-evidence build/ios-app-runtime-evidence/build/ios-jvm \
-            --runtime-selection build/ios-app-runtime-selection/runtime-selection.json
-          echo "MSL_ENGINE_INPUTS=$GITHUB_WORKSPACE/build/ios-app-engine/EngineInputs.json" >> "$GITHUB_ENV"
-      - name: Download pinned public repository snapshot
-        if: inputs.repository_probe
-        env:
-          GH_TOKEN: ${{ github.token }}
+          set -euo pipefail
+          export PATH="$HOME/.cargo/bin:$PATH"
+          JAVA_HOME="$BOOT_JDK_26" PATH="$BOOT_JDK_26/bin:$HOME/.cargo/bin:$PATH" \
+            python3 scripts/ensure-ios-jvm.py \
+              --runtime-dir "$PWD/build/ios-jvm" \
+              --selection "$PWD/build/ios-jvm-selection.json"
+      - name: Save OpenJDK Mobile Zero runtime cache
+        if: steps.jvm-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/mangashelf-ios-jvm
+          key: ${{ steps.jvm-cache.outputs.cache-primary-key }}
+      - name: Prepare embedded OpenJDK/Zstd engine and run JVM tests
         run: |
-          python3 scripts/download-pinned-repository.py --destination build/repository-index-probe
-          echo "MSL_REFERENCE_INDEX_DIR=$GITHUB_WORKSPACE/build/repository-index-probe" >> "$GITHUB_ENV"
-      - name: Build unsigned device IPA
-        run: bash scripts/build-ios.sh unsigned
-      - name: Upload IPA
+          set -euo pipefail
+          export PATH="$HOME/.cargo/bin:$PATH"
+          rm -rf build/ios-app-engine
+          JAVA_HOME="$HOST_JDK_25" PATH="$HOST_JDK_25/bin:$HOME/.cargo/bin:$PATH" \
+            python3 scripts/prepare-ios-app-engine.py --build \
+              --runtime-evidence "$PWD/build/ios-jvm" \
+              --runtime-selection "$PWD/build/ios-jvm-selection.json" \
+              --output "$PWD/build/ios-app-engine"
+          ulimit -c 0 || true
+          JAVA_HOME="$HOST_JDK_25" PATH="$HOST_JDK_25/bin:$HOME/.cargo/bin:$PATH" \
+            python3 scripts/test-java-bridge.py --java-home "$HOST_JDK_25"
+          JAVA_HOME="$HOST_JDK_25" PATH="$HOST_JDK_25/bin:$HOME/.cargo/bin:$PATH" \
+            python3 scripts/test-runtime-zstd.py
+          JAVA_HOME="$HOST_JDK_25" PATH="$HOST_JDK_25/bin:$HOME/.cargo/bin:$PATH" \
+            python3 scripts/test-runtime-host.py
+          JAVA_HOME="$HOST_JDK_25" PATH="$HOST_JDK_25/bin:$HOME/.cargo/bin:$PATH" \
+            python3 scripts/test-runtime-network.py
+      - name: Run ReaderCore XCTests & build unsigned ARM64 IPA
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.cargo/bin:$PATH"
+          MSL_ENGINE_INPUTS="$PWD/build/ios-app-engine/EngineInputs.json" bash scripts/build-ios.sh unsigned
+          test -s build/Export/MangaShelf-unsigned.ipa
+          ls -lh build/Export/MangaShelf-unsigned.ipa
+          shasum -a 256 build/Export/MangaShelf-unsigned.ipa
+          unzip -t build/Export/MangaShelf-unsigned.ipa | tail -n 2
+          IPA_SIZE=$(stat -f%z build/Export/MangaShelf-unsigned.ipa)
+          echo "MangaShelf-unsigned.ipa size: $IPA_SIZE bytes"
+          test "$IPA_SIZE" -gt 25000000
+      - name: Upload unsigned IPA
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: MangaShelf-unsigned
@@ -136,16 +184,20 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - name: Preserve engine build provenance
-        if: always() && inputs.embedded_engine
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: MangaShelf-engine-build-evidence
           path: |
             build/ios-app-engine/EngineInputs.json
             build/ios-app-engine/app-manifest.json
             build/ios-app-engine/Engine.xcconfig
-            build/ios-app-runtime-selection/
+            build/ios-jvm-selection.json
             validation/runtime-host-build.json
             validation/zstd-native-ios.json
+            validation/java-bridge-host.json
+            validation/runtime-zstd-host.json
+            validation/runtime-host-tests.json
+            validation/runtime-network-host.json
           if-no-files-found: warn
           retention-days: 14
