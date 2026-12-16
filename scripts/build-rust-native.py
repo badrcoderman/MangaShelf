@@ -5,6 +5,7 @@ import os
 import platform
 import shutil
 import subprocess
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -51,6 +52,37 @@ def host_triple() -> str:
     raise RuntimeError(f"Unsupported host platform: {sys_name}/{mach}")
 
 
+def archive_members(archive: Path):
+    data = archive.read_bytes()
+    if not data.startswith(b"!<arch>\n"):
+        raise RuntimeError(f"Not an ar archive: {archive}")
+    long_names = b""
+    cursor = 8
+    while cursor < len(data):
+        header = data[cursor:cursor + 60]
+        if len(header) != 60 or header[58:] != b"`\n":
+            raise RuntimeError(f"Truncated or invalid ar header in {archive}")
+        size = int(header[48:58].decode("ascii").strip())
+        body = data[cursor + 60:cursor + 60 + size]
+        cursor += 60 + size + size % 2
+        raw_name = header[:16].decode("ascii").strip()
+        if raw_name == "//":
+            long_names = body
+            continue
+        if raw_name in ("/", "/SYM64/"):
+            continue
+        if raw_name.startswith("#1/"):
+            length = int(raw_name[3:])
+            name = body[:length].rstrip(b"\0").decode("utf-8", "replace")
+            body = body[length:]
+        elif raw_name.startswith("/") and raw_name[1:].isdigit():
+            offset = int(raw_name[1:])
+            name = long_names[offset:].split(b"\n", 1)[0].rstrip(b"/").decode("utf-8", "replace")
+        else:
+            name = raw_name.rstrip("/")
+        yield name, body
+
+
 def verify_embedded_codec_exports(archive: Path):
     required = {
         "JNI_OnLoad_mslzstd", "JNI_OnUnload_mslzstd", "msl_zstd_shutdown",
@@ -64,14 +96,24 @@ def verify_embedded_codec_exports(archive: Path):
         "Java_com_squareup_zstd_JniZstdDecompressor_decompressStream",
         "Java_com_squareup_zstd_JniZstdDecompressor_close",
     }
+    # Apple nm cannot read every bundled LLVM bitcode member (e.g. compiler_builtins),
+    # so inspect only the Mach-O codec objects embedded from mangashelf-zstd-jni.
+    codec_objects = [(name, body) for name, body in archive_members(archive)
+                     if "mslzstd_jni" in name]
+    if not codec_objects:
+        raise RuntimeError(f"Embedded codec objects missing from {archive}")
     nm = shutil.which("nm") or "nm"
-    args = [nm, "-gU", str(archive)] if platform.system() == "Darwin" else [nm, "-g", "--defined-only", str(archive)]
-    output = subprocess.check_output(args, text=True)
     defined = set()
-    for line in output.splitlines():
-        fields = line.split()
-        if len(fields) >= 3 and fields[-2] in "TDBRSVW":
-            defined.add(fields[-1].removeprefix("_"))
+    with tempfile.TemporaryDirectory(prefix="msl-codec-verify-") as tmp:
+        for index, (name, body) in enumerate(codec_objects):
+            object_path = Path(tmp) / f"codec-{index}.o"
+            object_path.write_bytes(body)
+            args = [nm, "-gU", str(object_path)] if platform.system() == "Darwin" else [nm, "-g", "--defined-only", str(object_path)]
+            output = subprocess.check_output(args, text=True)
+            for line in output.splitlines():
+                fields = line.split()
+                if len(fields) >= 3 and fields[-2] in "TDBRSVW":
+                    defined.add(fields[-1].removeprefix("_"))
     missing = sorted(required - defined)
     if missing:
         raise RuntimeError(f"Embedded codec JNI exports missing from {archive}: {', '.join(missing)}")

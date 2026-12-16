@@ -2636,8 +2636,8 @@
   },
   {
     "path": "scripts/build-rust-native.py",
-    "bytes": 6365,
-    "sha256": "d4a1d5109624f6afbfcba0ac9d0a9d345d9912804a04fa25358b9b4af9c53cc4"
+    "bytes": 8293,
+    "sha256": "916d572d8b854f2946571e0b8d3ce174a6d03da8b7907089bc722c178ba0d995"
   },
   {
     "path": "scripts/build-zstd-native.py",
