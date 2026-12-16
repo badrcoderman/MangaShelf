@@ -77,8 +77,7 @@ struct UpdatesView: View {
             .navigationDestination(isPresented: $showDownloads) { DownloadsView() }
             .navigationDestination(isPresented: $showSummary) { UpdateSummaryView() }
             .fullScreenCover(item: $reading) { OnlineReaderView(chapter: $0) }
-            .accessibilityHidden(showSettings)
-            .overlay { if showSettings { UpdateOptionsPanel(isPresented: $showSettings) } }
+            .sheet(isPresented: $showSettings) { UpdateOptionsPanel(isPresented: $showSettings) }
     }
     private var overflowActions: [ShelfOverflowAction] {
         [
@@ -90,10 +89,12 @@ struct UpdatesView: View {
     private func chapterRow(_ entry: UpdateChapterEntry) -> some View {
         HStack(spacing: 12) {
             Button { reading = entry.chapter } label: {
-                HStack(spacing: 14) {
-                    RemoteCover(url: entry.series.coverURL).frame(width: 48, height: 48).clipShape(RoundedRectangle(cornerRadius: 8))
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text(entry.series.title).shelfFont(.body).foregroundStyle(ShelfStyle.text).lineLimit(1)
+                HStack(spacing: 12) {
+                    RemoteCover(url: entry.series.coverURL)
+                        .frame(width: 44, height: 62)
+                        .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(entry.series.title).shelfFont(.body, weight: .medium).foregroundStyle(ShelfStyle.text).lineLimit(1)
                         Text(entry.chapter.localizedTitle).shelfFont(.subheadline).foregroundStyle(ShelfStyle.secondary).lineLimit(1)
                     }.frame(maxWidth: .infinity, alignment: .leading)
                 }.contentShape(Rectangle())
@@ -102,7 +103,7 @@ struct UpdatesView: View {
                 Task { await online.enqueue([entry.chapter]) }
             }.foregroundStyle(online.download(entry.chapter.id)?.phase == .complete ? ShelfStyle.accent : ShelfStyle.secondary)
                 .disabled([DownloadPhase.complete, .downloading, .queued, .retrying].contains(online.download(entry.chapter.id)?.phase ?? .failed))
-        }.padding(.horizontal, 16).padding(.vertical, 7)
+        }.padding(.horizontal, 16).padding(.vertical, 6)
     }
     private func downloadSymbol(_ id: String) -> String {
         switch online.download(id)?.phase {
@@ -128,49 +129,44 @@ private struct UpdateOptionsPanel: View {
     @AppStorage("library.excludedUpdateCategories") private var excludedCategories = ""
     @State private var showSkip = false
     @State private var showCategories = false
-    @AccessibilityFocusState private var focused: Bool
-    @State private var contentHeight: CGFloat = 340
     private var exclusions: Set<String> { Set(excludedCategories.split(separator: ",").map(String.init)) }
     var body: some View {
-        GeometryReader { geometry in
-            ZStack {
-                Color.black.opacity(0.55).ignoresSafeArea().onTapGesture { isPresented = false }.accessibilityHidden(true)
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 12) {
-                        Text(L10n.string("Settings")).shelfFont(.title2).padding(.horizontal, 20).padding(.top, 24).padding(.bottom, 10)
-                        DisclosureGroup(isExpanded: $showSkip) {
-                            TachiToggleRow(title: L10n.string("Read titles"), symbol: "checkmark.circle", isOn: $skipRead)
-                            TachiToggleRow(title: L10n.string("Fully downloaded titles"), symbol: "arrow.down.circle", isOn: $skipDownloaded)
-                        } label: {
-                            TachiRowLabel(title: L10n.string("Skip updating titles"), subtitle: skipSummary, symbol: "line.3.horizontal.decrease")
-                                .frame(minHeight: 62)
-                        }.padding(.horizontal, 16)
-                        DisclosureGroup(isExpanded: $showCategories) {
-                            if model.state.categories.isEmpty { Text(L10n.string("No categories")).shelfFont(.subheadline).foregroundStyle(ShelfStyle.secondary).padding(16) }
-                            ForEach(model.state.categories) { category in
-                                Toggle(category.name, isOn: Binding(get: { exclusions.contains(category.id.uuidString) }, set: { selected in
-                                    var ids = exclusions
-                                    if selected { ids.insert(category.id.uuidString) } else { ids.remove(category.id.uuidString) }
-                                    excludedCategories = ids.sorted().joined(separator: ",")
-                                })).toggleStyle(TachiToggleStyle()).padding(.horizontal, 16).frame(minHeight: 48)
-                            }
-                        } label: {
-                            TachiRowLabel(title: L10n.string("Excluded categories"), subtitle: excludedSummary, symbol: "nosign")
-                                .frame(minHeight: 62)
-                        }.padding(.horizontal, 16)
-                        TachiToggleRow(title: L10n.string("Continue updates in background"), subtitle: L10n.string("iOS grants limited background time and may pause the update."), symbol: "arrow.triangle.2.circlepath", isOn: $continueInBackground)
-                        Button(L10n.string("Close")) { isPresented = false }.shelfFont(.body).foregroundStyle(ShelfStyle.accent)
-                            .frame(minWidth: 44, minHeight: 44).padding(.horizontal, 20).padding(.vertical, 14)
-                    }.onGeometryChange(for: CGFloat.self) { $0.size.height } action: { contentHeight = $0 }
-                }.scrollBounceBehavior(.basedOnSize)
-                    .frame(width: min(280, max(0, geometry.size.width - 32)), height: min(contentHeight, max(0, geometry.size.height - 32)))
-                    .background(ShelfStyle.header, in: RoundedRectangle(cornerRadius: 28))
-                    .foregroundStyle(ShelfStyle.text).accessibilityAddTraits(.isModal).accessibilityFocused($focused)
-                    .accessibilityAction(.escape) { isPresented = false }
-                    .focusable().focusEffectDisabled()
-                    .onKeyPress(.escape) { isPresented = false; return .handled }
-            }.frame(maxWidth: .infinity, maxHeight: .infinity)
-        }.onAppear { focused = true }
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 8) {
+                    DisclosureGroup(isExpanded: $showSkip) {
+                        TachiToggleRow(title: L10n.string("Read titles"), symbol: "checkmark.circle", isOn: $skipRead)
+                        TachiToggleRow(title: L10n.string("Fully downloaded titles"), symbol: "arrow.down.circle", isOn: $skipDownloaded)
+                    } label: {
+                        TachiRowLabel(title: L10n.string("Skip updating titles"), subtitle: skipSummary, symbol: "line.3.horizontal.decrease")
+                            .frame(minHeight: 56)
+                    }.padding(.horizontal, 16)
+                    DisclosureGroup(isExpanded: $showCategories) {
+                        if model.state.categories.isEmpty { Text(L10n.string("No categories")).shelfFont(.subheadline).foregroundStyle(ShelfStyle.secondary).padding(16) }
+                        ForEach(model.state.categories) { category in
+                            Toggle(category.name, isOn: Binding(get: { exclusions.contains(category.id.uuidString) }, set: { selected in
+                                var ids = exclusions
+                                if selected { ids.insert(category.id.uuidString) } else { ids.remove(category.id.uuidString) }
+                                excludedCategories = ids.sorted().joined(separator: ",")
+                            })).toggleStyle(TachiToggleStyle()).padding(.horizontal, 16).frame(minHeight: 48)
+                        }
+                    } label: {
+                        TachiRowLabel(title: L10n.string("Excluded categories"), subtitle: excludedSummary, symbol: "nosign")
+                            .frame(minHeight: 56)
+                    }.padding(.horizontal, 16)
+                    TachiToggleRow(title: L10n.string("Continue updates in background"), subtitle: L10n.string("iOS grants limited background time and may pause the update."), symbol: "arrow.triangle.2.circlepath", isOn: $continueInBackground)
+                }.padding(.vertical, 12)
+            }
+            .shelfPage()
+            .navigationTitle(L10n.string("Update settings"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(L10n.string("Done")) { isPresented = false }
+                }
+            }
+        }
+        .tachiSheet()
     }
     private var skipSummary: String {
         let labels = [skipRead ? L10n.string("Read titles") : nil, skipDownloaded ? L10n.string("Fully downloaded titles") : nil].compactMap { $0 }

@@ -196,19 +196,94 @@ pub unsafe extern "C" fn ms_java_start_config(
     let mut env: *mut c_void = ptr::null_mut();
     let mut created: *mut JavaVM = ptr::null_mut();
     let status = create_fn(&mut created, &mut env, (&mut args as *mut JavaVMInitArgs).cast());
+    let mut registered = false;
     if status == JNI_OK && !created.is_null() && !env.is_null() {
-        guard.vm = created as usize;
+        registered = register_builtin_natives(env as *mut JNIEnv);
+        if registered {
+            guard.vm = created as usize;
+        }
     }
-    let mut result = if guard.vm != 0 { MS_JAVA_OK } else { MS_JAVA_START_FAILED };
-    if guard.vm != 0 {
-        let vm = guard.vm as *mut JavaVM;
-        if let Some(detach) = (*(*vm)).DetachCurrentThread {
-            if detach(vm) != JNI_OK {
+    let mut result = if registered && guard.vm != 0 {
+        MS_JAVA_OK
+    } else {
+        MS_JAVA_START_FAILED
+    };
+    if status == JNI_OK && !created.is_null() {
+        if let Some(detach) = (*(*created)).DetachCurrentThread {
+            if detach(created) != JNI_OK && result == MS_JAVA_OK {
                 result = MS_JAVA_THREAD;
             }
         }
     }
     result
+}
+
+unsafe fn register_one_native(
+    env: *mut JNIEnv,
+    f: &JNINativeInterface_,
+    register_fn: unsafe extern "C" fn(*mut JNIEnv, jclass, *const JNINativeMethod, jint) -> jint,
+    class_name: &[u8],
+    method_name: &[u8],
+    signature: &[u8],
+    fn_ptr: *mut c_void,
+) -> bool {
+    let Some(find_class) = f.FindClass else {
+        return true;
+    };
+    let cls = find_class(env, class_name.as_ptr() as *const c_char);
+    if cls.is_null() {
+        if let Some(exc_check) = f.ExceptionCheck {
+            if exc_check(env) != 0 {
+                if let Some(exc_clear) = f.ExceptionClear {
+                    exc_clear(env);
+                }
+            }
+        }
+        return true;
+    }
+    let method = JNINativeMethod {
+        name: method_name.as_ptr() as *mut c_char,
+        signature: signature.as_ptr() as *mut c_char,
+        fnPtr: fn_ptr,
+    };
+    let rc = register_fn(env, cls, &method, 1);
+    let mut has_exc = false;
+    if let Some(exc_check) = f.ExceptionCheck {
+        if exc_check(env) != 0 {
+            has_exc = true;
+            if let Some(exc_clear) = f.ExceptionClear {
+                exc_clear(env);
+            }
+        }
+    }
+    if let Some(del_ref) = f.DeleteLocalRef {
+        del_ref(env, cls);
+    }
+    rc == JNI_OK && !has_exc
+}
+
+unsafe fn register_builtin_natives(env: *mut JNIEnv) -> bool {
+    let f = jni_fn(env);
+    let Some(register_fn) = f.RegisterNatives else {
+        return true;
+    };
+    register_one_native(
+        env,
+        f,
+        register_fn,
+        b"org/tachiyomi/NativeNet\0",
+        b"call_utf8\0",
+        b"([BLjava/lang/Object;)[[B\0",
+        Java_org_tachiyomi_NativeNet_call_1utf8 as *mut c_void,
+    ) && register_one_native(
+        env,
+        f,
+        register_fn,
+        b"org/tachiyomi/NativeChannel\0",
+        b"call_utf8\0",
+        b"([B[B)V\0",
+        Java_org_tachiyomi_NativeChannel_call_1utf8 as *mut c_void,
+    )
 }
 
 #[no_mangle]

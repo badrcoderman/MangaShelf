@@ -6,8 +6,12 @@ import com.sun.net.httpserver.HttpServer
 import com.sun.net.httpserver.HttpsConfigurator
 import com.sun.net.httpserver.HttpsServer
 import eu.kanade.tachiyomi.AppInfo
+import eu.kanade.tachiyomi.network.BrowserVerificationRequiredException
 import eu.kanade.tachiyomi.network.GET
 import eu.kanade.tachiyomi.network.HttpException
+import eu.kanade.tachiyomi.network.MemoryCookieJar
+import eu.kanade.tachiyomi.network.NativeNetInterceptor
+import eu.kanade.tachiyomi.network.NetworkHelper
 import eu.kanade.tachiyomi.network.POST
 import eu.kanade.tachiyomi.network.await
 import eu.kanade.tachiyomi.network.awaitSuccess
@@ -453,6 +457,82 @@ object NetworkCheck {
                 call.reply(call.response(first)); call.reply(call.response(duplicate))
                 task.await().close(); check(first.closes.get() == 1 && duplicate.closes.get() == 1)
             }
+        }
+        case("nativenet_interceptor_coalesces_headers_syncs_cookies_and_filters_cloudflare") {
+            val jar = MemoryCookieJar()
+            val storedUrl = "https://source.example.invalid/catalog".toHttpUrl()
+            jar.saveFromResponse(storedUrl, listOf(okhttp3.Cookie.parse(storedUrl, "jar=yes; Path=/")!!))
+
+            var capturedMeta: JsonObject? = null
+            var capturedBody = ByteArray(0)
+            var nextCode = 200
+            var nextHeaders: Map<String, String> = mapOf(
+                "Content-Type" to "application/json",
+                "Set-Cookie" to "sid=from_native; Path=/"
+            )
+            var nextBytes = """{"ok":true}""".toByteArray(Charsets.UTF_8)
+
+            val interceptor = NativeNetInterceptor(jar) { metaBytes, buf ->
+                capturedMeta = kotlinx.serialization.json.Json.parseToJsonElement(String(metaBytes, Charsets.UTF_8)) as? JsonObject
+                capturedBody = buf?.readByteArray() ?: ByteArray(0)
+                val hdrJson = buildJsonObject { nextHeaders.forEach { (k, v) -> put(k, v) } }
+                val respMeta = buildJsonObject {
+                    put("code", nextCode)
+                    put("message", "OK")
+                    put("headers", hdrJson)
+                }.toString().toByteArray(Charsets.UTF_8)
+                arrayOf(respMeta, nextBytes)
+            }
+
+            val client = okhttp3.OkHttpClient.Builder().addInterceptor(interceptor).build()
+
+            // Case-insensitive User-Agent override + multiple Cookie values + MemoryCookieJar merge
+            val req = Request.Builder()
+                .url("https://source.example.invalid/catalog")
+                .post("payload".toRequestBody("text/plain".toMediaType()))
+                .addHeader("User-Agent", "HostDefault/1.0")
+                .addHeader("user-agent", "SourceOverride/2.0")
+                .addHeader("Cookie", "a=1")
+                .addHeader("cookie", "b=2")
+                .addHeader("Accept", "text/html")
+                .addHeader("accept", "application/json")
+                .build()
+            client.newCall(req).awaitSuccess().use { resp ->
+                check(resp.code == 200)
+                val headersObj = capturedMeta?.get("headers") as? JsonObject
+                check(headersObj != null)
+                // Only one key per lowercase header name
+                check(headersObj.keys.map { it.lowercase(Locale.ROOT) }.toSet().size == headersObj.keys.size)
+                val uaEntry = headersObj.entries.single { it.key.equals("user-agent", ignoreCase = true) }.value as JsonPrimitive
+                check(uaEntry.content == "SourceOverride/2.0")
+                val cookieEntry = (headersObj.entries.single { it.key.equals("cookie", ignoreCase = true) }.value as JsonPrimitive).content
+                check(cookieEntry.contains("a=1") && cookieEntry.contains("b=2") && cookieEntry.contains("jar=yes"))
+                val acceptEntry = (headersObj.entries.single { it.key.equals("accept", ignoreCase = true) }.value as JsonPrimitive).content
+                check(acceptEntry == "text/html, application/json")
+                check(String(capturedBody, Charsets.UTF_8) == "payload")
+            }
+            // Response Set-Cookie saved back into MemoryCookieJar
+            check(jar.loadForRequest(storedUrl).any { it.name == "sid" && it.value == "from_native" })
+
+            // Ordinary 403 behind Cloudflare without challenge markers MUST NOT throw BrowserVerificationRequiredException
+            nextCode = 403
+            nextHeaders = mapOf("server" to "cloudflare", "content-type" to "application/json")
+            nextBytes = """{"error":"forbidden_api_key"}""".toByteArray(Charsets.UTF_8)
+            client.newCall(GET("https://source.example.invalid/api")).await().use { resp ->
+                check(resp.code == 403)
+            }
+
+            // 503 with Cloudflare challenge HTML MUST throw BrowserVerificationRequiredException
+            nextCode = 503
+            nextHeaders = mapOf("server" to "cloudflare", "content-type" to "text/html")
+            nextBytes = "<html><head><title>Just a moment...</title></head><body>__cf_chl_opt</body></html>".toByteArray(Charsets.UTF_8)
+            var threw = false
+            try { client.newCall(GET("https://source.example.invalid/protected")).await().close() }
+            catch (_: BrowserVerificationRequiredException) { threw = true }
+            check(threw)
+
+            // Single-arg NetworkHelper(Context) constructor ABI works for legacy extensions
+            NetworkHelper(Application(root.resolve("legacy-ctor"), "app.mangashelf.test")).close()
         }
         println(buildJsonObject {
             put("passed", true)

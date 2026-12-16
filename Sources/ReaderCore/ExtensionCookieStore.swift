@@ -10,12 +10,49 @@ public final class ExtensionCookieStore: @unchecked Sendable {
 
     private let lock = NSLock()
     private var partitions: [String: [HTTPCookie]] = [:]
+    private var userAgents: [String: String] = [:]
     private let maximumCookiesPerPartition = 250
 
     public init() {}
 
+    public func setUserAgent(_ userAgent: String?, forHost host: String) {
+        let key = Self.partitionKey(forDomain: host)
+        guard !key.isEmpty else { return }
+        let trimmed = userAgent?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        lock.lock()
+        defer { lock.unlock() }
+        if trimmed.isEmpty {
+            userAgents.removeValue(forKey: key)
+            return
+        }
+        guard trimmed.count <= 512,
+              trimmed.unicodeScalars.allSatisfy({ $0.value >= 32 && $0.value <= 126 }) else {
+            return
+        }
+        userAgents[key] = trimmed
+    }
+
+    public func userAgent(for url: URL) -> String? {
+        guard let host = url.host?.lowercased(), !host.isEmpty else { return nil }
+        lock.lock()
+        defer { lock.unlock() }
+        if let exact = userAgents[host] { return exact }
+        var bestKey = ""
+        var bestUA: String?
+        for (key, ua) in userAgents where host.hasSuffix("." + key) {
+            if key.count > bestKey.count {
+                bestKey = key
+                bestUA = ua
+            }
+        }
+        return bestUA
+    }
+
     public func applyCookies(to request: inout URLRequest) {
         guard let url = request.url else { return }
+        if let ua = userAgent(for: url) {
+            request.setValue(ua, forHTTPHeaderField: "User-Agent")
+        }
         let matched = cookies(for: url)
         guard !matched.isEmpty else { return }
         let fields = HTTPCookie.requestHeaderFields(with: matched)
@@ -91,12 +128,18 @@ public final class ExtensionCookieStore: @unchecked Sendable {
         defer { lock.unlock() }
         guard let host = host?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased(), !host.isEmpty else {
             partitions.removeAll()
+            userAgents.removeAll()
             return
         }
         let targetKey = Self.partitionKey(forDomain: host)
         for key in Array(partitions.keys) {
             if key == targetKey || host == key || host.hasSuffix("." + key) || key.hasSuffix("." + host) {
                 partitions.removeValue(forKey: key)
+            }
+        }
+        for key in Array(userAgents.keys) {
+            if key == targetKey || host == key || host.hasSuffix("." + key) || key.hasSuffix("." + host) {
+                userAgents.removeValue(forKey: key)
             }
         }
     }

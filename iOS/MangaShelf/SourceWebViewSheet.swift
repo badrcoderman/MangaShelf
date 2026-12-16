@@ -14,6 +14,7 @@ struct SourceWebViewSheet: View {
     @State private var loading = true
     @State private var reloadToken = UUID()
     @State private var clearingCookies = false
+    @State private var detectedUserAgent: String?
 
     init(url: URL, sourceTitle: String, onDone: @escaping () -> Void) {
         self.url = url
@@ -34,7 +35,8 @@ struct SourceWebViewSheet: View {
                     initialURL: url,
                     reloadToken: reloadToken,
                     currentURL: $currentURL,
-                    loading: $loading
+                    loading: $loading,
+                    detectedUserAgent: $detectedUserAgent
                 )
             }
             .navigationTitle(sourceTitle)
@@ -102,6 +104,14 @@ struct SourceWebViewSheet: View {
             return targetHost.isEmpty || targetHost == domain || targetHost.hasSuffix("." + domain) || domain.hasSuffix("." + targetHost)
         }
         ExtensionCookieStore.shared.importCookies(relevant)
+        if let ua = detectedUserAgent, !ua.isEmpty {
+            if !targetHost.isEmpty {
+                ExtensionCookieStore.shared.setUserAgent(ua, forHost: targetHost)
+            }
+            for domain in Set(relevant.map(\.domain)) where !domain.isEmpty {
+                ExtensionCookieStore.shared.setUserAgent(ua, forHost: domain)
+            }
+        }
         for cookie in relevant {
             HTTPCookieStorage.shared.setCookie(cookie)
         }
@@ -115,6 +125,7 @@ private struct InteractiveSourceWebView: UIViewRepresentable {
     let reloadToken: UUID
     @Binding var currentURL: URL
     @Binding var loading: Bool
+    @Binding var detectedUserAgent: String?
 
     func makeCoordinator() -> Coordinator { Coordinator(parent: self) }
 
@@ -125,6 +136,7 @@ private struct InteractiveSourceWebView: UIViewRepresentable {
         webView.navigationDelegate = context.coordinator
         webView.allowsBackForwardNavigationGestures = true
         context.coordinator.lastReloadToken = reloadToken
+        context.coordinator.captureUserAgent(from: webView)
         webView.load(URLRequest(url: initialURL))
         return webView
     }
@@ -144,6 +156,14 @@ private struct InteractiveSourceWebView: UIViewRepresentable {
             self.parent = parent
         }
 
+        func captureUserAgent(from webView: WKWebView) {
+            webView.evaluateJavaScript("navigator.userAgent") { result, _ in
+                if let ua = result as? String, !ua.isEmpty {
+                    Task { @MainActor in self.parent.detectedUserAgent = ua }
+                }
+            }
+        }
+
         func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {
             parent.loading = true
         }
@@ -151,6 +171,7 @@ private struct InteractiveSourceWebView: UIViewRepresentable {
         func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
             parent.loading = false
             if let url = webView.url { parent.currentURL = url }
+            captureUserAgent(from: webView)
         }
 
         func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {

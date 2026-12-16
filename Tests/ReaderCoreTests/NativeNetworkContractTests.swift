@@ -24,10 +24,19 @@ final class NativeNetworkContractTests: XCTestCase {
         for json in [
             #"{"url":"file:///tmp/book","method":"GET"}"#,
             #"{"url":"https://example.com","method":"GET","headers":{"X-Test":"a\r\nb"}}"#,
-            #"{"url":"https://example.com","method":"GET","headers":{"X-Test":"a","x-test":"b"}}"#
+            #"{"url":"https://example.com","method":"GET","headers":{"Bad Name":"a"}}"#
         ] {
             XCTAssertThrowsError(try NativeNetworkRequest.decode(Data(json.utf8)).urlRequest(body: nil))
         }
+    }
+
+    func testCaseInsensitiveHeaderCoalescingAndCookieMerging() throws {
+        let json = #"{"url":"https://example.com","method":"GET","headers":{"User-Agent":"HostUA/1","user-agent":"SourceUA/2","Cookie":"a=1","cookie":"b=2"}}"#
+        let request = try NativeNetworkRequest.decode(Data(json.utf8)).urlRequest(body: nil)
+        XCTAssertEqual(request.value(forHTTPHeaderField: "User-Agent"), "SourceUA/2")
+        let cookie = try XCTUnwrap(request.value(forHTTPHeaderField: "Cookie"))
+        XCTAssertTrue(cookie.contains("a=1"))
+        XCTAssertTrue(cookie.contains("b=2"))
     }
 
     func testResponseBodyIsNotEmbeddedInMetadata() throws {

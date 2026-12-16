@@ -103,7 +103,7 @@ def main():
                 if '.' not in main: main = 'fixture.extension.'+main
                 android = manifest.replace('fixture.extension.Generated', '.'+main.rsplit('.', 1)[1]
                                            if options.get('relative') else main)
-                if label == 'old_api': android = android.replace('android:value="1.6"', 'android:value="1.5"')
+                if label == 'old_api': android = android.replace('android:value="1.6"', 'android:value="1.2"')
                 if label == 'entity': android = android.replace('<manifest ', '<!DOCTYPE manifest [<!ENTITY x SYSTEM "file:///never/open/fixture">]><manifest ', 1)
                 entries = dict(packaged)
                 entries['AndroidManifest.xml'] = android.encode()

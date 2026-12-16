@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-10-23T22:54:35.242849+00:00",
+  "timestamp": "2026-12-16T02:26:01.185728+00:00",
   "command": "python3 scripts/test-extension-archive-verifier.py",
   "scope": "Host-only JAR v1 cryptographic/data inspection; no archive class loading, iOS, real source execution, publisher/PKIX trust, expiry or revocation proof. No production activation.",
   "policy": "Expected whole-file SHA-256 and one explicitly pinned leaf certificate DER SHA-256; every physical payload must have exactly that one signer after EOF. Private snapshot is deleted; result does not authorize later loading of the original path.",
@@ -15,16 +15,16 @@
   "commands": [
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/java",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/java",
         "-version"
       ],
       "returncode": 0,
       "stdout": "",
-      "stderr": "openjdk version \"25.0.4.1\" 2026-08-18 LTS\nOpenJDK Runtime Environment Temurin-25.0.4.1+1 (build 25.0.4.1+1-LTS)\nOpenJDK 64-Bit Server VM Temurin-25.0.4.1+1 (build 25.0.4.1+1-LTS, mixed mode, sharing)\n"
+      "stderr": "openjdk version \"21.0.13.1\" 2026-11-17 LTS\nOpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)\nOpenJDK 64-Bit Server VM Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS, mixed mode, sharing)\n"
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/javac",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/javac",
         "--release",
         "17",
         "-encoding",
@@ -32,8 +32,8 @@
         "-Xlint:all",
         "-Werror",
         "-d",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/verifier-classes",
-        "/home/runner/work/MangaShelf/MangaShelf/runtime-probe/src/mangashelf/runtime/ExtensionArchiveVerifier.java"
+        "/tmp/msl-jar-signature-tests-2ydyiakk/verifier-classes",
+        "/home/DF_AUS/المستندات/apps/MangaShelf/runtime-probe/src/mangashelf/runtime/ExtensionArchiveVerifier.java"
       ],
       "returncode": 0,
       "stdout": "",
@@ -41,12 +41,12 @@
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/keytool",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/keytool",
         "-genkeypair",
         "-alias",
         "fixturea",
         "-keystore",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/generated-fixtures.p12",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/generated-fixtures.p12",
         "-storetype",
         "PKCS12",
         "-storepass",
@@ -67,33 +67,33 @@
       ],
       "returncode": 0,
       "stdout": "",
-      "stderr": "Generating 2048-bit RSA key pair and self-signed certificate (SHA256withRSA) with a validity of 365 days\n\tfor: CN=fixturea, O=MangaShelf Generated Tests, C=ZZ\n"
+      "stderr": "Generating ٢٬٠٤٨ bit RSA key pair and self-signed certificate (SHA256withRSA) with a validity of ٣٦٥ days\n\tfor: CN=fixturea, O=MangaShelf Generated Tests, C=ZZ\n"
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/keytool",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/keytool",
         "-exportcert",
         "-alias",
         "fixturea",
         "-keystore",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/generated-fixtures.p12",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/generated-fixtures.p12",
         "-storepass",
         "mangashelf-generated-test-key",
         "-file",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/fixturea.der"
+        "/tmp/msl-jar-signature-tests-2ydyiakk/fixturea.der"
       ],
       "returncode": 0,
       "stdout": "",
-      "stderr": "Certificate stored in file </tmp/msl-jar-signature-tests-qy71a8m7/fixturea.der>\n"
+      "stderr": "Certificate stored in file </tmp/msl-jar-signature-tests-2ydyiakk/fixturea.der>\n"
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/keytool",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/keytool",
         "-genkeypair",
         "-alias",
         "fixtureb",
         "-keystore",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/generated-fixtures.p12",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/generated-fixtures.p12",
         "-storetype",
         "PKCS12",
         "-storepass",
@@ -114,30 +114,30 @@
       ],
       "returncode": 0,
       "stdout": "",
-      "stderr": "Generating 2048-bit RSA key pair and self-signed certificate (SHA256withRSA) with a validity of 365 days\n\tfor: CN=fixtureb, O=MangaShelf Generated Tests, C=ZZ\n"
+      "stderr": "Generating ٢٬٠٤٨ bit RSA key pair and self-signed certificate (SHA256withRSA) with a validity of ٣٦٥ days\n\tfor: CN=fixtureb, O=MangaShelf Generated Tests, C=ZZ\n"
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/keytool",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/keytool",
         "-exportcert",
         "-alias",
         "fixtureb",
         "-keystore",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/generated-fixtures.p12",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/generated-fixtures.p12",
         "-storepass",
         "mangashelf-generated-test-key",
         "-file",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/fixtureb.der"
+        "/tmp/msl-jar-signature-tests-2ydyiakk/fixtureb.der"
       ],
       "returncode": 0,
       "stdout": "",
-      "stderr": "Certificate stored in file </tmp/msl-jar-signature-tests-qy71a8m7/fixtureb.der>\n"
+      "stderr": "Certificate stored in file </tmp/msl-jar-signature-tests-2ydyiakk/fixtureb.der>\n"
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/jarsigner",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/jarsigner",
         "-keystore",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/generated-fixtures.p12",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/generated-fixtures.p12",
         "-storepass",
         "mangashelf-generated-test-key",
         "-keypass",
@@ -146,7 +146,7 @@
         "SHA256withRSA",
         "-digestalg",
         "SHA-256",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/signed.jar",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/signed.jar",
         "fixturea"
       ],
       "returncode": 0,
@@ -155,47 +155,47 @@
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/java",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/java",
         "-Xmx128m",
         "-cp",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/verifier-classes",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/verifier-classes",
         "mangashelf.runtime.ExtensionArchiveVerifier",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/signed.jar",
-        "506535d905b5415c9ff0e3cab314622b12196287ad01226a54b2cbb384bc5cdc",
-        "715b4cfe7e5fe23ba6c628bea5de4875e7c5094f2112c2df9bf09a38949e9e2c",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/private-scratch"
+        "/tmp/msl-jar-signature-tests-2ydyiakk/signed.jar",
+        "485644e30977d3279cab83ae4267d1a8a65ef920a3ce937c2af0f0f649dd9c30",
+        "8430be8454389f386e967fffb7e8dc96cbbc486cddeb9dce5f5c634dd673a34b",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/private-scratch"
       ],
       "returncode": 0,
-      "stdout": "{\"verified\":true,\"archiveSha256\":\"506535d905b5415c9ff0e3cab314622b12196287ad01226a54b2cbb384bc5cdc\",\"signerCertificateSha256\":\"715b4cfe7e5fe23ba6c628bea5de4875e7c5094f2112c2df9bf09a38949e9e2c\",\"entries\":9,\"payloadEntries\":5,\"expandedBytes\":2715}\n",
+      "stdout": "{\"verified\":true,\"archiveSha256\":\"485644e30977d3279cab83ae4267d1a8a65ef920a3ce937c2af0f0f649dd9c30\",\"signerCertificateSha256\":\"8430be8454389f386e967fffb7e8dc96cbbc486cddeb9dce5f5c634dd673a34b\",\"entries\":9,\"payloadEntries\":5,\"expandedBytes\":2718}\n",
       "stderr": ""
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/java",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/java",
         "-Xmx128m",
         "-cp",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/verifier-classes",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/verifier-classes",
         "mangashelf.runtime.ExtensionArchiveVerifier",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/signed.jar",
-        "506535D905B5415C9FF0E3CAB314622B12196287AD01226A54B2CBB384BC5CDC",
-        "715B4CFE7E5FE23BA6C628BEA5DE4875E7C5094F2112C2DF9BF09A38949E9E2C",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/private-scratch"
+        "/tmp/msl-jar-signature-tests-2ydyiakk/signed.jar",
+        "485644E30977D3279CAB83AE4267D1A8A65EF920A3CE937C2AF0F0F649DD9C30",
+        "8430BE8454389F386E967FFFB7E8DC96CBBC486CDDEB9DCE5F5C634DD673A34B",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/private-scratch"
       ],
       "returncode": 0,
-      "stdout": "{\"verified\":true,\"archiveSha256\":\"506535d905b5415c9ff0e3cab314622b12196287ad01226a54b2cbb384bc5cdc\",\"signerCertificateSha256\":\"715b4cfe7e5fe23ba6c628bea5de4875e7c5094f2112c2df9bf09a38949e9e2c\",\"entries\":9,\"payloadEntries\":5,\"expandedBytes\":2715}\n",
+      "stdout": "{\"verified\":true,\"archiveSha256\":\"485644e30977d3279cab83ae4267d1a8a65ef920a3ce937c2af0f0f649dd9c30\",\"signerCertificateSha256\":\"8430be8454389f386e967fffb7e8dc96cbbc486cddeb9dce5f5c634dd673a34b\",\"entries\":9,\"payloadEntries\":5,\"expandedBytes\":2718}\n",
       "stderr": ""
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/java",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/java",
         "-Xmx128m",
         "-cp",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/verifier-classes",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/verifier-classes",
         "mangashelf.runtime.ExtensionArchiveVerifier",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/signed.jar",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/signed.jar",
         "0000000000000000000000000000000000000000000000000000000000000000",
-        "715b4cfe7e5fe23ba6c628bea5de4875e7c5094f2112c2df9bf09a38949e9e2c",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/private-scratch"
+        "8430be8454389f386e967fffb7e8dc96cbbc486cddeb9dce5f5c634dd673a34b",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/private-scratch"
       ],
       "returncode": 1,
       "stdout": "{\"verified\":false,\"code\":\"digest_mismatch\"}\n",
@@ -203,15 +203,15 @@
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/java",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/java",
         "-Xmx128m",
         "-cp",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/verifier-classes",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/verifier-classes",
         "mangashelf.runtime.ExtensionArchiveVerifier",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/signed.jar",
-        "506535d905b5415c9ff0e3cab314622b12196287ad01226a54b2cbb384bc5cdc",
-        "4d32f2073e37c199bcb9d9cbcd1fcce2908365ab5fd2a87bdd85d127be6efc72",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/private-scratch"
+        "/tmp/msl-jar-signature-tests-2ydyiakk/signed.jar",
+        "485644e30977d3279cab83ae4267d1a8a65ef920a3ce937c2af0f0f649dd9c30",
+        "3f210cb3b9a26e081d09a11fbc3dbf2868c146949e68b64e2756986c05dc2894",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/private-scratch"
       ],
       "returncode": 1,
       "stdout": "{\"verified\":false,\"code\":\"signer_mismatch\"}\n",
@@ -219,15 +219,15 @@
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/java",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/java",
         "-Xmx128m",
         "-cp",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/verifier-classes",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/verifier-classes",
         "mangashelf.runtime.ExtensionArchiveVerifier",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/signed.jar",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/signed.jar",
         "not-a-hash",
-        "715b4cfe7e5fe23ba6c628bea5de4875e7c5094f2112c2df9bf09a38949e9e2c",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/private-scratch"
+        "8430be8454389f386e967fffb7e8dc96cbbc486cddeb9dce5f5c634dd673a34b",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/private-scratch"
       ],
       "returncode": 1,
       "stdout": "{\"verified\":false,\"code\":\"invalid_argument\"}\n",
@@ -235,15 +235,15 @@
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/java",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/java",
         "-Xmx128m",
         "-cp",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/verifier-classes",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/verifier-classes",
         "mangashelf.runtime.ExtensionArchiveVerifier",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/signed.jar",
-        "506535d905b5415c9ff0e3cab314622b12196287ad01226a54b2cbb384bc5cdc",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/signed.jar",
+        "485644e30977d3279cab83ae4267d1a8a65ef920a3ce937c2af0f0f649dd9c30",
         "",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/private-scratch"
+        "/tmp/msl-jar-signature-tests-2ydyiakk/private-scratch"
       ],
       "returncode": 1,
       "stdout": "{\"verified\":false,\"code\":\"invalid_argument\"}\n",
@@ -251,15 +251,15 @@
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/java",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/java",
         "-Xmx128m",
         "-cp",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/verifier-classes",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/verifier-classes",
         "mangashelf.runtime.ExtensionArchiveVerifier",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/unsigned.jar",
-        "a7962f56e1ae5d08f37ea3f0028dfd77ead73c11dd4112319fd5bc1804418ff4",
-        "715b4cfe7e5fe23ba6c628bea5de4875e7c5094f2112c2df9bf09a38949e9e2c",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/private-scratch"
+        "/tmp/msl-jar-signature-tests-2ydyiakk/unsigned.jar",
+        "2d66469bf8b29786207e391444abb0513fdca6fb315da01bedc1a60aef9d15ca",
+        "8430be8454389f386e967fffb7e8dc96cbbc486cddeb9dce5f5c634dd673a34b",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/private-scratch"
       ],
       "returncode": 1,
       "stdout": "{\"verified\":false,\"code\":\"unsigned_archive\"}\n",
@@ -267,15 +267,15 @@
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/java",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/java",
         "-Xmx128m",
         "-cp",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/verifier-classes",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/verifier-classes",
         "mangashelf.runtime.ExtensionArchiveVerifier",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/signed.jar",
-        "506535d905b5415c9ff0e3cab314622b12196287ad01226a54b2cbb384bc5cdc",
-        "715b4cfe7e5fe23ba6c628bea5de4875e7c5094f2112c2df9bf09a38949e9e2c",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/missing"
+        "/tmp/msl-jar-signature-tests-2ydyiakk/signed.jar",
+        "485644e30977d3279cab83ae4267d1a8a65ef920a3ce937c2af0f0f649dd9c30",
+        "8430be8454389f386e967fffb7e8dc96cbbc486cddeb9dce5f5c634dd673a34b",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/missing"
       ],
       "returncode": 1,
       "stdout": "{\"verified\":false,\"code\":\"invalid_argument\"}\n",
@@ -283,15 +283,15 @@
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/java",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/java",
         "-Xmx128m",
         "-cp",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/verifier-classes",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/verifier-classes",
         "mangashelf.runtime.ExtensionArchiveVerifier",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/tampered.jar",
-        "8fc55ef6ae8ad08f445abee25d2caeb90d788d369606c7c55726e35e72242c6c",
-        "715b4cfe7e5fe23ba6c628bea5de4875e7c5094f2112c2df9bf09a38949e9e2c",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/private-scratch"
+        "/tmp/msl-jar-signature-tests-2ydyiakk/tampered.jar",
+        "c1430d8e13a76bd5f336a6c1aa9b5b90a091ad32d86ca36a4af06d9757d629e1",
+        "8430be8454389f386e967fffb7e8dc96cbbc486cddeb9dce5f5c634dd673a34b",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/private-scratch"
       ],
       "returncode": 1,
       "stdout": "{\"verified\":false,\"code\":\"invalid_signature\"}\n",
@@ -299,15 +299,15 @@
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/java",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/java",
         "-Xmx128m",
         "-cp",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/verifier-classes",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/verifier-classes",
         "mangashelf.runtime.ExtensionArchiveVerifier",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/tampered-manifest.jar",
-        "c182dec696e0b2e1d0f17e4e8b427bff433e7b97d8b809a33028f3e3b555ea7e",
-        "715b4cfe7e5fe23ba6c628bea5de4875e7c5094f2112c2df9bf09a38949e9e2c",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/private-scratch"
+        "/tmp/msl-jar-signature-tests-2ydyiakk/tampered-manifest.jar",
+        "1bb229a13bf9f4dba91ef141122035af52aac796d2f5688daccb33332336e98c",
+        "8430be8454389f386e967fffb7e8dc96cbbc486cddeb9dce5f5c634dd673a34b",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/private-scratch"
       ],
       "returncode": 1,
       "stdout": "{\"verified\":false,\"code\":\"invalid_signature\"}\n",
@@ -315,15 +315,15 @@
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/java",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/java",
         "-Xmx128m",
         "-cp",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/verifier-classes",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/verifier-classes",
         "mangashelf.runtime.ExtensionArchiveVerifier",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/central-crc.jar",
-        "8e95588a33f486e61ab0a0d0a38dd1d9c2a9cdccc82e9d94599ec549f8cacef5",
-        "715b4cfe7e5fe23ba6c628bea5de4875e7c5094f2112c2df9bf09a38949e9e2c",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/private-scratch"
+        "/tmp/msl-jar-signature-tests-2ydyiakk/central-crc.jar",
+        "d56f2fc091877a29374544f9bbdb6cfade66002a4a99e9f5119efd76ab478c3a",
+        "8430be8454389f386e967fffb7e8dc96cbbc486cddeb9dce5f5c634dd673a34b",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/private-scratch"
       ],
       "returncode": 1,
       "stdout": "{\"verified\":false,\"code\":\"invalid_archive\"}\n",
@@ -331,15 +331,15 @@
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/java",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/java",
         "-Xmx128m",
         "-cp",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/verifier-classes",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/verifier-classes",
         "mangashelf.runtime.ExtensionArchiveVerifier",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/central-understated-size.jar",
-        "11de73853901003f3d0a8a471d6173181bb7a15a43966a95de1a1244d89c34a0",
-        "715b4cfe7e5fe23ba6c628bea5de4875e7c5094f2112c2df9bf09a38949e9e2c",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/private-scratch"
+        "/tmp/msl-jar-signature-tests-2ydyiakk/central-understated-size.jar",
+        "f73b505751b6ff6e30687ff9c6052e20b9f4069eae5cb1ca12a4919d61ee1ea7",
+        "8430be8454389f386e967fffb7e8dc96cbbc486cddeb9dce5f5c634dd673a34b",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/private-scratch"
       ],
       "returncode": 1,
       "stdout": "{\"verified\":false,\"code\":\"invalid_archive\"}\n",
@@ -347,15 +347,15 @@
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/java",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/java",
         "-Xmx128m",
         "-cp",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/verifier-classes",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/verifier-classes",
         "mangashelf.runtime.ExtensionArchiveVerifier",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/unsigned-extra-0.jar",
-        "7f15ba73efcc94d3ac61d67853da210becbb3c35c0cd1fecd8151ea103905aa4",
-        "715b4cfe7e5fe23ba6c628bea5de4875e7c5094f2112c2df9bf09a38949e9e2c",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/private-scratch"
+        "/tmp/msl-jar-signature-tests-2ydyiakk/unsigned-extra-0.jar",
+        "85d3cf6fa641c27163a304a278807cf5f513f34eec95f60e5154d5822c51ea9e",
+        "8430be8454389f386e967fffb7e8dc96cbbc486cddeb9dce5f5c634dd673a34b",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/private-scratch"
       ],
       "returncode": 1,
       "stdout": "{\"verified\":false,\"code\":\"unsigned_entry\"}\n",
@@ -363,15 +363,15 @@
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/java",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/java",
         "-Xmx128m",
         "-cp",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/verifier-classes",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/verifier-classes",
         "mangashelf.runtime.ExtensionArchiveVerifier",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/unsigned-extra-1.jar",
-        "2b43726fdb37ac4b0cbfc0ba08a3896860f3d2adb564d99712ebbac0356ae384",
-        "715b4cfe7e5fe23ba6c628bea5de4875e7c5094f2112c2df9bf09a38949e9e2c",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/private-scratch"
+        "/tmp/msl-jar-signature-tests-2ydyiakk/unsigned-extra-1.jar",
+        "c59fed20c4aec1d3da029c93760e77f25450c0b59be0689a113a6d9e9ef2d06c",
+        "8430be8454389f386e967fffb7e8dc96cbbc486cddeb9dce5f5c634dd673a34b",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/private-scratch"
       ],
       "returncode": 1,
       "stdout": "{\"verified\":false,\"code\":\"unsigned_entry\"}\n",
@@ -379,15 +379,15 @@
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/java",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/java",
         "-Xmx128m",
         "-cp",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/verifier-classes",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/verifier-classes",
         "mangashelf.runtime.ExtensionArchiveVerifier",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/unsigned-extra-2.jar",
-        "3a2742f65a489c1aac66f7bb0f04d243c197b040b200c54cad424d2bd1278da5",
-        "715b4cfe7e5fe23ba6c628bea5de4875e7c5094f2112c2df9bf09a38949e9e2c",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/private-scratch"
+        "/tmp/msl-jar-signature-tests-2ydyiakk/unsigned-extra-2.jar",
+        "029dc0d9fee2b806dea79489e1481cf9e26e953cd2d212f7011eb7255c6b9fd3",
+        "8430be8454389f386e967fffb7e8dc96cbbc486cddeb9dce5f5c634dd673a34b",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/private-scratch"
       ],
       "returncode": 1,
       "stdout": "{\"verified\":false,\"code\":\"unsigned_entry\"}\n",
@@ -395,15 +395,15 @@
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/java",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/java",
         "-Xmx128m",
         "-cp",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/verifier-classes",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/verifier-classes",
         "mangashelf.runtime.ExtensionArchiveVerifier",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/unsigned-extra-3.jar",
-        "50acc437fb9b73b3be1c821de039f7979d31d1ac756b335ae321e26258da9c00",
-        "715b4cfe7e5fe23ba6c628bea5de4875e7c5094f2112c2df9bf09a38949e9e2c",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/private-scratch"
+        "/tmp/msl-jar-signature-tests-2ydyiakk/unsigned-extra-3.jar",
+        "570ab69d0511efd7f6ec05f14bd7da893550e1708de6ff1d160490dcad7b2214",
+        "8430be8454389f386e967fffb7e8dc96cbbc486cddeb9dce5f5c634dd673a34b",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/private-scratch"
       ],
       "returncode": 1,
       "stdout": "{\"verified\":false,\"code\":\"unsigned_entry\"}\n",
@@ -411,15 +411,15 @@
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/java",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/java",
         "-Xmx128m",
         "-cp",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/verifier-classes",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/verifier-classes",
         "mangashelf.runtime.ExtensionArchiveVerifier",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/unsigned-extra-4.jar",
-        "90e60da9ac8c839977cd3b25459d6186e522f1cd6bfedd6f3792e60c4c910fba",
-        "715b4cfe7e5fe23ba6c628bea5de4875e7c5094f2112c2df9bf09a38949e9e2c",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/private-scratch"
+        "/tmp/msl-jar-signature-tests-2ydyiakk/unsigned-extra-4.jar",
+        "7321d083399630366e6ed961604dc8d3151db1c766beabceb7431a5faab3f214",
+        "8430be8454389f386e967fffb7e8dc96cbbc486cddeb9dce5f5c634dd673a34b",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/private-scratch"
       ],
       "returncode": 1,
       "stdout": "{\"verified\":false,\"code\":\"unsigned_entry\"}\n",
@@ -427,15 +427,15 @@
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/java",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/java",
         "-Xmx128m",
         "-cp",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/verifier-classes",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/verifier-classes",
         "mangashelf.runtime.ExtensionArchiveVerifier",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/unsigned-extra-5.jar",
-        "fb96e4b3a0ce6b798a7b50a694489e58ccbc50f2d65ea668ef48c8c1b44e3650",
-        "715b4cfe7e5fe23ba6c628bea5de4875e7c5094f2112c2df9bf09a38949e9e2c",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/private-scratch"
+        "/tmp/msl-jar-signature-tests-2ydyiakk/unsigned-extra-5.jar",
+        "1d8b3617d92fe972b5d675ccac7a13549e099456dc28becdea7b89c4105b9855",
+        "8430be8454389f386e967fffb7e8dc96cbbc486cddeb9dce5f5c634dd673a34b",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/private-scratch"
       ],
       "returncode": 1,
       "stdout": "{\"verified\":false,\"code\":\"unsigned_entry\"}\n",
@@ -443,9 +443,9 @@
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/jarsigner",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/jarsigner",
         "-keystore",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/generated-fixtures.p12",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/generated-fixtures.p12",
         "-storepass",
         "mangashelf-generated-test-key",
         "-keypass",
@@ -454,7 +454,7 @@
         "SHA256withRSA",
         "-digestalg",
         "SHA-256",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/dual-signed.jar",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/dual-signed.jar",
         "fixtureb"
       ],
       "returncode": 0,
@@ -463,15 +463,15 @@
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/java",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/java",
         "-Xmx128m",
         "-cp",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/verifier-classes",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/verifier-classes",
         "mangashelf.runtime.ExtensionArchiveVerifier",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/dual-signed.jar",
-        "f53d4f328518288079f24ac65d891a337d7af7047506ac863b1644d435560cc5",
-        "715b4cfe7e5fe23ba6c628bea5de4875e7c5094f2112c2df9bf09a38949e9e2c",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/private-scratch"
+        "/tmp/msl-jar-signature-tests-2ydyiakk/dual-signed.jar",
+        "4937385ba177943003cb4bb8378f20ddf51cac588baff1f38f5b1b4cbf74af3e",
+        "8430be8454389f386e967fffb7e8dc96cbbc486cddeb9dce5f5c634dd673a34b",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/private-scratch"
       ],
       "returncode": 1,
       "stdout": "{\"verified\":false,\"code\":\"multiple_signers\"}\n",
@@ -479,9 +479,9 @@
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/jarsigner",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/jarsigner",
         "-keystore",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/generated-fixtures.p12",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/generated-fixtures.p12",
         "-storepass",
         "mangashelf-generated-test-key",
         "-keypass",
@@ -490,7 +490,7 @@
         "SHA256withRSA",
         "-digestalg",
         "SHA-256",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/mixed-signers.jar",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/mixed-signers.jar",
         "fixtureb"
       ],
       "returncode": 0,
@@ -499,15 +499,15 @@
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/java",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/java",
         "-Xmx128m",
         "-cp",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/verifier-classes",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/verifier-classes",
         "mangashelf.runtime.ExtensionArchiveVerifier",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/mixed-signers.jar",
-        "04b447a925af49cc015597afe4ee4357a99714b729cadf2c52aad3e50d7778bc",
-        "715b4cfe7e5fe23ba6c628bea5de4875e7c5094f2112c2df9bf09a38949e9e2c",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/private-scratch"
+        "/tmp/msl-jar-signature-tests-2ydyiakk/mixed-signers.jar",
+        "f5eaad83eb434a77c78b6e5325fe0a444cea5faeaa3841c4f8ec01bb844bef6e",
+        "8430be8454389f386e967fffb7e8dc96cbbc486cddeb9dce5f5c634dd673a34b",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/private-scratch"
       ],
       "returncode": 1,
       "stdout": "{\"verified\":false,\"code\":\"multiple_signers\"}\n",
@@ -515,9 +515,9 @@
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/jarsigner",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/jarsigner",
         "-keystore",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/generated-fixtures.p12",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/generated-fixtures.p12",
         "-storepass",
         "mangashelf-generated-test-key",
         "-keypass",
@@ -526,7 +526,7 @@
         "SHA256withRSA",
         "-digestalg",
         "SHA-256",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/second-signer.jar",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/second-signer.jar",
         "fixtureb"
       ],
       "returncode": 0,
@@ -535,15 +535,15 @@
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/java",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/java",
         "-Xmx128m",
         "-cp",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/verifier-classes",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/verifier-classes",
         "mangashelf.runtime.ExtensionArchiveVerifier",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/second-signer.jar",
-        "c8c7fc94ec1c7f772a2a86469b2e228a6ba0c79d292535388e5e6660c44176c6",
-        "715b4cfe7e5fe23ba6c628bea5de4875e7c5094f2112c2df9bf09a38949e9e2c",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/private-scratch"
+        "/tmp/msl-jar-signature-tests-2ydyiakk/second-signer.jar",
+        "3fcd54daf299d38f7801c0f6d5b68ea97b0b93d624582c4753f69f71f0a6ebf6",
+        "8430be8454389f386e967fffb7e8dc96cbbc486cddeb9dce5f5c634dd673a34b",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/private-scratch"
       ],
       "returncode": 1,
       "stdout": "{\"verified\":false,\"code\":\"signer_mismatch\"}\n",
@@ -551,9 +551,9 @@
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/jarsigner",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/jarsigner",
         "-keystore",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/generated-fixtures.p12",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/generated-fixtures.p12",
         "-storepass",
         "mangashelf-generated-test-key",
         "-keypass",
@@ -563,7 +563,7 @@
         "-digestalg",
         "SHA-256",
         "-sectionsonly",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/fixturea-section.jar",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/fixturea-section.jar",
         "fixturea"
       ],
       "returncode": 0,
@@ -572,9 +572,9 @@
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/jarsigner",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/jarsigner",
         "-keystore",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/generated-fixtures.p12",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/generated-fixtures.p12",
         "-storepass",
         "mangashelf-generated-test-key",
         "-keypass",
@@ -584,7 +584,7 @@
         "-digestalg",
         "SHA-256",
         "-sectionsonly",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/fixtureb-section.jar",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/fixtureb-section.jar",
         "fixtureb"
       ],
       "returncode": 0,
@@ -593,14 +593,14 @@
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/javac",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/javac",
         "--release",
         "17",
         "-Xlint:all",
         "-Werror",
         "-d",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/verifier-classes",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/DisjointSignerProbe.java"
+        "/tmp/msl-jar-signature-tests-2ydyiakk/verifier-classes",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/DisjointSignerProbe.java"
       ],
       "returncode": 0,
       "stdout": "",
@@ -608,27 +608,27 @@
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/java",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/java",
         "-cp",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/verifier-classes",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/verifier-classes",
         "DisjointSignerProbe",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/genuinely-disjoint-signers.jar"
+        "/tmp/msl-jar-signature-tests-2ydyiakk/genuinely-disjoint-signers.jar"
       ],
       "returncode": 0,
-      "stdout": "a-only.txt 715b4cfe7e5fe23ba6c628bea5de4875e7c5094f2112c2df9bf09a38949e9e2c\nb-only.txt 4d32f2073e37c199bcb9d9cbcd1fcce2908365ab5fd2a87bdd85d127be6efc72\n",
+      "stdout": "a-only.txt 8430be8454389f386e967fffb7e8dc96cbbc486cddeb9dce5f5c634dd673a34b\nb-only.txt 3f210cb3b9a26e081d09a11fbc3dbf2868c146949e68b64e2756986c05dc2894\n",
       "stderr": ""
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/java",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/java",
         "-Xmx128m",
         "-cp",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/verifier-classes",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/verifier-classes",
         "mangashelf.runtime.ExtensionArchiveVerifier",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/genuinely-disjoint-signers.jar",
-        "2387924ca65a021aa992a1aeb4f45cd6e5e168488e5d016274e207d3e17158fe",
-        "715b4cfe7e5fe23ba6c628bea5de4875e7c5094f2112c2df9bf09a38949e9e2c",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/private-scratch"
+        "/tmp/msl-jar-signature-tests-2ydyiakk/genuinely-disjoint-signers.jar",
+        "dc872a9132c5b4d8a1082fb54305dd3af218cf6528761c25a018bc6707612c70",
+        "8430be8454389f386e967fffb7e8dc96cbbc486cddeb9dce5f5c634dd673a34b",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/private-scratch"
       ],
       "returncode": 1,
       "stdout": "{\"verified\":false,\"code\":\"signer_mismatch\"}\n",
@@ -636,15 +636,15 @@
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/java",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/java",
         "-Xmx128m",
         "-cp",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/verifier-classes",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/verifier-classes",
         "mangashelf.runtime.ExtensionArchiveVerifier",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/genuinely-disjoint-signers.jar",
-        "2387924ca65a021aa992a1aeb4f45cd6e5e168488e5d016274e207d3e17158fe",
-        "4d32f2073e37c199bcb9d9cbcd1fcce2908365ab5fd2a87bdd85d127be6efc72",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/private-scratch"
+        "/tmp/msl-jar-signature-tests-2ydyiakk/genuinely-disjoint-signers.jar",
+        "dc872a9132c5b4d8a1082fb54305dd3af218cf6528761c25a018bc6707612c70",
+        "3f210cb3b9a26e081d09a11fbc3dbf2868c146949e68b64e2756986c05dc2894",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/private-scratch"
       ],
       "returncode": 1,
       "stdout": "{\"verified\":false,\"code\":\"signer_mismatch\"}\n",
@@ -652,30 +652,30 @@
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/java",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/java",
         "-Xmx128m",
         "-cp",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/verifier-classes",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/verifier-classes",
         "mangashelf.runtime.ExtensionArchiveVerifier",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/late-signature-metadata.jar",
-        "b7448bd886d375260371b313b8e8dcfddf7f2b6c7da30c47de8df2476e0aadc6",
-        "715b4cfe7e5fe23ba6c628bea5de4875e7c5094f2112c2df9bf09a38949e9e2c",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/private-scratch"
+        "/tmp/msl-jar-signature-tests-2ydyiakk/late-signature-metadata.jar",
+        "32d182a54346b2899120f9c79734419aa3210c22f7e25eadf547c8fa3caeaa01",
+        "8430be8454389f386e967fffb7e8dc96cbbc486cddeb9dce5f5c634dd673a34b",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/private-scratch"
       ],
       "returncode": 0,
-      "stdout": "{\"verified\":true,\"archiveSha256\":\"b7448bd886d375260371b313b8e8dcfddf7f2b6c7da30c47de8df2476e0aadc6\",\"signerCertificateSha256\":\"715b4cfe7e5fe23ba6c628bea5de4875e7c5094f2112c2df9bf09a38949e9e2c\",\"entries\":9,\"payloadEntries\":5,\"expandedBytes\":2715}\n",
+      "stdout": "{\"verified\":true,\"archiveSha256\":\"32d182a54346b2899120f9c79734419aa3210c22f7e25eadf547c8fa3caeaa01\",\"signerCertificateSha256\":\"8430be8454389f386e967fffb7e8dc96cbbc486cddeb9dce5f5c634dd673a34b\",\"entries\":9,\"payloadEntries\":5,\"expandedBytes\":2718}\n",
       "stderr": ""
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/javac",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/javac",
         "--release",
         "17",
         "-Xlint:all",
         "-Werror",
         "-d",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/verifier-classes",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/StreamOrderProbe.java"
+        "/tmp/msl-jar-signature-tests-2ydyiakk/verifier-classes",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/StreamOrderProbe.java"
       ],
       "returncode": 0,
       "stdout": "",
@@ -683,11 +683,11 @@
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/java",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/java",
         "-cp",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/verifier-classes",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/verifier-classes",
         "StreamOrderProbe",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/late-signature-metadata.jar"
+        "/tmp/msl-jar-signature-tests-2ydyiakk/late-signature-metadata.jar"
       ],
       "returncode": 0,
       "stdout": "{\"payloadEntries\":3,\"signedEntries\":0}\n",
@@ -695,15 +695,15 @@
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/java",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/java",
         "-Xmx128m",
         "-cp",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/verifier-classes",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/verifier-classes",
         "mangashelf.runtime.ExtensionArchiveVerifier",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/duplicate.jar",
-        "a6fac1f8461152e7a11f352a479a3d4ecf53e3298219ac91bb26e8489a9fb8e8",
-        "715b4cfe7e5fe23ba6c628bea5de4875e7c5094f2112c2df9bf09a38949e9e2c",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/private-scratch"
+        "/tmp/msl-jar-signature-tests-2ydyiakk/duplicate.jar",
+        "ee585f6a6e5a50294909c2111dabfd8e5dc6e01b16377cb607f9f5aed5e60338",
+        "8430be8454389f386e967fffb7e8dc96cbbc486cddeb9dce5f5c634dd673a34b",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/private-scratch"
       ],
       "returncode": 1,
       "stdout": "{\"verified\":false,\"code\":\"duplicate_entry\"}\n",
@@ -711,15 +711,15 @@
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/java",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/java",
         "-Xmx128m",
         "-cp",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/verifier-classes",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/verifier-classes",
         "mangashelf.runtime.ExtensionArchiveVerifier",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/unsafe-0.jar",
-        "bc6481b2bc55d18562779ff8ac33bc52abaac2030d1a6c4acc6c6d2bb185d438",
-        "715b4cfe7e5fe23ba6c628bea5de4875e7c5094f2112c2df9bf09a38949e9e2c",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/private-scratch"
+        "/tmp/msl-jar-signature-tests-2ydyiakk/unsafe-0.jar",
+        "fffad144fdb6d17e297d36b61dccdadad352c55854b68adaa494c898972781d0",
+        "8430be8454389f386e967fffb7e8dc96cbbc486cddeb9dce5f5c634dd673a34b",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/private-scratch"
       ],
       "returncode": 1,
       "stdout": "{\"verified\":false,\"code\":\"unsafe_entry_name\"}\n",
@@ -727,15 +727,15 @@
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/java",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/java",
         "-Xmx128m",
         "-cp",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/verifier-classes",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/verifier-classes",
         "mangashelf.runtime.ExtensionArchiveVerifier",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/unsafe-1.jar",
-        "56ba4a16181ece37bd5d65fb53e1c6b2a92b406ca8e7ad0a5d2915e7d40c46f7",
-        "715b4cfe7e5fe23ba6c628bea5de4875e7c5094f2112c2df9bf09a38949e9e2c",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/private-scratch"
+        "/tmp/msl-jar-signature-tests-2ydyiakk/unsafe-1.jar",
+        "2373c3e4d367bb48d9cd40e9fe0f0973fe47ba591484bb48e09c7a194401fb4f",
+        "8430be8454389f386e967fffb7e8dc96cbbc486cddeb9dce5f5c634dd673a34b",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/private-scratch"
       ],
       "returncode": 1,
       "stdout": "{\"verified\":false,\"code\":\"unsafe_entry_name\"}\n",
@@ -743,15 +743,15 @@
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/java",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/java",
         "-Xmx128m",
         "-cp",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/verifier-classes",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/verifier-classes",
         "mangashelf.runtime.ExtensionArchiveVerifier",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/unsafe-2.jar",
-        "cc6b7a3491558bccb52b2bb06d05ea455966d030e18df14cae3b05185e696586",
-        "715b4cfe7e5fe23ba6c628bea5de4875e7c5094f2112c2df9bf09a38949e9e2c",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/private-scratch"
+        "/tmp/msl-jar-signature-tests-2ydyiakk/unsafe-2.jar",
+        "2f3a0150412564e98c74242f68c6af42092abf2ecff3742e16638b8505099cd7",
+        "8430be8454389f386e967fffb7e8dc96cbbc486cddeb9dce5f5c634dd673a34b",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/private-scratch"
       ],
       "returncode": 1,
       "stdout": "{\"verified\":false,\"code\":\"unsafe_entry_name\"}\n",
@@ -759,15 +759,15 @@
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/java",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/java",
         "-Xmx128m",
         "-cp",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/verifier-classes",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/verifier-classes",
         "mangashelf.runtime.ExtensionArchiveVerifier",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/unsafe-3.jar",
-        "2e4b476e05fa868db5075d6452a438e347d972e9de052e10968bfb3ec822509d",
-        "715b4cfe7e5fe23ba6c628bea5de4875e7c5094f2112c2df9bf09a38949e9e2c",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/private-scratch"
+        "/tmp/msl-jar-signature-tests-2ydyiakk/unsafe-3.jar",
+        "62f49c9b01e828980f8148d45c99794f34edd427b23a8b7fac69f29973e72f7a",
+        "8430be8454389f386e967fffb7e8dc96cbbc486cddeb9dce5f5c634dd673a34b",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/private-scratch"
       ],
       "returncode": 1,
       "stdout": "{\"verified\":false,\"code\":\"unsafe_entry_name\"}\n",
@@ -775,15 +775,15 @@
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/java",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/java",
         "-Xmx128m",
         "-cp",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/verifier-classes",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/verifier-classes",
         "mangashelf.runtime.ExtensionArchiveVerifier",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/unsafe-4.jar",
-        "580b4055c0f7fae3900bcc63a25bec4f0a442f9e824a6b0792e86a8e2a8d05d6",
-        "715b4cfe7e5fe23ba6c628bea5de4875e7c5094f2112c2df9bf09a38949e9e2c",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/private-scratch"
+        "/tmp/msl-jar-signature-tests-2ydyiakk/unsafe-4.jar",
+        "470523fae71ec7a41610271c7458926314fa298203eb4ba8254f6c19aa9c912d",
+        "8430be8454389f386e967fffb7e8dc96cbbc486cddeb9dce5f5c634dd673a34b",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/private-scratch"
       ],
       "returncode": 1,
       "stdout": "{\"verified\":false,\"code\":\"unsafe_entry_name\"}\n",
@@ -791,15 +791,15 @@
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/java",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/java",
         "-Xmx128m",
         "-cp",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/verifier-classes",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/verifier-classes",
         "mangashelf.runtime.ExtensionArchiveVerifier",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/unsafe-5.jar",
-        "41621b212b53c700442e5ef1c974a33ea05c45adbccd86eb00fbdb717bf90b39",
-        "715b4cfe7e5fe23ba6c628bea5de4875e7c5094f2112c2df9bf09a38949e9e2c",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/private-scratch"
+        "/tmp/msl-jar-signature-tests-2ydyiakk/unsafe-5.jar",
+        "7d86d22a594444cab8a6bff520de7143e7c8b0597a6720fa194da21f4b8e6f35",
+        "8430be8454389f386e967fffb7e8dc96cbbc486cddeb9dce5f5c634dd673a34b",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/private-scratch"
       ],
       "returncode": 1,
       "stdout": "{\"verified\":false,\"code\":\"unsafe_entry_name\"}\n",
@@ -807,15 +807,15 @@
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/java",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/java",
         "-Xmx128m",
         "-cp",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/verifier-classes",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/verifier-classes",
         "mangashelf.runtime.ExtensionArchiveVerifier",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/unsafe-6.jar",
-        "11fd735116dfd500d18bc8cb44d3260c377adc77c36a6f8e195cd6b90a8f2118",
-        "715b4cfe7e5fe23ba6c628bea5de4875e7c5094f2112c2df9bf09a38949e9e2c",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/private-scratch"
+        "/tmp/msl-jar-signature-tests-2ydyiakk/unsafe-6.jar",
+        "10cdda34d4b774bab84dc8fba8ef462f7dea535893ddaf937f7444199328e6ec",
+        "8430be8454389f386e967fffb7e8dc96cbbc486cddeb9dce5f5c634dd673a34b",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/private-scratch"
       ],
       "returncode": 1,
       "stdout": "{\"verified\":false,\"code\":\"unsafe_entry_name\"}\n",
@@ -823,15 +823,15 @@
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/java",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/java",
         "-Xmx128m",
         "-cp",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/verifier-classes",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/verifier-classes",
         "mangashelf.runtime.ExtensionArchiveVerifier",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/ambiguous-manifest.jar",
-        "54fa6ac421ad9296476cb396bae2c37fdca0d5fd6b6e8e60aaaa101086c00dd4",
-        "715b4cfe7e5fe23ba6c628bea5de4875e7c5094f2112c2df9bf09a38949e9e2c",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/private-scratch"
+        "/tmp/msl-jar-signature-tests-2ydyiakk/ambiguous-manifest.jar",
+        "726138b7f0b618cf7fcf698ba8f083f7f88edbc9a96991ab4481a930e8176c54",
+        "8430be8454389f386e967fffb7e8dc96cbbc486cddeb9dce5f5c634dd673a34b",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/private-scratch"
       ],
       "returncode": 1,
       "stdout": "{\"verified\":false,\"code\":\"ambiguous_signature_metadata\"}\n",
@@ -839,15 +839,15 @@
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/java",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/java",
         "-Xmx128m",
         "-cp",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/verifier-classes",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/verifier-classes",
         "mangashelf.runtime.ExtensionArchiveVerifier",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/unpaired-signature.jar",
-        "435703d157b8407f9d2a81f09663a3ca0ab3345b066aa418bbed56a9b2c27bf2",
-        "715b4cfe7e5fe23ba6c628bea5de4875e7c5094f2112c2df9bf09a38949e9e2c",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/private-scratch"
+        "/tmp/msl-jar-signature-tests-2ydyiakk/unpaired-signature.jar",
+        "a8aa5fab47d241d53af22591d320c873bec8c03f33baca71c1ffd49671455860",
+        "8430be8454389f386e967fffb7e8dc96cbbc486cddeb9dce5f5c634dd673a34b",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/private-scratch"
       ],
       "returncode": 1,
       "stdout": "{\"verified\":false,\"code\":\"invalid_signature_metadata\"}\n",
@@ -855,9 +855,9 @@
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/jarsigner",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/jarsigner",
         "-keystore",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/generated-fixtures.p12",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/generated-fixtures.p12",
         "-storepass",
         "mangashelf-generated-test-key",
         "-keypass",
@@ -866,7 +866,7 @@
         "SHA256withRSA",
         "-digestalg",
         "SHA-256",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/empty-signed.jar",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/empty-signed.jar",
         "fixturea"
       ],
       "returncode": 0,
@@ -875,15 +875,15 @@
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/java",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/java",
         "-Xmx128m",
         "-cp",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/verifier-classes",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/verifier-classes",
         "mangashelf.runtime.ExtensionArchiveVerifier",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/empty-signed.jar",
-        "a970b1bc8b2de2430da593c84f61073100d2a3fc72dbfc9405e1e07a7c91a11b",
-        "715b4cfe7e5fe23ba6c628bea5de4875e7c5094f2112c2df9bf09a38949e9e2c",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/private-scratch"
+        "/tmp/msl-jar-signature-tests-2ydyiakk/empty-signed.jar",
+        "988496e5ff28679cff16b4a6db031ece5fa1564e6fdc071d8db67b9dba4818d3",
+        "8430be8454389f386e967fffb7e8dc96cbbc486cddeb9dce5f5c634dd673a34b",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/private-scratch"
       ],
       "returncode": 1,
       "stdout": "{\"verified\":false,\"code\":\"no_payload\"}\n",
@@ -891,15 +891,15 @@
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/java",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/java",
         "-Xmx128m",
         "-cp",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/verifier-classes",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/verifier-classes",
         "mangashelf.runtime.ExtensionArchiveVerifier",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/large-entry.jar",
-        "f1fb029e3a191708b20152d989cec9ba2d577566516aac5beba7a4ab6032b8d9",
-        "715b4cfe7e5fe23ba6c628bea5de4875e7c5094f2112c2df9bf09a38949e9e2c",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/private-scratch"
+        "/tmp/msl-jar-signature-tests-2ydyiakk/large-entry.jar",
+        "1c6863b808e8005ecb34fbc4f8d3c42612108d05f4726e31feaa2f5678501e36",
+        "8430be8454389f386e967fffb7e8dc96cbbc486cddeb9dce5f5c634dd673a34b",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/private-scratch"
       ],
       "returncode": 1,
       "stdout": "{\"verified\":false,\"code\":\"entry_size_limit\"}\n",
@@ -907,15 +907,15 @@
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/java",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/java",
         "-Xmx128m",
         "-cp",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/verifier-classes",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/verifier-classes",
         "mangashelf.runtime.ExtensionArchiveVerifier",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/large-manifest.jar",
-        "ee4680b84c29379e5bc468514d8aa8ab90abae07cf056437abd980b1787de75d",
-        "715b4cfe7e5fe23ba6c628bea5de4875e7c5094f2112c2df9bf09a38949e9e2c",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/private-scratch"
+        "/tmp/msl-jar-signature-tests-2ydyiakk/large-manifest.jar",
+        "5bd407c91ad25472ea202eb9f2076ee28ea768b7fddc12155931baa498ae4ce1",
+        "8430be8454389f386e967fffb7e8dc96cbbc486cddeb9dce5f5c634dd673a34b",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/private-scratch"
       ],
       "returncode": 1,
       "stdout": "{\"verified\":false,\"code\":\"entry_size_limit\"}\n",
@@ -923,15 +923,15 @@
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/java",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/java",
         "-Xmx128m",
         "-cp",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/verifier-classes",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/verifier-classes",
         "mangashelf.runtime.ExtensionArchiveVerifier",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/large-signature.jar",
-        "ca16934bca9063d87069263e3afb17d72fb3ab9637b79f76f46f02d59c20e790",
-        "715b4cfe7e5fe23ba6c628bea5de4875e7c5094f2112c2df9bf09a38949e9e2c",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/private-scratch"
+        "/tmp/msl-jar-signature-tests-2ydyiakk/large-signature.jar",
+        "fb02cb9b25833c2b67b9fb8027b2904d8df17bc9d50814f4f908e2b35a9186a1",
+        "8430be8454389f386e967fffb7e8dc96cbbc486cddeb9dce5f5c634dd673a34b",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/private-scratch"
       ],
       "returncode": 1,
       "stdout": "{\"verified\":false,\"code\":\"entry_size_limit\"}\n",
@@ -939,15 +939,15 @@
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/java",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/java",
         "-Xmx128m",
         "-cp",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/verifier-classes",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/verifier-classes",
         "mangashelf.runtime.ExtensionArchiveVerifier",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/too-many.jar",
-        "05c20e5a041523b61913b34610912c9e88269ce2b17d0f087dec537536ce1e4c",
-        "715b4cfe7e5fe23ba6c628bea5de4875e7c5094f2112c2df9bf09a38949e9e2c",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/private-scratch"
+        "/tmp/msl-jar-signature-tests-2ydyiakk/too-many.jar",
+        "52d0391c803dc2f554a29ea876bda18db90d0efe04d4afc5e153e1fd57fefb35",
+        "8430be8454389f386e967fffb7e8dc96cbbc486cddeb9dce5f5c634dd673a34b",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/private-scratch"
       ],
       "returncode": 1,
       "stdout": "{\"verified\":false,\"code\":\"entry_count_limit\"}\n",
@@ -955,15 +955,15 @@
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/java",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/java",
         "-Xmx128m",
         "-cp",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/verifier-classes",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/verifier-classes",
         "mangashelf.runtime.ExtensionArchiveVerifier",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/long-name.jar",
-        "8eb1aadd506de3d088bb7eb86a8f995118d2d23cd927dde4b1feab5624bf002c",
-        "715b4cfe7e5fe23ba6c628bea5de4875e7c5094f2112c2df9bf09a38949e9e2c",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/private-scratch"
+        "/tmp/msl-jar-signature-tests-2ydyiakk/long-name.jar",
+        "214d3d7504f728a3c1d784dd2d4e27626907e59435021578bb02f0da6c7ca9a6",
+        "8430be8454389f386e967fffb7e8dc96cbbc486cddeb9dce5f5c634dd673a34b",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/private-scratch"
       ],
       "returncode": 1,
       "stdout": "{\"verified\":false,\"code\":\"unsafe_entry_name\"}\n",
@@ -971,15 +971,15 @@
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/java",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/java",
         "-Xmx128m",
         "-cp",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/verifier-classes",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/verifier-classes",
         "mangashelf.runtime.ExtensionArchiveVerifier",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/expanded-total.jar",
-        "e6ad1f6bd4e09a9fb725167e72a2634f8fa2c46e8aef085fb28e65672f5ec603",
-        "715b4cfe7e5fe23ba6c628bea5de4875e7c5094f2112c2df9bf09a38949e9e2c",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/private-scratch"
+        "/tmp/msl-jar-signature-tests-2ydyiakk/expanded-total.jar",
+        "6c18e917f2834dd4b0ff04ec8fb28f9228345a995cb067ab52409b64f543c798",
+        "8430be8454389f386e967fffb7e8dc96cbbc486cddeb9dce5f5c634dd673a34b",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/private-scratch"
       ],
       "returncode": 1,
       "stdout": "{\"verified\":false,\"code\":\"expanded_size_limit\"}\n",
@@ -987,15 +987,15 @@
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/java",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/java",
         "-Xmx128m",
         "-cp",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/verifier-classes",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/verifier-classes",
         "mangashelf.runtime.ExtensionArchiveVerifier",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/file-limit.jar",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/file-limit.jar",
         "0000000000000000000000000000000000000000000000000000000000000000",
-        "715b4cfe7e5fe23ba6c628bea5de4875e7c5094f2112c2df9bf09a38949e9e2c",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/private-scratch"
+        "8430be8454389f386e967fffb7e8dc96cbbc486cddeb9dce5f5c634dd673a34b",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/private-scratch"
       ],
       "returncode": 1,
       "stdout": "{\"verified\":false,\"code\":\"archive_limit\"}\n",
@@ -1003,15 +1003,15 @@
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/java",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/java",
         "-Xmx128m",
         "-cp",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/verifier-classes",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/verifier-classes",
         "mangashelf.runtime.ExtensionArchiveVerifier",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/no-manifest.jar",
-        "70d5a5e2457fc45604fa4cde17c004262c8a7116cfbef89201641ea32f0e9b87",
-        "715b4cfe7e5fe23ba6c628bea5de4875e7c5094f2112c2df9bf09a38949e9e2c",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/private-scratch"
+        "/tmp/msl-jar-signature-tests-2ydyiakk/no-manifest.jar",
+        "19aff4342be1d2de44262471a171c45884edbf338a6335347219e88b1d38dc64",
+        "8430be8454389f386e967fffb7e8dc96cbbc486cddeb9dce5f5c634dd673a34b",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/private-scratch"
       ],
       "returncode": 1,
       "stdout": "{\"verified\":false,\"code\":\"missing_manifest\"}\n",
@@ -1019,15 +1019,15 @@
     },
     {
       "argv": [
-        "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.4-1/x64/bin/java",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/java",
         "-Xmx128m",
         "-cp",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/verifier-classes",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/verifier-classes",
         "mangashelf.runtime.ExtensionArchiveVerifier",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/archive-symlink.jar",
-        "506535d905b5415c9ff0e3cab314622b12196287ad01226a54b2cbb384bc5cdc",
-        "715b4cfe7e5fe23ba6c628bea5de4875e7c5094f2112c2df9bf09a38949e9e2c",
-        "/tmp/msl-jar-signature-tests-qy71a8m7/private-scratch"
+        "/tmp/msl-jar-signature-tests-2ydyiakk/archive-symlink.jar",
+        "485644e30977d3279cab83ae4267d1a8a65ef920a3ce937c2af0f0f649dd9c30",
+        "8430be8454389f386e967fffb7e8dc96cbbc486cddeb9dce5f5c634dd673a34b",
+        "/tmp/msl-jar-signature-tests-2ydyiakk/private-scratch"
       ],
       "returncode": 1,
       "stdout": "{\"verified\":false,\"code\":\"invalid_archive\"}\n",
@@ -1040,11 +1040,11 @@
       "passed": true,
       "response": {
         "verified": true,
-        "archiveSha256": "506535d905b5415c9ff0e3cab314622b12196287ad01226a54b2cbb384bc5cdc",
-        "signerCertificateSha256": "715b4cfe7e5fe23ba6c628bea5de4875e7c5094f2112c2df9bf09a38949e9e2c",
+        "archiveSha256": "485644e30977d3279cab83ae4267d1a8a65ef920a3ce937c2af0f0f649dd9c30",
+        "signerCertificateSha256": "8430be8454389f386e967fffb7e8dc96cbbc486cddeb9dce5f5c634dd673a34b",
         "entries": 9,
         "payloadEntries": 5,
-        "expandedBytes": 2715
+        "expandedBytes": 2718
       },
       "scratch_cleaned": true
     },
@@ -1053,11 +1053,11 @@
       "passed": true,
       "response": {
         "verified": true,
-        "archiveSha256": "506535d905b5415c9ff0e3cab314622b12196287ad01226a54b2cbb384bc5cdc",
-        "signerCertificateSha256": "715b4cfe7e5fe23ba6c628bea5de4875e7c5094f2112c2df9bf09a38949e9e2c",
+        "archiveSha256": "485644e30977d3279cab83ae4267d1a8a65ef920a3ce937c2af0f0f649dd9c30",
+        "signerCertificateSha256": "8430be8454389f386e967fffb7e8dc96cbbc486cddeb9dce5f5c634dd673a34b",
         "entries": 9,
         "payloadEntries": 5,
-        "expandedBytes": 2715
+        "expandedBytes": 2718
       },
       "scratch_cleaned": true
     },
@@ -1236,8 +1236,8 @@
       "name": "disjoint fixture has valid A-only and B-only payload signatures",
       "passed": true,
       "response": {
-        "a-only.txt": "715b4cfe7e5fe23ba6c628bea5de4875e7c5094f2112c2df9bf09a38949e9e2c",
-        "b-only.txt": "4d32f2073e37c199bcb9d9cbcd1fcce2908365ab5fd2a87bdd85d127be6efc72"
+        "a-only.txt": "8430be8454389f386e967fffb7e8dc96cbbc486cddeb9dce5f5c634dd673a34b",
+        "b-only.txt": "3f210cb3b9a26e081d09a11fbc3dbf2868c146949e68b64e2756986c05dc2894"
       }
     },
     {
@@ -1263,11 +1263,11 @@
       "passed": true,
       "response": {
         "verified": true,
-        "archiveSha256": "b7448bd886d375260371b313b8e8dcfddf7f2b6c7da30c47de8df2476e0aadc6",
-        "signerCertificateSha256": "715b4cfe7e5fe23ba6c628bea5de4875e7c5094f2112c2df9bf09a38949e9e2c",
+        "archiveSha256": "32d182a54346b2899120f9c79734419aa3210c22f7e25eadf547c8fa3caeaa01",
+        "signerCertificateSha256": "8430be8454389f386e967fffb7e8dc96cbbc486cddeb9dce5f5c634dd673a34b",
         "entries": 9,
         "payloadEntries": 5,
-        "expandedBytes": 2715
+        "expandedBytes": 2718
       },
       "scratch_cleaned": true
     },
@@ -1462,8 +1462,8 @@
   ],
   "passed": true,
   "generated_fixture_certificate_sha256": {
-    "fixturea": "715b4cfe7e5fe23ba6c628bea5de4875e7c5094f2112c2df9bf09a38949e9e2c",
-    "fixtureb": "4d32f2073e37c199bcb9d9cbcd1fcce2908365ab5fd2a87bdd85d127be6efc72"
+    "fixturea": "8430be8454389f386e967fffb7e8dc96cbbc486cddeb9dce5f5c634dd673a34b",
+    "fixtureb": "3f210cb3b9a26e081d09a11fbc3dbf2868c146949e68b64e2756986c05dc2894"
   },
   "central_directory_corruptions": [
     {

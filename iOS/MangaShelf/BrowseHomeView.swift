@@ -8,27 +8,40 @@ struct BrowseView: View {
     @State private var repositories = false
     var body: some View {
         VStack(spacing: 0) {
-            HStack(alignment: .bottom, spacing: 0) {
+            HStack(spacing: 4) {
                 ForEach(Array([L10n.string("Sources"), L10n.string("Extensions"), L10n.string("Migrate")].enumerated()), id: \.offset) { index, title in
+                    let isSelected = segment == index
                     Button { segment = index } label: {
-                        VStack(spacing: 14) {
-                            Text(title).shelfFont(.subheadline)
-                                .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1).minimumScaleFactor(0.85)
-                                .multilineTextAlignment(.center).frame(maxWidth: .infinity).padding(.horizontal, 8)
-                            UnevenRoundedRectangle(topLeadingRadius: 3, topTrailingRadius: 3)
-                                .fill(segment == index ? ShelfStyle.accent : .clear).frame(width: 34, height: 3)
-                        }.foregroundStyle(segment == index ? ShelfStyle.accent : ShelfStyle.secondary)
-                            .frame(minWidth: 0, maxWidth: .infinity, minHeight: 44).padding(.top, 12).contentShape(Rectangle())
-                    }.buttonStyle(.plain).accessibilityAddTraits(segment == index ? .isSelected : [])
+                        Text(title).shelfFont(.subheadline, weight: isSelected ? .semibold : .medium)
+                            .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1).minimumScaleFactor(0.85)
+                            .multilineTextAlignment(.center)
+                            .frame(maxWidth: .infinity, minHeight: 36)
+                            .padding(.horizontal, 8).padding(.vertical, 4)
+                            .foregroundStyle(isSelected ? ShelfStyle.onAccent : ShelfStyle.secondary)
+                            .background {
+                                if isSelected {
+                                    Capsule().fill(ShelfStyle.accent)
+                                }
+                            }
+                            .contentShape(Capsule())
+                    }.buttonStyle(.plain).accessibilityAddTraits(isSelected ? .isSelected : [])
                         .accessibilityIdentifier("browse.segment.\(index)")
                 }
-            }.padding(.bottom, 12)
+            }
+            .padding(4)
+            .background(ShelfStyle.header, in: Capsule())
+            .padding(.horizontal, 14).padding(.top, 4).padding(.bottom, 10)
             if segment == 0 { AvailableSourcesView() }
             else if segment == 1 { ExtensionsCatalogView() }
             else { MigrationHubView() }
         }.shelfRoot(L10n.string("Browse"), left: {
-            NavigationLink { HelpView() } label: { ShelfIcon(symbol: "questionmark.circle.fill") }
-                .buttonStyle(.plain).accessibilityLabel(L10n.string("Help"))
+            HStack(spacing: 0) {
+                NavigationLink { SourceSearchChooserView(query: "") } label: { ShelfIcon(symbol: "magnifyingglass") }
+                    .buttonStyle(.plain).accessibilityLabel(L10n.string("Search sources"))
+                    .accessibilityIdentifier("browse.global-search")
+                NavigationLink { HelpView() } label: { ShelfIcon(symbol: "questionmark.circle.fill") }
+                    .buttonStyle(.plain).accessibilityLabel(L10n.string("Help"))
+            }
         }, right: {
             NavigationLink { RepositoriesView() } label: { ShelfIcon(symbol: "cloud") }
                 .buttonStyle(.plain).accessibilityLabel(L10n.string("Repositories"))
@@ -66,19 +79,18 @@ struct BrowseSource: Identifiable {
 struct SourceBadge: View {
     var iconURL: String? = nil
     var local = false
-    var size: CGFloat = 40
+    var size: CGFloat = 38
     @State private var badgeImage: UIImage?
     var body: some View {
         Group {
             if let badgeImage {
                 Image(uiImage: badgeImage).resizable().scaledToFit()
+                    .frame(width: size, height: size)
+                    .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
             } else {
-                fallback
+                fallback.frame(width: size, height: size)
             }
         }
-        .frame(width: size, height: size)
-        .background(local ? Color.white : ShelfStyle.card, in: RoundedRectangle(cornerRadius: 4))
-        .clipShape(RoundedRectangle(cornerRadius: 4))
         .accessibilityHidden(true)
         .task(id: iconURL ?? "") {
             badgeImage = nil
@@ -88,8 +100,8 @@ struct SourceBadge: View {
         }
     }
     private var fallback: some View {
-        TachiIcon(symbol: local ? "book.fill" : "puzzlepiece.extension.fill", size: size * 0.68)
-            .foregroundStyle(local ? Color(red: 0.36, green: 0.49, blue: 0.65) : ShelfStyle.secondary)
+        TachiIcon(symbol: local ? "book.fill" : "puzzlepiece.extension.fill", size: size * 0.64)
+            .foregroundStyle(local ? ShelfStyle.accent : ShelfStyle.secondary)
     }
 }
 
@@ -134,20 +146,21 @@ private struct AvailableSourcesView: View {
         else { SourceEnginePreferencesView(sourceID: source.id, sourceTitle: source.name) }
     }
     private func heading(_ title: String) -> some View {
-        Text(title).shelfFont(.body).foregroundStyle(ShelfStyle.text).padding(.top, 14).padding(.bottom, 10)
+        Text(title).shelfFont(.subheadline, weight: .semibold).foregroundStyle(ShelfStyle.accent)
+            .padding(.top, 16).padding(.bottom, 6)
             .accessibilityAddTraits(.isHeader)
     }
     private func row(_ source: BrowseSource, section: String) -> some View {
         HStack(spacing: 4) {
             NavigationLink { destination(source) } label: {
-                HStack(spacing: 18) {
+                HStack(spacing: 14) {
                     SourceBadge(iconURL: source.iconURL, local: source.id == "local")
-                    VStack(alignment: .leading, spacing: 5) {
-                        Text(source.name).shelfFont(.body).foregroundStyle(ShelfStyle.text)
-                        Text(languageName(source.language)).shelfFont(.subheadline).foregroundStyle(ShelfStyle.secondary)
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(source.name).shelfFont(.body, weight: .medium).foregroundStyle(ShelfStyle.text)
+                        Text(languageName(source.language)).shelfFont(.caption).foregroundStyle(ShelfStyle.secondary)
                     }
                     Spacer(minLength: 0)
-                }.frame(minHeight: 80).contentShape(Rectangle())
+                }.frame(minHeight: 58).contentShape(Rectangle())
             }.buttonStyle(.plain).accessibilityIdentifier("source.open.\(section).\(source.id)")
             ShelfIconButton(L10n.string(pins.contains(source.id) ? "Unpin source" : "Pin source"), symbol: pins.contains(source.id) ? "pin.fill" : "pin") {
                 togglePin(source.id)
@@ -230,24 +243,29 @@ struct ExtensionsCatalogView: View {
     }
     private func row(packageName: String, entry: ExtensionRecord?, staged: StagedExtension?) -> some View {
         NavigationLink { ExtensionDetailsView(packageName: packageName, repositoryID: repositoryID) } label: {
-            HStack(spacing: 18) {
+            HStack(spacing: 14) {
                 SourceBadge(iconURL: entry?.iconURL)
-                VStack(alignment: .leading, spacing: 5) {
-                    Text(entry?.name ?? staged?.displayName ?? packageName).shelfFont(.body).foregroundStyle(ShelfStyle.text)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(entry?.name ?? staged?.displayName ?? packageName).shelfFont(.body, weight: .medium).foregroundStyle(ShelfStyle.text)
                     HStack(spacing: 5) {
                         Text((staged?.verification?.versionName ?? (staged == nil ? entry?.versionName : nil)) ?? String(staged?.versionCode ?? 0))
                         Text(Array(Set((staged?.verification?.sources ?? entry?.sources ?? []).map(\.language))).sorted().map { interfaceLocale.localizedString(forLanguageCode: $0) ?? $0 }.joined(separator: " · "))
-                    }.shelfFont(.subheadline).foregroundStyle(ShelfStyle.secondary)
+                    }.shelfFont(.caption).foregroundStyle(ShelfStyle.secondary)
                     if let staged, let entry, entry.versionCode > staged.versionCode {
-                        Text(L10n.string("Update available")).shelfFont(.caption).foregroundStyle(ShelfStyle.accent)
+                        Text(L10n.string("Update available")).shelfFont(.caption2).foregroundStyle(ShelfStyle.accent)
                     }
                 }.frame(maxWidth: .infinity, alignment: .leading)
-                Text(L10n.string(staged == nil ? "Download" : "Settings")).shelfFont(.subheadline).foregroundStyle(ShelfStyle.accent)
-            }.frame(minHeight: 72).padding(.vertical, 4).contentShape(Rectangle())
+                Text(L10n.string(staged == nil ? "Download" : "Settings"))
+                    .shelfFont(.caption, weight: .semibold)
+                    .foregroundStyle(ShelfStyle.accent)
+                    .padding(.horizontal, 10).padding(.vertical, 6)
+                    .background(ShelfStyle.accent.opacity(0.14), in: Capsule())
+            }.frame(minHeight: 60).padding(.vertical, 2).contentShape(Rectangle())
         }.buttonStyle(.plain).accessibilityIdentifier("extension.details.\(packageName)")
     }
     private func header(_ title: String) -> some View {
-        Text(title).shelfFont(.body).padding(.top, 16).padding(.bottom, 8).accessibilityAddTraits(.isHeader)
+        Text(title).shelfFont(.subheadline, weight: .semibold).foregroundStyle(ShelfStyle.accent)
+            .padding(.top, 16).padding(.bottom, 6).accessibilityAddTraits(.isHeader)
     }
     var body: some View {
         VStack(spacing: 0) {

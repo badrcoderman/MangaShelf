@@ -108,4 +108,36 @@ final class ExtensionLifecycleAndCookieTests: XCTestCase {
         jar.applyCookies(to: &reqAAfterClear)
         XCTAssertNil(reqAAfterClear.value(forHTTPHeaderField: "Cookie"))
     }
+
+    func testCookieStoreVerifiedUserAgentBindingAndPerHostClear() throws {
+        let jar = ExtensionCookieStore()
+        let rootURL = try XCTUnwrap(URL(string: "https://example.invalid/manga"))
+        let cdnURL = try XCTUnwrap(URL(string: "https://img.example.invalid/page1.webp"))
+        let otherURL = try XCTUnwrap(URL(string: "https://other.invalid/manga"))
+
+        jar.setUserAgent("Mozilla/5.0 VerifiedWebView/1.0", forHost: "example.invalid")
+        let response = try XCTUnwrap(HTTPURLResponse(
+            url: rootURL,
+            statusCode: 200,
+            httpVersion: "HTTP/1.1",
+            headerFields: ["Set-Cookie": "cf_clearance=verified123; Domain=.example.invalid; Path=/; Secure"]
+        ))
+        jar.captureCookies(from: response, for: rootURL)
+
+        var reqCDN = URLRequest(url: cdnURL)
+        jar.applyCookies(to: &reqCDN)
+        XCTAssertEqual(reqCDN.value(forHTTPHeaderField: "User-Agent"), "Mozilla/5.0 VerifiedWebView/1.0")
+        XCTAssertEqual(reqCDN.value(forHTTPHeaderField: "Cookie"), "cf_clearance=verified123")
+
+        var reqOther = URLRequest(url: otherURL)
+        jar.applyCookies(to: &reqOther)
+        XCTAssertNil(reqOther.value(forHTTPHeaderField: "User-Agent"))
+        XCTAssertNil(reqOther.value(forHTTPHeaderField: "Cookie"))
+
+        jar.clearCookies(forHost: "example.invalid")
+        var reqAfterClear = URLRequest(url: cdnURL)
+        jar.applyCookies(to: &reqAfterClear)
+        XCTAssertNil(reqAfterClear.value(forHTTPHeaderField: "User-Agent"))
+        XCTAssertNil(reqAfterClear.value(forHTTPHeaderField: "Cookie"))
+    }
 }

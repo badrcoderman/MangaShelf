@@ -2,6 +2,7 @@ package eu.kanade.tachiyomi.network
 
 import android.content.Context
 import java.io.IOException
+import java.util.Locale
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 import mangashelf.host.HostServices
@@ -9,13 +10,14 @@ import okhttp3.Cache
 import okhttp3.Cookie
 import okhttp3.CookieJar
 import okhttp3.Dispatcher
+import okhttp3.Headers
 import okhttp3.HttpUrl
 import okhttp3.Interceptor
 import okhttp3.OkHttpClient
 import okhttp3.Response
 
 /** JVM HTTP implementation supporting both NativeNet (URLSession on iOS) and direct OkHttp fallback. */
-class NetworkHelper(context: Context, val useNativeNet: Boolean = false) : AutoCloseable {
+class NetworkHelper @JvmOverloads constructor(context: Context, val useNativeNet: Boolean = false) : AutoCloseable {
     private val executor = Executors.newCachedThreadPool { action ->
         Thread(null, action, "msl-http-worker", 0, false).apply {
             isDaemon = true
@@ -32,7 +34,7 @@ class NetworkHelper(context: Context, val useNativeNet: Boolean = false) : AutoC
         .addInterceptor(UncaughtExceptionInterceptor())
         .addInterceptor(UserAgentInterceptor())
         .addInterceptor(CloudflareInterceptor())
-        .apply { if (useNativeNet) addInterceptor(NativeNetInterceptor()) }
+        .apply { if (useNativeNet) addInterceptor(NativeNetInterceptor(cookies)) }
         .build()
 
     /** Source-owned clones capture their loader without retaining it in the shared base client. */
@@ -78,11 +80,31 @@ private class UserAgentInterceptor : Interceptor {
 
 class BrowserVerificationRequiredException : IOException("Source requires browser verification")
 
-/** Detects a browser challenge; no browser verification is implemented here. */
+internal fun isCloudflareChallengeResponse(code: Int, headers: Headers, bodyPreview: () -> String): Boolean {
+    if (headers["cf-mitigated"].equals("challenge", ignoreCase = true)) return true
+    if (code !in setOf(403, 429, 503)) return false
+    if (headers["server"]?.contains("cloudflare", ignoreCase = true) != true) return false
+    val snippet = bodyPreview().lowercase(Locale.ROOT)
+    return snippet.contains("__cf_chl_") ||
+        snippet.contains("cf-browser-verification") ||
+        snippet.contains("cf-turnstile") ||
+        snippet.contains("/cdn-cgi/challenge-platform/") ||
+        snippet.contains("<title>just a moment") ||
+        snippet.contains("attention required! | cloudflare")
+}
+
+/** Detects a browser challenge; interactive WebView verification runs on the iOS side. */
 private class CloudflareInterceptor : Interceptor {
     override fun intercept(chain: Interceptor.Chain): Response {
         val response = chain.proceed(chain.request())
-        if (response.header("cf-mitigated").equals("challenge", ignoreCase = true)) {
+        val isChallenge = try {
+            isCloudflareChallengeResponse(response.code, response.headers) {
+                response.peekBody(65_536).string()
+            }
+        } catch (_: IOException) {
+            response.headers["cf-mitigated"].equals("challenge", ignoreCase = true)
+        }
+        if (isChallenge) {
             response.close()
             throw BrowserVerificationRequiredException()
         }
@@ -90,7 +112,7 @@ private class CloudflareInterceptor : Interceptor {
     }
 }
 
-internal class MemoryCookieJar : CookieJar {
+class MemoryCookieJar : CookieJar {
     private data class Key(val name: String, val domain: String, val path: String)
     private val cookies = LinkedHashMap<Key, Cookie>()
     @Synchronized fun clear() { cookies.clear() }

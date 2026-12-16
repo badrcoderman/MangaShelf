@@ -6,6 +6,7 @@ struct ThemePaletteSelector: View {
     @Binding var selection: String
     private let palettes: [(String, String, [Color])] = [
         ("default", "Default", [Color(red: 0.68, green: 0.78, blue: 1), Color(red: 0.49, green: 0.84, blue: 0.46), Color(red: 0.12, green: 0.28, blue: 0.53)]),
+        ("blue", "Blue", [Color(red: 0.04, green: 0.52, blue: 1), Color(red: 0.25, green: 0.64, blue: 1), Color(red: 0.06, green: 0.26, blue: 0.58)]),
         ("green", "Green", [Color(red: 0.48, green: 0.84, blue: 0.61), Color(red: 1, green: 0.72, blue: 0.67), Color(red: 0.02, green: 0.31, blue: 0.16)]),
         ("purple", "Purple", [Color(red: 0.65, green: 0.47, blue: 1), Color(red: 0.36, green: 0.15, blue: 0.85), Color(red: 0.69, green: 0.55, blue: 1)])
     ]
@@ -141,6 +142,7 @@ struct AdvancedPreferencesView: View {
         guard !working else { return }; working = true; message = nil; defer { working = false }
         do {
             if action == .cookies {
+                ExtensionCookieStore.shared.clearCookies()
                 try await SourceEngineCoordinator.shared.clearCookies()
                 for cookie in HTTPCookieStorage.shared.cookies ?? [] { HTTPCookieStorage.shared.deleteCookie(cookie) }
                 await WKWebsiteDataStore.default().removeData(ofTypes: [WKWebsiteDataTypeCookies], modifiedSince: .distantPast)

@@ -13,6 +13,7 @@ extern "C" {
 }
 
 static FREE_CALLS: AtomicI32 = AtomicI32::new(0);
+static REGISTER_NATIVES_CALLS: AtomicI32 = AtomicI32::new(0);
 static LAST_TOPIC: Mutex<String> = Mutex::new(String::new());
 static LAST_PAYLOAD: Mutex<String> = Mutex::new(String::new());
 
@@ -73,6 +74,21 @@ unsafe extern "C" fn fake_push_local_frame(_env: *mut JNIEnv, _cap: jint) -> jin
 unsafe extern "C" fn fake_pop_local_frame(_env: *mut JNIEnv, res: jobject) -> jobject {
     res
 }
+unsafe extern "C" fn fake_delete_local_ref(_env: *mut JNIEnv, _obj: jobject) {}
+unsafe extern "C" fn fake_register_natives(
+    _env: *mut JNIEnv,
+    _cls: jclass,
+    methods: *const JNINativeMethod,
+    n_methods: jint,
+) -> jint {
+    if n_methods > 0 && !methods.is_null() {
+        let name = CStr::from_ptr((*methods).name).to_str().unwrap_or("");
+        assert_eq!(name, "call_utf8");
+        assert!(!(*methods).fnPtr.is_null());
+        REGISTER_NATIVES_CALLS.fetch_add(1, Ordering::SeqCst);
+    }
+    JNI_OK
+}
 unsafe extern "C" fn fake_get_env(
     _vm: *mut JavaVM,
     penv: *mut *mut c_void,
@@ -81,10 +97,12 @@ unsafe extern "C" fn fake_get_env(
     static mut TABLE: JNINativeInterface_ = unsafe { core::mem::zeroed() };
     static mut ENV_PTR: *const JNINativeInterface_ = ptr::null();
     TABLE.FindClass = Some(fake_find_class);
+    TABLE.DeleteLocalRef = Some(fake_delete_local_ref);
     TABLE.GetStaticMethodID = Some(fake_get_static_method);
     TABLE.ExceptionCheck = Some(fake_exception_check);
     TABLE.PushLocalFrame = Some(fake_push_local_frame);
     TABLE.PopLocalFrame = Some(fake_pop_local_frame);
+    TABLE.RegisterNatives = Some(fake_register_natives);
     ENV_PTR = ptr::addr_of!(TABLE);
     *penv = ptr::addr_of_mut!(ENV_PTR) as *mut c_void;
     JNI_OK
@@ -131,6 +149,7 @@ fn test_java_bridge_nativenet_and_channel_wiring() {
             ptr::null(),
         );
         assert!(start_rc == MS_JAVA_OK || start_rc == MS_JAVA_ALREADY_STARTED);
+        assert_eq!(REGISTER_NATIVES_CALLS.load(Ordering::SeqCst), 2);
         assert_eq!(
             ms_java_bridge_install(
                 b"mangashelf/host/SourceRuntime\0".as_ptr() as *const c_char,

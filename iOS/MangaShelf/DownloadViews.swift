@@ -66,7 +66,9 @@ struct DownloadsView: View {
 
     private func queueRow(_ job: ChapterDownload) -> some View {
         HStack(alignment: .top, spacing: 12) {
-            RemoteCover(url: online.saved(job.chapter.seriesID)?.series.coverURL).frame(width: 48).clipShape(RoundedRectangle(cornerRadius: 8))
+            RemoteCover(url: online.saved(job.chapter.seriesID)?.series.coverURL)
+                .frame(width: 44, height: 62)
+                .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
             VStack(alignment: .leading, spacing: 7) {
                 Text(online.saved(job.chapter.seriesID)?.series.title ?? L10n.string("Title")).shelfFont(.body).lineLimit(2)
                 Text(job.chapter.localizedTitle).shelfFont(.subheadline).foregroundStyle(ShelfStyle.secondary).lineLimit(2)
@@ -126,7 +128,9 @@ struct DownloadedTitlesView: View {
                     HStack(alignment: .top, spacing: 12) {
                         NavigationLink { DownloadedChaptersView(seriesID: item.id) } label: {
                             HStack(alignment: .top, spacing: 12) {
-                                RemoteCover(url: item.series.coverURL).frame(width: 112).clipShape(RoundedRectangle(cornerRadius: 12))
+                                RemoteCover(url: item.series.coverURL)
+                                    .frame(width: 84, height: 120)
+                                    .clipShape(RoundedRectangle(cornerRadius: ShelfStyle.coverRadius, style: .continuous))
                                 VStack(alignment: .leading, spacing: 8) {
                                     Text(item.series.title).shelfFont(.title3).foregroundStyle(ShelfStyle.text)
                                     Text(item.series.authors.isEmpty ? L10n.string("Unknown author") : item.series.authors.joined(separator: ", "))

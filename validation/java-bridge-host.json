@@ -1,33 +1,23 @@
 {
-  "recorded_at": "2026-10-24T11:10:22.569243+00:00",
-  "scope": "Host JVM and project-owned fixture only; actual ms_bridge_dispatch to JNI adapter. No real extension or iOS adapter execution.",
-  "checks": [
-    "requires explicit successful VM start and backend resolution",
-    "startup sets app-owned Unicode temp directory before JDK caches and disables native library search paths",
-    "actual callback bridge reaches linked JNI VM",
-    "native-owned large UTF-8 response with one Java execution",
-    "fixed-buffer overflow and size query execute once without replay",
-    "native output bounds and oversized inputs reject with empty ownership",
-    "embedded NUL preserved by generic API and rejected by C-string adapter",
-    "Java exception and lookup failure recovery, including repeated failed initialization",
-    "already-attached caller remains attached and its preexisting exception survives",
-    "four concurrent workers detach their own JNI attachment",
-    "disable blocks new work while captured Java invocation completes",
-    "uninstall does not destroy or restart the process VM"
-  ],
+  "recorded_at": "2026-12-16T01:53:03.555178+00:00",
+  "scope": "Live Host HotSpot JVM linked directly with Rust mangashelf_native staticlib; exercises JNI_CreateJavaVM, ms_bridge_dispatch_owned, NativeNet.call_utf8, NativeChannel.call_utf8, UTF-8 Arabic paths, and concurrency.",
   "inputs_sha256": {
-    "runtime-native/MSJavaRuntime.c": "095bda656e0dce84f6697f40bad8538dbc21cf2c14fe46500af9c72e4a050bdf",
+    "rust/mangashelf-native/Cargo.toml": "d233cd69efb0062f053e4fb9df5f9c28c9b4cb93830663df46ace96295a9fdf3",
+    "rust/mangashelf-native/src/lib.rs": "948efa6c1a949c7b84657d3c834e05846d295821b31d9654bd7bfa1ca41ad920",
+    "rust/mangashelf-native/src/java_runtime.rs": "5af4f80bc108848e1afa10ce4985394e74ac180147e2e2330d885170f9d6d4f5",
+    "rust/mangashelf-native/src/java_bridge.rs": "e7b9cd2d50a8ae89eeb54ab7c5d34fcb37660ab0a14e440847246a92331763ac",
+    "rust/mangashelf-native/src/bridge.rs": "996c505ebd1ad040c4ba6132aaa89eec5571e85f5d81a6aed10c70aa237f72e8",
+    "rust/mangashelf-native/src/jni_sys.rs": "9f97bb5bb3fd604f8adb85e1bdb4165b94938ed082c440e67ddb86b81695ffd6",
     "runtime-native/MSJavaRuntime.h": "bf604d03f93a5db7a318704376d827319334a190d12ae888090e15b677cf50a6",
-    "runtime-native/MSJavaBridge.c": "2b61f467701605ce03b1dea799de2f45af0f6248a9fa97c0e603dfba4a363037",
     "runtime-native/MSJavaBridge.h": "35b7a909ab24ea1f304a41e04881ae86f77d7f9f44fdee7df8b0ff83ad6a2518",
-    "Sources/CSafeArchive/MSJNIBridge.c": "7c032f82c04ed32f6a023b6a39e2e081bb95adcde7d9040ffac1848438ea37b8",
-    "Sources/CSafeArchive/include/MSJNIBridge.h": "2ec64d0b83c9c031adebcd8528d842aefda0852c7a682781b3605d189868adb4",
-    "runtime-native/tests/BridgeFixture.java": "ecd977c91078c4c8d4202a8b183484abd7bc8301746c66e5cef82a3c4783e7f4",
-    "runtime-native/tests/java_bridge_test.c": "8f01ffa6f293844202158ad58f0dcfb1ea1e5e6f3c5a3b324dbf083459e10b96"
+    "Sources/CSafeArchive/include/MSJNIBridge.h": "82e3c0b91bd05be62c2e0fabc7b492494bf0ddeefe33cd8598d4a2b5c36d9e55",
+    "runtime-host/src/main/java/org/tachiyomi/NativeNet.java": "71e7c3319511adc57d906109a80c7f08fc6a995d63351653e7dd448833faafb3",
+    "runtime-host/src/main/java/org/tachiyomi/NativeChannel.java": "60da16731e9ebb91e3b65e3d59a83c7c47961a1661a72e8c0cb39ecbf239af5b",
+    "runtime-native/tests/BridgeFixture.java": "699f71e0d5e9476844f750049d1e7c1a85a7bf214ba3df94c38e43b39f6255dd"
   },
   "exit_code": 0,
-  "stdout": "PASS: JNI owned response, callback bridge dispatch, single execution, bounds, exceptions, attachment, concurrency, lifecycle\n",
+  "stdout": "PASS live JVM + Rust JNI + NativeNet/NativeChannel bridge suite\n",
   "stderr": "",
   "passed": true,
-  "host_java": "openjdk version \"27\" 2026-09-15\nOpenJDK Runtime Environment (build 27)\nOpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)"
+  "host_java": "openjdk version \"21.0.13.1\" 2026-11-17 LTS\nOpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)\nOpenJDK 64-Bit Server VM Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS, mixed mode, sharing)"
 }

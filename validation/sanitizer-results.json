@@ -4,14 +4,14 @@
     {
       "mode": "debug-bounds-overflow-checks",
       "exit_code": 0,
-      "stdout": "Rust safe fuzz/checks: 30000 random inputs and 30000 seeded mutations completed in 6492.20 ms.\n",
-      "stderr": "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.09s\n     Running `build/rust-target/debug/fuzz_native '/home/DF_AUS/\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a/apps/MangaShelf/Tests/ReaderCoreTests/Fixtures/TestComic.cbz'`\n"
+      "stdout": "Rust safe fuzz/checks: 30000 random inputs and 30000 seeded mutations completed in 6456.78 ms.\n",
+      "stderr": "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.02s\n     Running `build/rust-target/debug/fuzz_native '/home/DF_AUS/\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a/apps/MangaShelf/Tests/ReaderCoreTests/Fixtures/TestComic.cbz'`\n"
     },
     {
       "mode": "release",
       "exit_code": 0,
-      "stdout": "Rust safe fuzz/checks: 30000 random inputs and 30000 seeded mutations completed in 1063.38 ms.\n",
-      "stderr": "    Finished `release` profile [optimized] target(s) in 0.05s\n     Running `build/rust-target/release/fuzz_native '/home/DF_AUS/\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a/apps/MangaShelf/Tests/ReaderCoreTests/Fixtures/TestComic.cbz'`\n"
+      "stdout": "Rust safe fuzz/checks: 30000 random inputs and 30000 seeded mutations completed in 1062.43 ms.\n",
+      "stderr": "    Finished `release` profile [optimized] target(s) in 0.04s\n     Running `build/rust-target/release/fuzz_native '/home/DF_AUS/\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a/apps/MangaShelf/Tests/ReaderCoreTests/Fixtures/TestComic.cbz'`\n"
     }
   ],
   "instrumentation": [

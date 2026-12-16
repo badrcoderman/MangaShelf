@@ -61,6 +61,8 @@ def build_native(target_mode: str, app_engine: bool = False, profile: str = "rel
     if target_mode == "host":
         triple = host_triple()
         rustflags = env.get("RUSTFLAGS", "")
+        if triple == "aarch64-apple-darwin":
+            rustflags = (rustflags + " -C target-feature=+crc").strip()
     elif target_mode == "ios":
         triple = "aarch64-apple-ios"
         rustflags = (env.get("RUSTFLAGS", "") + " -C target-feature=+crc").strip()

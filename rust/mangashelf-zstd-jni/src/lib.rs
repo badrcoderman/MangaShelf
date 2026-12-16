@@ -5,6 +5,7 @@ use core::ptr;
 use std::collections::HashMap;
 #[cfg(feature = "testing")]
 use std::sync::Condvar;
+use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::Mutex;
 
 pub type jint = i32;
@@ -228,7 +229,7 @@ mod test_hooks {
         _env: *mut JNIEnv,
         _cls: jclass,
     ) -> jint {
-        with_codecs(|_, map, _| map.len() as jint)
+        LIVE_CONTEXTS.load(Ordering::SeqCst) as jint
     }
 
     #[no_mangle]
@@ -341,8 +342,11 @@ struct SafeCodec {
     op_lock: Mutex<()>,
 }
 
+static LIVE_CONTEXTS: AtomicUsize = AtomicUsize::new(0);
+
 impl Drop for SafeCodec {
     fn drop(&mut self) {
+        LIVE_CONTEXTS.fetch_sub(1, Ordering::SeqCst);
         unsafe {
             if self.codec != 0 {
                 if self.kind == ContextKind::Compressor {
@@ -457,6 +461,7 @@ unsafe fn create_codec(env: *mut JNIEnv, kind: ContextKind) -> jlong {
         illegal_state(env, b"zstd_window_limit_configuration\0");
         return 0;
     }
+    LIVE_CONTEXTS.fetch_add(1, Ordering::SeqCst);
     let arc = std::sync::Arc::new(SafeCodec {
         kind,
         codec: codec as usize,
@@ -737,7 +742,9 @@ pub unsafe extern "C" fn msl_zstd_shutdown(env: *mut JNIEnv) -> c_int {
         return JNI_ERR;
     }
     let res = with_codecs(|_, map, metadata| {
-        if map.values().any(|arc| std::sync::Arc::strong_count(arc) != 1) {
+        if map.values().any(|arc| std::sync::Arc::strong_count(arc) != 1)
+            || LIVE_CONTEXTS.load(Ordering::SeqCst) != map.len()
+        {
             return Err(());
         }
         let owned_meta = *metadata;

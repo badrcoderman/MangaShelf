@@ -113,10 +113,17 @@ struct BackupHubView: View {
             } label: {
                 VStack(alignment: .leading, spacing: 6) {
                     Text(InterfaceDate.text(file.date) + " · " + file.date.formatted(.dateTime.hour().minute().locale(L10n.language.locale)))
-                        .shelfFont(.body).foregroundStyle(ShelfStyle.text)
-                    Text((file.automatic ? L10n.string("Automatic backup") : L10n.string("Backup")) + " · " + formatBackupBytes(file.bytes))
-                        .shelfFont(.caption).foregroundStyle(ShelfStyle.secondary)
-                }.frame(maxWidth: .infinity, alignment: .leading).frame(minHeight: 64).contentShape(Rectangle())
+                        .shelfFont(.body, weight: .medium).foregroundStyle(ShelfStyle.text)
+                    HStack(spacing: 6) {
+                        Text(file.automatic ? L10n.string("Automatic backup") : L10n.string("Backup"))
+                            .font(.caption2.weight(.semibold))
+                            .foregroundStyle(file.automatic ? ShelfStyle.accent : ShelfStyle.secondary)
+                            .padding(.horizontal, 7).padding(.vertical, 2)
+                            .background(ShelfStyle.header, in: Capsule())
+                        Text(formatBackupBytes(file.bytes))
+                            .shelfFont(.caption).foregroundStyle(ShelfStyle.secondary)
+                    }
+                }.frame(maxWidth: .infinity, alignment: .leading).frame(minHeight: 62).contentShape(Rectangle())
             }.buttonStyle(.plain).disabled(backup.busy)
                 .accessibilityIdentifier("backup.file." + file.id)
             ShareLink(item: file.url) { ShelfIcon(symbol: "square.and.arrow.up") }

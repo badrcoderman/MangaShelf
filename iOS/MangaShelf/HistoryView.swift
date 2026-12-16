@@ -40,6 +40,10 @@ struct HistoryView: View {
         return (books + chapters).sorted { $0.date == $1.date ? $0.id < $1.id : $0.date > $1.date }
     }
     private var entries: [HistoryEntry] { allEntries.filter { query.isEmpty || $0.title.localizedStandardContains(query) } }
+    private var dayGroups: [(date: Date, entries: [HistoryEntry])] {
+        let grouped = Dictionary(grouping: entries) { Calendar.current.startOfDay(for: $0.date) }
+        return grouped.keys.sorted(by: >).map { ($0, grouped[$0] ?? []) }
+    }
     private var canClearSelection: Bool {
         guard !clearing else { return false }
         if let removal {
@@ -63,9 +67,16 @@ struct HistoryView: View {
                 Spacer()
             } else {
                 ScrollView {
-                    LazyVStack(spacing: 16) {
-                        ForEach(entries) { entry in row(entry) }
-                    }.padding(.horizontal, 12).padding(.top, 8).padding(.bottom, 16)
+                    LazyVStack(alignment: .leading, spacing: 12) {
+                        ForEach(dayGroups, id: \.date) { group in
+                            Text(historyDate(group.date))
+                                .shelfFont(.subheadline, weight: .semibold)
+                                .foregroundStyle(ShelfStyle.accent)
+                                .padding(.top, 8)
+                                .accessibilityAddTraits(.isHeader)
+                            ForEach(group.entries) { entry in row(entry) }
+                        }
+                    }.padding(.horizontal, 14).padding(.top, 6).padding(.bottom, 16)
                 }.accessibilityIdentifier("history.entries")
             }
         }.shelfRoot(L10n.string("History"), left: {
@@ -101,9 +112,9 @@ struct HistoryView: View {
                         case .remote(let series, _, _): RemoteCover(url: series.coverURL)
                         }
                     }.aspectRatio(contentMode: .fill)
-                        .frame(width: typeSize.isAccessibilitySize ? 72 : 82,
-                               height: typeSize.isAccessibilitySize ? 106 : 120)
-                        .clipShape(RoundedRectangle(cornerRadius: ShelfStyle.coverRadius))
+                        .frame(width: typeSize.isAccessibilitySize ? 64 : 56,
+                               height: typeSize.isAccessibilitySize ? 92 : 80)
+                        .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 7) {
                         Text(entry.title).shelfFont(.body, weight: .medium).foregroundStyle(ShelfStyle.text)

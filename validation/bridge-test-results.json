@@ -1,5 +1,5 @@
 {
-  "recorded_at": "2026-12-15T17:22:18.860756+00:00",
+  "recorded_at": "2026-12-16T01:51:52.100329+00:00",
   "scope": "production Rust bridge.rs regression tests; no Swift/JNI/iOS build",
   "runs": [
     {
@@ -18,7 +18,7 @@
       ],
       "exit_code": 0,
       "stdout": "\nrunning 1 test\ntest test_bridge_regression_suite ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n",
-      "stderr": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.71s\n     Running tests/bridge_regression.rs (build/rust-target/debug/build/mangashelf-native/5b50eb65da020759/out/bridge_regression-5b50eb65da020759)\n",
+      "stderr": "   Compiling mangashelf-native v1.0.0 (/home/DF_AUS/\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a/apps/MangaShelf/rust/mangashelf-native)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 22.63s\n     Running tests/bridge_regression.rs (build/rust-target/debug/build/mangashelf-native/5b50eb65da020759/out/bridge_regression-5b50eb65da020759)\n",
       "passed": true
     },
     {
@@ -38,7 +38,7 @@
       ],
       "exit_code": 0,
       "stdout": "\nrunning 1 test\ntest test_bridge_regression_suite ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n",
-      "stderr": "   Compiling mangashelf-native v1.0.0 (/home/DF_AUS/\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a/apps/MangaShelf/rust/mangashelf-native)\n    Finished `release` profile [optimized] target(s) in 39.99s\n     Running tests/bridge_regression.rs (build/rust-target/release/build/mangashelf-native/fa8b2f509cc3a5d7/out/bridge_regression-fa8b2f509cc3a5d7)\n",
+      "stderr": "   Compiling mangashelf-native v1.0.0 (/home/DF_AUS/\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a/apps/MangaShelf/rust/mangashelf-native)\n    Finished `release` profile [optimized] target(s) in 21.95s\n     Running tests/bridge_regression.rs (build/rust-target/release/build/mangashelf-native/fa8b2f509cc3a5d7/out/bridge_regression-fa8b2f509cc3a5d7)\n",
       "passed": true
     }
   ],

@@ -18,18 +18,20 @@ struct ShelfDetailHero<Cover: View>: View {
         self.sourceID = sourceID; self.sourceLanguage = sourceLanguage; self.statusSymbol = statusSymbol; self.cover = cover
     }
     var body: some View {
-        HStack(alignment: .top, spacing: 12) {
+        HStack(alignment: .top, spacing: 14) {
             cover().aspectRatio(contentMode: .fill)
-                .frame(width: typeSize.isAccessibilitySize ? 88 : 112,
-                       height: typeSize.isAccessibilitySize ? 126 : 160)
-                .clipShape(RoundedRectangle(cornerRadius: ShelfStyle.coverRadius)).accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 8) {
-                Text(title).shelfFont(.title3, weight: .medium).foregroundStyle(ShelfStyle.text)
+                .frame(width: typeSize.isAccessibilitySize ? 88 : 104,
+                       height: typeSize.isAccessibilitySize ? 128 : 150)
+                .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                .shadow(color: .black.opacity(0.28), radius: 10, y: 4)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 7) {
+                Text(title).shelfFont(.title3, weight: .bold).foregroundStyle(ShelfStyle.text)
                     .textSelection(.enabled).accessibilityIdentifier("detail.title")
-                Text(author).shelfFont(.subheadline)
-                HStack(alignment: .top, spacing: 5) {
-                    TachiIcon(symbol: statusSymbol, size: 16).accessibilityHidden(true)
-                    Text("\(status) · \(source)").shelfFont(.subheadline)
+                Text(author).shelfFont(.subheadline, weight: .medium).foregroundStyle(ShelfStyle.text.opacity(0.85))
+                HStack(alignment: .center, spacing: 5) {
+                    TachiIcon(symbol: statusSymbol, size: 15).accessibilityHidden(true)
+                    Text("\(status) · \(source)").shelfFont(.footnote)
                 }
                 NavigationLink {
                     if let sourceID {
@@ -37,18 +39,25 @@ struct ShelfDetailHero<Cover: View>: View {
                                           sourceLanguage: sourceLanguage, initialQuery: title)
                     } else { SourceSearchChooserView(query: title) }
                 } label: {
-                    TachiLabel(L10n.string(sourceID == nil ? "Global search" : "Search source"), systemImage: "magnifyingglass").shelfFont(.subheadline)
-                }.frame(minHeight: 44, alignment: .leading).accessibilityIdentifier("detail.global-search")
+                    TachiLabel(L10n.string(sourceID == nil ? "Global search" : "Search source"), systemImage: "magnifyingglass")
+                        .shelfFont(.footnote, weight: .medium)
+                        .foregroundStyle(ShelfStyle.accent)
+                }.frame(minHeight: 40, alignment: .leading).accessibilityIdentifier("detail.global-search")
             }.foregroundStyle(ShelfStyle.secondary).frame(maxWidth: .infinity, alignment: .leading)
-        }.padding(.horizontal, 12).padding(.top, 8).padding(.bottom, 8)
+        }.padding(.horizontal, 16).padding(.top, 12).padding(.bottom, 12)
             .background {
                 GeometryReader { geometry in
-                    cover().frame(width: geometry.size.width).blur(radius: 12)
-                        .overlay(ShelfStyle.background.opacity(0.65))
+                    cover()
+                        .aspectRatio(contentMode: .fill)
+                        .frame(width: geometry.size.width, height: geometry.size.height + 60)
+                        .blur(radius: 26)
+                        .overlay(ShelfStyle.background.opacity(0.55))
                         .overlay {
-                            LinearGradient(colors: [.clear, ShelfStyle.background], startPoint: .top, endPoint: .bottom)
+                            LinearGradient(colors: [.clear, ShelfStyle.background.opacity(0.85), ShelfStyle.background],
+                                           startPoint: .top, endPoint: .bottom)
                         }
-                        .frame(width: geometry.size.width, height: geometry.size.height).clipped()
+                        .frame(width: geometry.size.width, height: geometry.size.height)
+                        .clipped()
                 }.accessibilityHidden(true)
             }
     }

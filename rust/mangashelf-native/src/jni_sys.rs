@@ -322,7 +322,7 @@ pub struct JNINativeInterface_ {
     pub SetLongArrayRegion: Op,                                             // 212
     pub SetFloatArrayRegion: Op,                                            // 213
     pub SetDoubleArrayRegion: Op,                                           // 214
-    pub RegisterNatives: Op,                                                // 215
+    pub RegisterNatives: Option<unsafe extern "C" fn(*mut JNIEnv, jclass, *const JNINativeMethod, jint) -> jint>, // 215
     pub UnregisterNatives: Op,                                              // 216
     pub MonitorEnter: Op,                                                   // 217
     pub MonitorExit: Op,                                                    // 218
@@ -399,6 +399,7 @@ mod layout_tests {
         assert_eq!(offset_of!(JNINativeInterface_, ReleaseByteArrayElements), 1536);
         assert_eq!(offset_of!(JNINativeInterface_, GetByteArrayRegion), 1600);
         assert_eq!(offset_of!(JNINativeInterface_, SetByteArrayRegion), 1664);
+        assert_eq!(offset_of!(JNINativeInterface_, RegisterNatives), 1720);
         assert_eq!(offset_of!(JNINativeInterface_, ExceptionCheck), 1824);
     }
 }

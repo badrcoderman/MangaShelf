@@ -9,6 +9,26 @@ struct TrackingHubView: View {
     @State private var syncFAQ = false
     var body: some View {
         TachiSettingsPage(title: L10n.string("Tracking")) {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 138), spacing: 8)], spacing: 8) {
+                ForEach(TrackingService.allCases) { service in
+                    let connected = tracking.account(service) != nil
+                    NavigationLink { TrackingAccountView(service: service) } label: {
+                        HStack(spacing: 8) {
+                            Image(systemName: connected ? "checkmark.circle.fill" : "circle.dashed")
+                                .foregroundStyle(connected ? ShelfStyle.accent : ShelfStyle.secondary)
+                            Text(service.name)
+                                .shelfFont(.subheadline, weight: connected ? .semibold : .regular)
+                                .foregroundStyle(ShelfStyle.text)
+                                .lineLimit(1)
+                            Spacer(minLength: 0)
+                        }
+                        .padding(.horizontal, 12).padding(.vertical, 10)
+                        .background(connected ? ShelfStyle.accent.opacity(0.14) : ShelfStyle.card,
+                                    in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    }.buttonStyle(.plain)
+                }
+            }
+            .padding(.horizontal, 16).padding(.top, 12).padding(.bottom, 6)
             TachiSectionTitle(L10n.string("Tracking services"))
             ForEach(TrackingService.allCases) { service in
                 TachiNavigationRow(title: service.name, subtitle: tracking.account(service)?.viewer.name ?? L10n.string("Sign in"), symbol: "arrow.triangle.2.circlepath") {
@@ -128,8 +148,25 @@ struct SeriesTrackingView: View {
     }
     var body: some View {
         TachiSettingsPage(title: L10n.string("Tracking")) {
-            Text(title).shelfFont(.headline).padding(18)
-            Text(L10n.format("Completed through chapter %@", String(localProgress))).shelfFont(.subheadline).foregroundStyle(ShelfStyle.secondary).padding(.horizontal, 18)
+            Text(title).shelfFont(.headline).padding(.horizontal, 18).padding(.top, 16)
+            Text(L10n.format("Completed through chapter %@", String(localProgress))).shelfFont(.subheadline).foregroundStyle(ShelfStyle.secondary).padding(.horizontal, 18).padding(.bottom, 10)
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    ForEach(TrackingService.allCases) { service in
+                        let linked = tracking.state.links.contains(where: { $0.seriesID == seriesID && $0.service == service })
+                        HStack(spacing: 6) {
+                            if linked {
+                                Image(systemName: "checkmark.circle.fill").font(.caption)
+                                    .foregroundStyle(ShelfStyle.onAccent)
+                            }
+                            Text(service.name).shelfFont(.caption, weight: .semibold)
+                        }
+                        .foregroundStyle(linked ? ShelfStyle.onAccent : ShelfStyle.text)
+                        .padding(.horizontal, 12).padding(.vertical, 7)
+                        .background(linked ? ShelfStyle.accent : ShelfStyle.card, in: Capsule())
+                    }
+                }.padding(.horizontal, 18).padding(.bottom, 6)
+            }
             ForEach(TrackingService.allCases) { service in
                 TachiSectionTitle(service.name)
                 if let link = tracking.state.links.first(where: { $0.seriesID == seriesID && $0.service == service }) {

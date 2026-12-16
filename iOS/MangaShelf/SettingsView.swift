@@ -25,13 +25,24 @@ struct SettingsRow: View {
 struct SettingsView: View {
     @Environment(\.locale) private var interfaceLocale
     @AppStorage("diagnostics.enabled") private var developerEnabled = false
-    private func row<Destination: View>(_ title: String, _ symbol: String, @ViewBuilder destination: @escaping () -> Destination) -> some View {
-        TachiNavigationRow(title: title, symbol: symbol, destination: destination)
+    @AppStorage("library.downloadedOnly") private var downloadedOnly = false
+    @AppStorage("privacy.privateHistory") private var privateHistory = false
+    private func row<Destination: View>(_ title: String, _ symbol: String, subtitle: String? = nil, @ViewBuilder destination: @escaping () -> Destination) -> some View {
+        TachiNavigationRow(title: title, subtitle: subtitle, symbol: symbol, destination: destination)
             .accessibilityIdentifier("settings." + symbol)
     }
     var body: some View {
         ScrollView {
             VStack(spacing: 0) {
+                TachiToggleRow(title: L10n.string("Downloaded only"), symbol: "arrow.down.circle", isOn: $downloadedOnly)
+                    .accessibilityIdentifier("settings.downloaded-only")
+                TachiToggleRow(title: L10n.string("Private reading"), subtitle: L10n.string("Pause reading history. Page progress and bookmarks are still saved."), symbol: "eye.slash", isOn: $privateHistory)
+                    .accessibilityIdentifier("settings.private-reading")
+                TachiDivider()
+                row(L10n.string("Downloads"), "arrow.down.to.line") { DownloadsView() }
+                row(L10n.string("Categories"), "folder") { CategoryManagementView() }
+                row(L10n.string("Reading insights"), "chart.xyaxis.line") { ReadingInsightsView() }
+                TachiDivider()
                 row(L10n.string("General"), "slider.horizontal.3") { GeneralPreferencesView() }
                 row(L10n.string("Appearance"), "paintpalette.fill") { AppearancePreferencesView() }
                 row(L10n.string("Library"), "books.vertical") { LibraryPreferencesView() }
@@ -41,8 +52,6 @@ struct SettingsView: View {
                 row(L10n.string("Extensions"), "safari.fill") { RepositoriesView() }
                 row(L10n.string("Backup and restore"), "arrow.counterclockwise.circle") { BackupHubView() }
                 row(L10n.string("Security settings"), "shield.lefthalf.filled") { PrivacyPreferencesView() }
-                row(L10n.string("Reading insights"), "chart.xyaxis.line") { ReadingInsightsView() }
-                row(L10n.string("Downloads"), "arrow.down.to.line") { DownloadsView() }
                 row(L10n.string("Advanced settings"), "slider.horizontal.below.rectangle") { AdvancedPreferencesView() }
                 TachiDivider()
                 ShareLink(item: URL(string: "https://github.com/badrcoderman/MangaShelf")!) {
@@ -55,8 +64,8 @@ struct SettingsView: View {
                 row(L10n.string("Help"), "questionmark.circle.fill") { HelpView() }
                 row(L10n.string("About"), "info.circle") { AboutView() }
                 if developerEnabled { row(L10n.string("Developer tools"), "wrench.and.screwdriver") { DeveloperView().shelfPage() } }
-            }
-        }.shelfRoot(L10n.string("More"), filled: true, left: { EmptyView() }, right: { EmptyView() })
+            }.padding(.bottom, 12)
+        }.shelfRoot(L10n.string("More"), filled: false, left: { EmptyView() }, right: { EmptyView() })
     }
 }
 
@@ -97,7 +106,7 @@ struct AboutView: View {
                 TachiLinkRow(title: L10n.string("Contact us"), symbol: "bubble.left.and.bubble.right.fill",
                              destination: URL(string: "https://github.com/badrcoderman/MangaShelf/issues")!)
                 TachiLinkRow(title: L10n.string("Help translate"), symbol: "translate",
-                             destination: URL(string: "https://github.com/badrcoderman/MangaShelf/tree/improve/ios-engine-image/iOS/MangaShelf/Resources")!)
+                             destination: URL(string: "https://github.com/badrcoderman/MangaShelf/tree/main/iOS/MangaShelf/Resources")!)
                 TachiNavigationRow(title: L10n.string("Licenses"), symbol: "doc.text") { MaterialLicenseView() }
             }.padding(.bottom, 24)
         }.tachiPage(L10n.string("About"), filled: false, backIdentifier: "settings.back.about")

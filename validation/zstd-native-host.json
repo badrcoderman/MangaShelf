@@ -1,5 +1,5 @@
 {
-  "recorded_at": "2026-12-15T17:20:46.563330+00:00",
+  "recorded_at": "2026-12-16T02:00:47.196567+00:00",
   "passed": true,
   "scope": "Pinned source-built native codec and authored JNI adapter. iOS target is compile/link inspection only, never device execution.",
   "target": "host",
@@ -91,7 +91,7 @@
     "runtime-native/third_party/openjdk-jni/LICENSE": "4b9abebc4338048a7c2dc184e9f800deb349366bdf28eb23c2677a77b4c87726",
     "runtime-native/third_party/openjdk-jni/src/java.base/share/native/include/jni.h": "1e03bd83d1662ac00647f7a06c11d32333767ee537803ec1d153e89888414520",
     "runtime-native/third_party/openjdk-jni/src/java.base/unix/native/include/jni_md.h": "8232a5a68d36060aaa426fbfdb4537983ecfdfc5fe07a43230005ddd1a4b986a",
-    "rust/mangashelf-zstd-jni/src/lib.rs": "013dbaa0b3fbdc047de680784df15aa0589c16fd046a08b9ff6cb83383ae8c2b",
+    "rust/mangashelf-zstd-jni/src/lib.rs": "5f553ef3ff91ddb40e2e077203cfa9c8b8d76dfb99f1e82bada31ee1697a7871",
     "rust/mangashelf-zstd-jni/Cargo.toml": "00e24bfbc86bfa68329646fee0c8532a16d64b05638488602bd381bc94c68652",
     "runtime-native/MSZstdJNI.h": "3fd0b372ef6c5eeaf9dc1a175623b69b523c3b4cb721c384784bf63a62e2a52e"
   },
@@ -732,7 +732,7 @@
       ],
       "exit_code": 0,
       "stdout": "",
-      "stderr": "   Compiling mangashelf-zstd-jni v1.0.0 (/home/DF_AUS/\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a/apps/MangaShelf/rust/mangashelf-zstd-jni)\n    Finished `release` profile [optimized] target(s) in 2.65s\n"
+      "stderr": "    Finished `release` profile [optimized] target(s) in 0.04s\n"
     },
     {
       "command": [
@@ -760,7 +760,7 @@
       ],
       "exit_code": 0,
       "stdout": "",
-      "stderr": "   Compiling mangashelf-zstd-jni v1.0.0 (/home/DF_AUS/\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a/apps/MangaShelf/rust/mangashelf-zstd-jni)\n    Finished `release` profile [optimized] target(s) in 2.35s\n"
+      "stderr": "    Finished `release` profile [optimized] target(s) in 0.04s\n"
     },
     {
       "command": [
@@ -810,18 +810,18 @@
   "artifacts": [
     {
       "path": "build/zstd-native/host/libmslzstd.a",
-      "bytes": 24478652,
-      "sha256": "b7ad2cd184b564aaaa0d0b83c8eca5e4154407830ed5c223adf964a13973c991"
+      "bytes": 24479588,
+      "sha256": "dbb238b970afc6af87307b8a0872cd07d994ceafd3fcecc99f15d7fe6402eb4a"
     },
     {
       "path": "build/zstd-native/host/libmslzstd-test.a",
-      "bytes": 24504168,
-      "sha256": "a417bb8f8c9d48b6af65c093710e9cc759f344f6f260d1ea095902e76522a0d3"
+      "bytes": 24502400,
+      "sha256": "832be356a1028178407b1286a49582fb16b5a842863723659933ebcffadad770"
     },
     {
       "path": "build/zstd-native/host/libmslzstd.so",
-      "bytes": 7333080,
-      "sha256": "07f25a1a0742994dc1408d419fe18992d93fa8f9d6fffd6017c77a3419f1eb20"
+      "bytes": 7333152,
+      "sha256": "0c9dcae6d9f9d7c5a6ec1e227fb1bf6a91c18c37b0beff7f50863e894929fb4b"
     },
     {
       "path": "build/zstd-native/host/notices/native-LICENSE.txt",

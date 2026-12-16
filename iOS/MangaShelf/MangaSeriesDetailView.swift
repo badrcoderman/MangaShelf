@@ -94,28 +94,55 @@ struct SeriesDetailView: View {
                     author: item.authors.isEmpty ? L10n.string("Unknown author") : item.authors.joined(separator: L10n.string(", ")),
                     source: sourceName, status: statusLabel,
                     sourceID: item.sourceID, sourceLanguage: item.sourceLanguage, statusSymbol: statusSymbol) { RemoteCover(url: item.coverURL) }
-                HStack {
+                HStack(spacing: 4) {
                     Button { Task { await online.save(item, favorite: !(saved?.inLibrary ?? false)) } } label: {
-                        TachiLabel(saved?.inLibrary == true ? L10n.string("In library") : L10n.string("Add to library"),
-                              systemImage: saved?.inLibrary == true ? "heart.fill" : "heart")
-                    }.foregroundStyle(ShelfStyle.accent).frame(minHeight: 44).disabled(!online.ready)
-                        .accessibilityIdentifier("detail.library")
-                    Spacer()
+                        detailActionTile(
+                            title: saved?.inLibrary == true ? L10n.string("In library") : L10n.string("Add to library"),
+                            symbol: saved?.inLibrary == true ? "heart.fill" : "heart",
+                            active: saved?.inLibrary == true
+                        )
+                    }
+                    .buttonStyle(.plain)
+                    .disabled(!online.ready)
+                    .accessibilityIdentifier("detail.library")
+
                     NavigationLink {
                         SeriesTrackingView(seriesID: item.id, title: item.title)
                     } label: {
-                        TachiLabel(L10n.string("Tracking"), systemImage: "arrow.triangle.2.circlepath")
-                    }.foregroundStyle(tracking.state.links.contains(where: { $0.seriesID == item.id }) ? ShelfStyle.accent : ShelfStyle.secondary)
-                        .frame(minHeight: 44)
-                        .accessibilityIdentifier("detail.tracking")
-                    if saved?.inLibrary == true {
-                        Spacer()
-                        Button { showingCategories = true } label: {
-                            TachiLabel(L10n.string("Categories"), systemImage: "folder")
-                        }.foregroundStyle(ShelfStyle.secondary).frame(minHeight: 44)
-                            .accessibilityIdentifier("detail.categories")
+                        detailActionTile(
+                            title: L10n.string("Tracking"),
+                            symbol: "arrow.triangle.2.circlepath",
+                            active: tracking.state.links.contains(where: { $0.seriesID == item.id })
+                        )
                     }
-                }.shelfFont(.subheadline).padding(.horizontal, 24)
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("detail.tracking")
+
+                    if saved?.inLibrary == true {
+                        Button { showingCategories = true } label: {
+                            detailActionTile(
+                                title: L10n.string("Categories"),
+                                symbol: "folder",
+                                active: !(saved?.categories.isEmpty ?? true)
+                            )
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("detail.categories")
+                    }
+
+                    if (shareURL ?? local.sourceHomeURL(sourceID: item.sourceID)) != nil {
+                        Button { showingWebView = true } label: {
+                            detailActionTile(
+                                title: L10n.string("WebView"),
+                                symbol: "globe",
+                                active: false
+                            )
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("detail.action.webview")
+                    }
+                }
+                .padding(.horizontal, 12)
                 if !item.synopsis.isEmpty {
                     VStack(alignment: .leading, spacing: 8) {
                         Text(item.synopsis).shelfFont(.subheadline).foregroundStyle(ShelfStyle.secondary)
@@ -173,9 +200,9 @@ struct SeriesDetailView: View {
                 }
             }.padding(.bottom, 24)
         }.shelfRoot("", showTabs: false, left: {
-            if layoutDirection == .rightToLeft { titleActions } else { backButton }
+            backButton
         }, right: {
-            if layoutDirection == .rightToLeft { backButton } else { titleActions }
+            titleActions
         }).tint(ShelfStyle.accent)
             .shelfOverflow(isPresented: $showingTitleOptions, title: L10n.string("Title options"), actions: [
                 ShelfOverflowAction(id: "detail.refresh", title: L10n.string("Refresh"), symbol: "arrow.clockwise", enabled: !loading) { Task { await refresh() } },
@@ -326,35 +353,60 @@ struct SeriesDetailView: View {
                 .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L10n.string("Done")) { showingCategories = false } } }
         }.tachiSheet()
     }
+    private func detailActionTile(title: String, symbol: String, active: Bool) -> some View {
+        VStack(spacing: 6) {
+            Image(systemName: symbol)
+                .font(.system(size: 19, weight: .medium))
+            Text(title)
+                .font(.system(size: 11.5, weight: .medium))
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+        }
+        .foregroundStyle(active ? ShelfStyle.accent : ShelfStyle.secondary)
+        .frame(maxWidth: .infinity, minHeight: 50)
+        .contentShape(Rectangle())
+    }
+
     private func markVisible(read: Bool) {
         // Snapshot the IDs before mutation can remove rows from the active filter.
         let ids = chapters.map(\.id)
         Task { await online.setChaptersRead(seriesID: item.id, chapterIDs: ids, read: read) }
     }
     private func chapterRow(_ chapter: MangaChapter) -> some View {
-        HStack(spacing: 12) {
+        let progress = saved?.progress[chapter.id]
+        let isRead = progress?.read == true
+        let resumePage = (!isRead && (progress?.page ?? 0) > 0) ? (progress?.page ?? 0) + 1 : nil
+        return HStack(spacing: 12) {
             Button { reading = chapter } label: {
-                VStack(alignment: .leading, spacing: 7) {
-                    Text(chapter.localizedTitle).shelfFont(.body)
-                        .foregroundStyle(saved?.progress[chapter.id]?.read == true ? ShelfStyle.secondary : ShelfStyle.text)
-                    HStack {
+                VStack(alignment: .leading, spacing: 5) {
+                    Text(chapter.localizedTitle).shelfFont(.body, weight: isRead ? .regular : .medium)
+                        .foregroundStyle(isRead ? ShelfStyle.secondary : ShelfStyle.text)
+                    HStack(spacing: 6) {
                         if let date = chapter.publishedAt { Text(InterfaceDate.text(date)) }
-                        if !chapter.group.isEmpty { Text(chapter.group).lineLimit(1) }
+                        if let resumePage {
+                            Text("·")
+                            Text(L10n.format("Page %@", String(resumePage)))
+                                .foregroundStyle(ShelfStyle.accent)
+                        }
+                        if !chapter.group.isEmpty {
+                            Text("·")
+                            Text(chapter.group).lineLimit(1)
+                        }
                     }.shelfFont(.caption).foregroundStyle(ShelfStyle.secondary)
-                }.frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 12).contentShape(Rectangle())
+                }.frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 10).contentShape(Rectangle())
             }.buttonStyle(.plain)
                 .accessibilityIdentifier("detail.chapter." + chapter.id)
-                .accessibilityValue(saved?.progress[chapter.id]?.read == true ? L10n.string("Read") : L10n.string("Unread"))
+                .accessibilityValue(isRead ? L10n.string("Read") : L10n.string("Unread"))
             ShelfIconButton(L10n.string("Download ") + chapter.localizedTitle,
                             symbol: online.download(chapter.id)?.phase == .complete ? "checkmark.circle.fill" : "arrow.down.circle") {
                 Task { await online.enqueue([chapter]) }
-            }.foregroundStyle(ShelfStyle.secondary)
+            }.foregroundStyle(online.download(chapter.id)?.phase == .complete ? ShelfStyle.accent : ShelfStyle.secondary)
                 .disabled(online.download(chapter.id)?.phase == .complete || online.download(chapter.id)?.phase == .downloading)
                 .accessibilityIdentifier("detail.download." + chapter.id)
         }.padding(.horizontal, 16)
             .contextMenu {
-                Button(saved?.progress[chapter.id]?.read == true ? L10n.string("Unread") : L10n.string("Read")) {
-                    let targetRead = saved?.progress[chapter.id]?.read != true
+                Button(isRead ? L10n.string("Unread") : L10n.string("Read")) {
+                    let targetRead = !isRead
                     Task { await online.setChaptersRead(seriesID: item.id, chapterIDs: [chapter.id], read: targetRead) }
                 }
             }

@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-10-21T17:45:30.312069+00:00",
+  "timestamp": "2026-12-16T05:15:26.218978+00:00",
   "command": "python3 scripts/test_extension_runner.py",
   "scope": "Host Java runner, synthetic project fixtures only; no specimen execution or iOS compatibility claim.",
   "inputs": {
@@ -10,16 +10,16 @@
   "commands": [
     {
       "argv": [
-        "/usr/bin/java",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/java",
         "-version"
       ],
       "returncode": 0,
       "stdout": "",
-      "stderr": "openjdk version \"27\" 2026-09-15\nOpenJDK Runtime Environment (build 27)\nOpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)\n"
+      "stderr": "openjdk version \"21.0.13.1\" 2026-11-17 LTS\nOpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)\nOpenJDK 64-Bit Server VM Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS, mixed mode, sharing)\n"
     },
     {
       "argv": [
-        "/usr/bin/javac",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/javac",
         "--release",
         "8",
         "-encoding",
@@ -27,9 +27,9 @@
         "-Xlint:all,-options",
         "-Werror",
         "-d",
-        "/tmp/mangashelf-runner-_5mja_qx/host",
-        "/home/user/Documents/Managa-app/MangaShilf/runtime-probe/src/mangashelf/runtime/ExtensionRunner.java",
-        "/home/user/Documents/Managa-app/MangaShilf/runtime-probe/tests/mangashelf/runtime/RunnerHost.java"
+        "/tmp/mangashelf-runner-741vetnu/host",
+        "/home/DF_AUS/المستندات/apps/MangaShelf/runtime-probe/src/mangashelf/runtime/ExtensionRunner.java",
+        "/home/DF_AUS/المستندات/apps/MangaShelf/runtime-probe/tests/mangashelf/runtime/RunnerHost.java"
       ],
       "returncode": 0,
       "stdout": "",
@@ -37,7 +37,7 @@
     },
     {
       "argv": [
-        "/usr/bin/javac",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/javac",
         "--release",
         "8",
         "-encoding",
@@ -45,8 +45,8 @@
         "-Xlint:all,-options",
         "-Werror",
         "-d",
-        "/tmp/mangashelf-runner-_5mja_qx/fixture",
-        "/home/user/Documents/Managa-app/MangaShilf/runtime-probe/tests/fixtures/SyntheticSources.java"
+        "/tmp/mangashelf-runner-741vetnu/fixture",
+        "/home/DF_AUS/المستندات/apps/MangaShelf/runtime-probe/tests/fixtures/SyntheticSources.java"
       ],
       "returncode": 0,
       "stdout": "",
@@ -54,10 +54,10 @@
     },
     {
       "argv": [
-        "/usr/bin/java",
+        "/home/DF_AUS/.gemini/antigravity/brain/4d22f67b-26af-4447-a370-62c02c6d63a6/scratch/jdk21/bin/java",
         "-Xmx128m",
         "-cp",
-        "/tmp/mangashelf-runner-_5mja_qx/host",
+        "/tmp/mangashelf-runner-741vetnu/host",
         "mangashelf.runtime.RunnerHost"
       ],
       "returncode": 0,

@@ -109,14 +109,27 @@ public actor SourceEngineCoordinator: SourceEngineProtocol {
     }
 
     public func clearCaches() async throws {
-        try await prepareRuntime?()
-        try await runtime.clearCaches()
+        do {
+            try await prepareRuntime?()
+            if runtime.isAvailable {
+                try await runtime.clearCaches()
+            }
+        } catch {
+            if runtime.isAvailable { throw error }
+        }
     }
 
     public func clearCookies() async throws {
+        ExtensionCookieStore.shared.clearCookies()
         // Initialize only the project-owned host services, without loading a source package.
-        try await prepareRuntime?()
-        try await runtime.clearCookies()
+        do {
+            try await prepareRuntime?()
+            if runtime.isAvailable {
+                try await runtime.clearCookies()
+            }
+        } catch {
+            if runtime.isAvailable { throw error }
+        }
     }
 
     public func ensureExtensionLoaded(packageName: String) async throws {

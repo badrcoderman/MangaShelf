@@ -1,5 +1,5 @@
 {
-  "recorded_at": "2026-10-26T15:48:45.648133+00:00",
+  "recorded_at": "2026-12-16T02:20:34.703513+00:00",
   "scope": "Authored source models through the JSON command boundary on host JVM; no JNI, Swift, published extension or iOS execution.",
   "passed": true,
   "inputs_sha256": {
@@ -108,7 +108,8 @@
     "runtime-host/src/main/kotlin/android/net/Uri.kt": "a2c6d4e7510e71bccd0d1eeca1c8c52e5120ab8e4312c7cb61672dd1906f3b7d",
     "runtime-host/src/main/kotlin/eu/kanade/tachiyomi/AppInfo.kt": "d093b38f0fb83b01c6ed4176d61b8a3be90b9d511f90a71c7d86960df0fd621d",
     "runtime-host/src/main/kotlin/eu/kanade/tachiyomi/network/HttpException.kt": "2d5194d8fc28273c3f124662750fb464193155fb5b8faa16e93a5dcbd546fdb4",
-    "runtime-host/src/main/kotlin/eu/kanade/tachiyomi/network/NetworkHelper.kt": "52474ab14f99d5fbe054810c3ffd36ca974e5fb43a4354c7cc9a23a43f56a8b1",
+    "runtime-host/src/main/kotlin/eu/kanade/tachiyomi/network/NativeNetInterceptor.kt": "091987d4508b44c23972f846974389e9c8f735f4346d92af08a54a4b1b23b910",
+    "runtime-host/src/main/kotlin/eu/kanade/tachiyomi/network/NetworkHelper.kt": "13d5b05bbc79b8f4e59fb19a46bed02b0197703df0c0f35911f4075771c1a761",
     "runtime-host/src/main/kotlin/eu/kanade/tachiyomi/network/OkHttpExtensions.kt": "53c0c5d31c21b634b50aea8e0e63cccf3b27be33ea3055af74d49e62bc1e5d7f",
     "runtime-host/src/main/kotlin/eu/kanade/tachiyomi/network/Requests.kt": "727aab7d3d3e7a5a3474f90a5d186322642b5620ee88d13cbee6d5613cc8656c",
     "runtime-host/src/main/kotlin/eu/kanade/tachiyomi/source/CatalogueSource.kt": "f70b1dd932eaf98660ad22339cdd9f4ed90d9800e6a61a02ca1db84acf7c97d1",
@@ -125,17 +126,17 @@
     "runtime-host/src/main/kotlin/eu/kanade/tachiyomi/source/model/SMangaImpl.kt": "d429c841103392eead3660a00f98d0f4905120d8176b4e7b0b5f658011a7682b",
     "runtime-host/src/main/kotlin/eu/kanade/tachiyomi/source/model/SMangaUpdate.kt": "51d49f44356c43f02703c935af65b85a8c5a951b056993098b0f6b18ffec7457",
     "runtime-host/src/main/kotlin/eu/kanade/tachiyomi/source/model/UpdateStrategy.kt": "dbe9479f3daba20ea4f578fd8de20b7922ea2657dfebc4f23fd25570a6515ad3",
-    "runtime-host/src/main/kotlin/eu/kanade/tachiyomi/source/online/HttpSource.kt": "98dd212e3958a7f72ffbd1a57d9cf1f6d89edee7a64e00946c43cf2f72dbcf0b",
+    "runtime-host/src/main/kotlin/eu/kanade/tachiyomi/source/online/HttpSource.kt": "b8ac53ea02a24e1d1c1fef3e2ad7fa6741ed548bf6830d62284fd47ac4fe0c86",
     "runtime-host/src/main/kotlin/mangashelf/host/ExtensionExecutionContext.kt": "be038c6c90326e8342d24b7434b88e36a9837ac0bc85c6118e07ed10b2f8090f",
-    "runtime-host/src/main/kotlin/mangashelf/host/ExtensionLoader.kt": "c4c4dc577ea7baeea3eb909fed1a562049f0d579d751605768ece580625a4109",
-    "runtime-host/src/main/kotlin/mangashelf/host/HostServices.kt": "05a5aa917979d73156fc76ac9ab1d4dda77d9fe6d181bf59fb47ce04017b1c45",
+    "runtime-host/src/main/kotlin/mangashelf/host/ExtensionLoader.kt": "86435d989b2a7bb71634c95cb38fa8ae719552a85aed029fe1087e9d53ec433e",
+    "runtime-host/src/main/kotlin/mangashelf/host/HostServices.kt": "ecbb7bae77b2ef34f6b9ac772d92eb3efa17c9541f1f277c149abb6726dc2d76",
     "runtime-host/src/main/kotlin/mangashelf/host/ImageTransferStore.kt": "6419b1bc64dd434e5c4feb28a9a1212c94acb527d2d0491c5a9eee0a24264251",
     "runtime-host/src/main/kotlin/mangashelf/host/SourceCommands.kt": "23b21974ac1b3d71b4e24a7d87315d0ec58ee4f9b85ac6ff8f4e10f4ef67b78b",
     "runtime-host/src/main/kotlin/mangashelf/host/SourceFilterCodec.kt": "a8fd9990d5fd06d1fc2fea92ae0659af968f71c6e0746cec60c78079385df658",
     "runtime-host/src/main/kotlin/mangashelf/host/SourcePreferenceCommands.kt": "a6394c03dce4547d90ada781749c0504c2ce3e4c67d2b287046b7b88f80c56d6",
     "runtime-host/src/main/kotlin/mangashelf/host/SourcePreferenceSession.kt": "0a5e15eb9b9b2ee0b2eb47296013c62cea4c331c847c14bc7b1a24a247358e2b",
     "runtime-host/src/main/kotlin/mangashelf/host/SourceRegistry.kt": "054e0919fa8b9abdbf9e591278f281c6b82e90ed56ed4a2c445be687ebf913b2",
-    "runtime-host/src/main/kotlin/mangashelf/host/SourceRuntime.kt": "c4088d01461d93e10911874aa61a1552571498a2aac1c292b464a67dc0a8d428",
+    "runtime-host/src/main/kotlin/mangashelf/host/SourceRuntime.kt": "23afef13f8f2cb3967a033f6334702fb4b3f629705a83627c8de57c5d63b0005",
     "runtime-host/src/main/java/android/R.java": "b9d0f560c58f88a1aec48247ab20cabb537bd953878f15909a8e40d46a8193bf",
     "runtime-host/src/main/java/android/app/Application.java": "2268e63209de10ef33776b15ac895e89471ce452e1518d148c73a748a9d7d4ec",
     "runtime-host/src/main/java/android/content/Context.java": "761f180a6fbec5e27a8559fd26e26cd33ec561818a60e3825204f72eec5672e2",
@@ -161,7 +162,15 @@
     "runtime-host/src/main/java/androidx/preference/TwoStatePreference.java": "edf30c0cde8ab569efb4f518ffe5f79bc4e0f4de6e18ee5957f941271639ccf6",
     "runtime-host/src/main/java/mangashelf/host/ExtensionManifest.java": "716f3b479bf15fdd36e3cad719a607a1e7a79b62679c3194153129a1e263500d",
     "runtime-host/src/main/java/mangashelf/host/PreferenceStore.java": "939238c8c1afdea5f24649f2e370aa28b153a222544cce45814da5e90e9dbe7b",
-    "runtime-host/src/main/java/mangashelf/host/VerifiedExtensionClassLoader.java": "3848f91e3f1a6950d45b9858ded81f879921c1732a31b7a9593df0e17a07ad3f",
+    "runtime-host/src/main/java/mangashelf/host/VerifiedExtensionClassLoader.java": "aa54423c8fb6c02641539b94e25aa78a67ba93e094162f300dc99d39ea7e0c12",
+    "runtime-host/src/main/java/org/tachiyomi/NativeChannel.java": "60da16731e9ebb91e3b65e3d59a83c7c47961a1661a72e8c0cb39ecbf239af5b",
+    "runtime-host/src/main/java/org/tachiyomi/NativeNet.java": "71e7c3319511adc57d906109a80c7f08fc6a995d63351653e7dd448833faafb3",
+    "runtime-host/src/main/java/rx/Observable.java": "51fc05a9e1b4b36653d2ca47a9f2eb8617c2ea44e286a2c7d4cb54a09214491c",
+    "runtime-host/src/main/java/rx/Single.java": "4698718f8f3192d0148367702f249923c3fdcaef338019e05c27afa3c6d556ae",
+    "runtime-host/src/main/java/rx/Subscriber.java": "300d82a61b1ba3a3cf6b796868b1aa75c3bbd9fa8e30e08280bf66b2a95c20b4",
+    "runtime-host/src/main/java/rx/functions/Action1.java": "4d53c697bfee0faee3ace1aae82adaa9b1034b711701f77df6bd675a07d823f6",
+    "runtime-host/src/main/java/rx/functions/Func1.java": "97680896ebc94b94f3b551ddaefe619fd1f688a7137a9084843fa3ad9e55781a",
+    "runtime-host/src/main/java/rx/schedulers/Schedulers.java": "1768bcc8ad57d46258d7750c49a8781dd981bfec35eace9bd7774a20a2de7ddd",
     "runtime-probe/src/mangashelf/runtime/ExtensionArchiveVerifier.java": "0dc74495ff42905a77d3083a91a08ea00c172be5c7a9b5a55c6249234ee3195e"
   },
   "commands": [
@@ -170,7 +179,7 @@
         "java",
         "-Xmx768m",
         "-cp",
-        "/home/user/Documents/Managa-app/MangaShilf/build/runtime-host/dependencies/kotlin-compiler-embeddable-2.4.10.jar:/home/user/Documents/Managa-app/MangaShilf/build/runtime-host/dependencies/kotlin-build-tools-api-2.4.10.jar:/home/user/Documents/Managa-app/MangaShilf/build/runtime-host/dependencies/kotlin-stdlib-2.4.10.jar:/home/user/Documents/Managa-app/MangaShilf/build/runtime-host/dependencies/kotlin-script-runtime-2.4.10.jar:/home/user/Documents/Managa-app/MangaShilf/build/runtime-host/dependencies/kotlin-reflect-1.6.10.jar:/home/user/Documents/Managa-app/MangaShilf/build/runtime-host/dependencies/kotlin-daemon-embeddable-2.4.10.jar:/home/user/Documents/Managa-app/MangaShilf/build/runtime-host/dependencies/kotlinx-coroutines-core-jvm-1.8.0.jar:/home/user/Documents/Managa-app/MangaShilf/build/runtime-host/dependencies/annotations-13.0.jar",
+        "/home/DF_AUS/\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a/apps/MangaShelf/build/runtime-host/dependencies/kotlin-compiler-embeddable-2.4.10.jar:/home/DF_AUS/\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a/apps/MangaShelf/build/runtime-host/dependencies/kotlin-build-tools-api-2.4.10.jar:/home/DF_AUS/\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a/apps/MangaShelf/build/runtime-host/dependencies/kotlin-stdlib-2.4.10.jar:/home/DF_AUS/\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a/apps/MangaShelf/build/runtime-host/dependencies/kotlin-script-runtime-2.4.10.jar:/home/DF_AUS/\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a/apps/MangaShelf/build/runtime-host/dependencies/kotlin-reflect-1.6.10.jar:/home/DF_AUS/\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a/apps/MangaShelf/build/runtime-host/dependencies/kotlin-daemon-embeddable-2.4.10.jar:/home/DF_AUS/\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a/apps/MangaShelf/build/runtime-host/dependencies/kotlinx-coroutines-core-jvm-1.8.0.jar:/home/DF_AUS/\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a/apps/MangaShelf/build/runtime-host/dependencies/annotations-13.0.jar",
         "org.jetbrains.kotlin.cli.jvm.K2JVMCompiler",
         "-no-stdlib",
         "-no-reflect",
@@ -178,24 +187,24 @@
         "-jvm-default=enable",
         "-Werror",
         "-classpath",
-        "/home/user/Documents/Managa-app/MangaShilf/build/runtime-host/dependencies/kotlin-stdlib-2.4.10.jar:/home/user/Documents/Managa-app/MangaShilf/build/runtime-host/dependencies/annotations-13.0.jar:/home/user/Documents/Managa-app/MangaShilf/build/runtime-host/dependencies/kotlinx-coroutines-core-jvm-1.11.0.jar:/home/user/Documents/Managa-app/MangaShilf/build/runtime-host/dependencies/kotlinx-serialization-core-jvm-1.11.0.jar:/home/user/Documents/Managa-app/MangaShilf/build/runtime-host/dependencies/kotlinx-serialization-json-jvm-1.11.0.jar:/home/user/Documents/Managa-app/MangaShilf/build/runtime-host/dependencies/okhttp-jvm-5.4.0.jar:/home/user/Documents/Managa-app/MangaShilf/build/runtime-host/dependencies/okio-jvm-3.18.1.jar:/home/user/Documents/Managa-app/MangaShilf/build/runtime-host/dependencies/okhttp-brotli-5.4.0.jar:/home/user/Documents/Managa-app/MangaShilf/build/runtime-host/dependencies/okhttp-zstd-5.4.0.jar:/home/user/Documents/Managa-app/MangaShilf/build/runtime-host/dependencies/kotlinx-serialization-json-okio-jvm-1.11.0.jar:/home/user/Documents/Managa-app/MangaShilf/build/runtime-host/dependencies/jsoup-1.22.2.jar:/home/user/Documents/Managa-app/MangaShilf/build/runtime-host/dependencies/dec-0.1.2.jar:/home/user/Documents/Managa-app/MangaShilf/build/runtime-host/dependencies/jspecify-1.0.0.jar:/home/user/Documents/Managa-app/MangaShilf/build/runtime-host/runtime-host.jar",
+        "/home/DF_AUS/\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a/apps/MangaShelf/build/runtime-host/dependencies/kotlin-stdlib-2.4.10.jar:/home/DF_AUS/\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a/apps/MangaShelf/build/runtime-host/dependencies/annotations-13.0.jar:/home/DF_AUS/\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a/apps/MangaShelf/build/runtime-host/dependencies/kotlinx-coroutines-core-jvm-1.11.0.jar:/home/DF_AUS/\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a/apps/MangaShelf/build/runtime-host/dependencies/kotlinx-serialization-core-jvm-1.11.0.jar:/home/DF_AUS/\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a/apps/MangaShelf/build/runtime-host/dependencies/kotlinx-serialization-json-jvm-1.11.0.jar:/home/DF_AUS/\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a/apps/MangaShelf/build/runtime-host/dependencies/okhttp-jvm-5.4.0.jar:/home/DF_AUS/\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a/apps/MangaShelf/build/runtime-host/dependencies/okio-jvm-3.18.1.jar:/home/DF_AUS/\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a/apps/MangaShelf/build/runtime-host/dependencies/okhttp-brotli-5.4.0.jar:/home/DF_AUS/\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a/apps/MangaShelf/build/runtime-host/dependencies/okhttp-zstd-5.4.0.jar:/home/DF_AUS/\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a/apps/MangaShelf/build/runtime-host/dependencies/kotlinx-serialization-json-okio-jvm-1.11.0.jar:/home/DF_AUS/\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a/apps/MangaShelf/build/runtime-host/dependencies/jsoup-1.22.2.jar:/home/DF_AUS/\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a/apps/MangaShelf/build/runtime-host/dependencies/dec-0.1.2.jar:/home/DF_AUS/\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a/apps/MangaShelf/build/runtime-host/dependencies/jspecify-1.0.0.jar:/home/DF_AUS/\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a/apps/MangaShelf/build/runtime-host/runtime-host.jar",
         "-d",
-        "/home/user/Documents/Managa-app/MangaShilf/build/runtime-host/source-command-check-02zhz8yl/test-classes",
-        "/home/user/Documents/Managa-app/MangaShilf/runtime-host/src/test/commands/kotlin/mangashelf/host/SourceCommandsCheck.kt",
-        "/home/user/Documents/Managa-app/MangaShilf/runtime-host/src/test/commands/kotlin/mangashelf/host/SourceFiltersCheck.kt"
+        "/home/DF_AUS/\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a/apps/MangaShelf/build/runtime-host/source-command-check-r_7_96em/test-classes",
+        "/home/DF_AUS/\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a/apps/MangaShelf/runtime-host/src/test/commands/kotlin/mangashelf/host/SourceCommandsCheck.kt",
+        "/home/DF_AUS/\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a/apps/MangaShelf/runtime-host/src/test/commands/kotlin/mangashelf/host/SourceFiltersCheck.kt"
       ],
       "exit_code": 0,
       "stdout": "",
-      "stderr": "WARNING: A restricted method in java.lang.System has been called\nWARNING: java.lang.System::load has been called by org.jetbrains.kotlin.org.fusesource.jansi.internal.JansiLoader in an unnamed module (file:/home/user/Documents/Managa-app/MangaShilf/build/runtime-host/dependencies/kotlin-compiler-embeddable-2.4.10.jar)\nWARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module\nWARNING: Restricted methods will be blocked in a future release unless native access is enabled\n\nWARNING: A terminally deprecated method in sun.misc.Unsafe has been called\nWARNING: sun.misc.Unsafe::invokeCleaner has been called by org.jetbrains.kotlin.cli.jvm.compiler.jarfs.FastJarFileSystemKt (file:/home/user/Documents/Managa-app/MangaShilf/build/runtime-host/dependencies/kotlin-compiler-embeddable-2.4.10.jar)\nWARNING: Please consider reporting this to the maintainers of class org.jetbrains.kotlin.cli.jvm.compiler.jarfs.FastJarFileSystemKt\nWARNING: sun.misc.Unsafe::invokeCleaner will be removed in a future release\n"
+      "stderr": ""
     },
     {
       "command": [
         "java",
         "-Xint",
         "-cp",
-        "/home/user/Documents/Managa-app/MangaShilf/build/runtime-host/source-command-check-02zhz8yl/test-classes:/home/user/Documents/Managa-app/MangaShilf/build/runtime-host/runtime-host.jar:/home/user/Documents/Managa-app/MangaShilf/build/runtime-host/dependencies/kotlin-stdlib-2.4.10.jar:/home/user/Documents/Managa-app/MangaShilf/build/runtime-host/dependencies/annotations-13.0.jar:/home/user/Documents/Managa-app/MangaShilf/build/runtime-host/dependencies/kotlinx-coroutines-core-jvm-1.11.0.jar:/home/user/Documents/Managa-app/MangaShilf/build/runtime-host/dependencies/kotlinx-serialization-core-jvm-1.11.0.jar:/home/user/Documents/Managa-app/MangaShilf/build/runtime-host/dependencies/kotlinx-serialization-json-jvm-1.11.0.jar:/home/user/Documents/Managa-app/MangaShilf/build/runtime-host/dependencies/okhttp-jvm-5.4.0.jar:/home/user/Documents/Managa-app/MangaShilf/build/runtime-host/dependencies/okio-jvm-3.18.1.jar:/home/user/Documents/Managa-app/MangaShilf/build/runtime-host/dependencies/okhttp-brotli-5.4.0.jar:/home/user/Documents/Managa-app/MangaShilf/build/runtime-host/dependencies/okhttp-zstd-5.4.0.jar:/home/user/Documents/Managa-app/MangaShilf/build/runtime-host/dependencies/kotlinx-serialization-json-okio-jvm-1.11.0.jar:/home/user/Documents/Managa-app/MangaShilf/build/runtime-host/dependencies/jsoup-1.22.2.jar:/home/user/Documents/Managa-app/MangaShilf/build/runtime-host/dependencies/dec-0.1.2.jar:/home/user/Documents/Managa-app/MangaShilf/build/runtime-host/dependencies/jspecify-1.0.0.jar",
+        "/home/DF_AUS/\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a/apps/MangaShelf/build/runtime-host/source-command-check-r_7_96em/test-classes:/home/DF_AUS/\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a/apps/MangaShelf/build/runtime-host/runtime-host.jar:/home/DF_AUS/\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a/apps/MangaShelf/build/runtime-host/dependencies/kotlin-stdlib-2.4.10.jar:/home/DF_AUS/\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a/apps/MangaShelf/build/runtime-host/dependencies/annotations-13.0.jar:/home/DF_AUS/\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a/apps/MangaShelf/build/runtime-host/dependencies/kotlinx-coroutines-core-jvm-1.11.0.jar:/home/DF_AUS/\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a/apps/MangaShelf/build/runtime-host/dependencies/kotlinx-serialization-core-jvm-1.11.0.jar:/home/DF_AUS/\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a/apps/MangaShelf/build/runtime-host/dependencies/kotlinx-serialization-json-jvm-1.11.0.jar:/home/DF_AUS/\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a/apps/MangaShelf/build/runtime-host/dependencies/okhttp-jvm-5.4.0.jar:/home/DF_AUS/\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a/apps/MangaShelf/build/runtime-host/dependencies/okio-jvm-3.18.1.jar:/home/DF_AUS/\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a/apps/MangaShelf/build/runtime-host/dependencies/okhttp-brotli-5.4.0.jar:/home/DF_AUS/\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a/apps/MangaShelf/build/runtime-host/dependencies/okhttp-zstd-5.4.0.jar:/home/DF_AUS/\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a/apps/MangaShelf/build/runtime-host/dependencies/kotlinx-serialization-json-okio-jvm-1.11.0.jar:/home/DF_AUS/\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a/apps/MangaShelf/build/runtime-host/dependencies/jsoup-1.22.2.jar:/home/DF_AUS/\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a/apps/MangaShelf/build/runtime-host/dependencies/dec-0.1.2.jar:/home/DF_AUS/\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a/apps/MangaShelf/build/runtime-host/dependencies/jspecify-1.0.0.jar",
         "mangashelf.host.SourceCommandsCheck",
-        "/home/user/Documents/Managa-app/MangaShilf/build/runtime-host/source-command-check-02zhz8yl/data"
+        "/home/DF_AUS/\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a/apps/MangaShelf/build/runtime-host/source-command-check-r_7_96em/data"
       ],
       "exit_code": 0,
       "stdout": "{\"passed\":true,\"checks\":{\"source_filters_cover_all_types_nested_paths_and_search_receives_defaults\":true,\"wire_overrides_reach_real_search_and_do_not_mutate_later_default_trees\":true,\"schema_and_defaults_are_repeatable_across_fresh_source_leases\":true,\"changed_source_shape_fails_before_search_instead_of_applying_wrong_options\":true,\"tri_state_choice_sort_and_primitive_type_ranges_are_enforced\":true,\"duplicate_unknown_missing_paths_and_wrong_container_fail_before_search\":true,\"sort_can_restore_no_explicit_selection\":true,\"filter_text_enforces_utf8_bytes_and_valid_unicode\":true,\"source_supplied_tree_defaults_options_utf8_depth_and_count_are_bounded\":true,\"filter_requests_release_source_lease_before_package_removal\":true,\"catalogue_latest_search_and_source_pagination_have_distinct_wire_commands\":true,\"manga_metadata_memo_flags_and_update_strategy_survive_the_wire\":true,\"chapter_dates_convert_to_seconds_without_losing_milliseconds_or_memo\":true,\"partial_source_details_keep_lookup_identity_and_all_returned_chapters\":true,\"overlapping_updates_for_one_title_wait_without_reentering_the_source\":true,\"pages_keep_returned_order_dense_indices_raw_fields_and_source_image_resolution\":true,\"image_transfer_uses_source_request_headers_client_and_exact_binary_bytes\":true,\"image_transfer_rejects_missing_or_wrong_source_state_before_network\":true,\"image_transfer_size_and_disk_quota_are_bounded_and_consumption_releases_space\":true,\"cancellation_during_image_body_read_cancels_the_call_and_removes_partial_file\":true,\"invalid_ids_pages_metadata_ownership_and_typed_fields_are_rejected\":true,\"source_output_limits_reject_counts_and_multibyte_strings\":true,\"removal_cancels_suspended_wire_work_and_waits_for_source_cleanup\":true},\"scope\":\"Authored source models and JSON command boundary on host JVM; no JNI, Swift or iOS execution\"}\n",
@@ -204,10 +213,10 @@
   ],
   "build_jar": {
     "path": "build/runtime-host/runtime-host.jar",
-    "bytes": 484855,
-    "sha256": "cc924481c84d24e2d774fda58a3aebe7a271fa71ce6f93cc689c62daf8f9287f"
+    "bytes": 520858,
+    "sha256": "fcd6b71190b9bc05f1b354847a0608a9a99dd86ca85a2995010750b629e93c93"
   },
-  "host_java": "openjdk version \"27\" 2026-09-15\nOpenJDK Runtime Environment (build 27)\nOpenJDK 64-Bit Server VM (build 27, mixed mode, sharing)\n",
+  "host_java": "openjdk version \"21.0.13.1\" 2026-11-17 LTS\nOpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)\nOpenJDK 64-Bit Server VM Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS, mixed mode, sharing)\n",
   "test_result": {
     "passed": true,
     "checks": {

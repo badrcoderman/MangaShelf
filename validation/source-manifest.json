@@ -91,8 +91,8 @@
   },
   {
     "path": "Sources/ReaderCore/ExtensionCookieStore.swift",
-    "bytes": 5178,
-    "sha256": "6d6b514276eeca9c21c670226d9cfd384aa3eba04782e7ac6326728a24fd7e24"
+    "bytes": 6748,
+    "sha256": "1759728f8d0bf660e464e135b2eeb138d3b9fb8e3fa1bc22278d89151c90c0ea"
   },
   {
     "path": "Sources/ReaderCore/ExtensionPackageManifest.swift",
@@ -141,8 +141,8 @@
   },
   {
     "path": "Sources/ReaderCore/NativeNetworkContract.swift",
-    "bytes": 3319,
-    "sha256": "9ff597eac475a7bf231a1caca2c9912be1fce5b91d533b622b1152f7d1d62220"
+    "bytes": 3602,
+    "sha256": "5387c80627cfdbce57b388df0462fdba84d709eb704bc979fd66245dfee8cffd"
   },
   {
     "path": "Sources/ReaderCore/NativeNetworkTransport.swift",
@@ -181,18 +181,18 @@
   },
   {
     "path": "Sources/ReaderCore/Resources/ar.lproj/Localizable.strings",
-    "bytes": 135300,
-    "sha256": "4ab8a28eb3654037f03928afcb8cbb1a7a894210bd2f31f12136df260aa5271e"
+    "bytes": 135382,
+    "sha256": "0350ce80387185e631c7226fbd52766b8339d9256a393df7c57db51332ba555d"
   },
   {
     "path": "Sources/ReaderCore/Resources/en.lproj/Localizable.strings",
-    "bytes": 108143,
-    "sha256": "7bf18b3e8c07ecb5dcfc9a002da012167afd108dbcad312b9a584308d145c245"
+    "bytes": 108210,
+    "sha256": "a210d1905af8accdbd4a7519f6004797c828a64f5037134c843b2f1160acf755"
   },
   {
     "path": "Sources/ReaderCore/SourceEngine.swift",
-    "bytes": 13220,
-    "sha256": "f03cce17ee4facc9ade7699a4ffd4f2f82671e130efea6c5afbe083de3885e45"
+    "bytes": 13581,
+    "sha256": "5383ba7f30416654ad4a2c359807fd6b238c2e0bdfaa22197c684ddde4811f1d"
   },
   {
     "path": "Sources/ReaderCore/SourceFilters.swift",
@@ -271,8 +271,8 @@
   },
   {
     "path": "TODO.md",
-    "bytes": 62370,
-    "sha256": "4f4d79760724fdcbe1d8bb87ece0683f06001b6bc485112d099bb7b902c7854c"
+    "bytes": 41773,
+    "sha256": "a9e752cc45d6180d9964bed386afc3fafd96b356b9fe6dc89c6054a47ecd11cf"
   },
   {
     "path": "Tests/ReaderCoreTests/ChapterCacheIdentityTests.swift",
@@ -301,8 +301,8 @@
   },
   {
     "path": "Tests/ReaderCoreTests/ExtensionLifecycleAndCookieTests.swift",
-    "bytes": 5471,
-    "sha256": "99360d7f870e6bea4a4fd9401dbd40b9316111b3736b618f74987daa6fe34578"
+    "bytes": 7072,
+    "sha256": "3101c4004a798929c7ec1cc7363e7fbea27dd2838a5e01fc3a82b8a59ebe3770"
   },
   {
     "path": "Tests/ReaderCoreTests/ExtensionManifestTests.swift",
@@ -381,8 +381,8 @@
   },
   {
     "path": "Tests/ReaderCoreTests/NativeNetworkContractTests.swift",
-    "bytes": 2213,
-    "sha256": "fd8fae3d0b1a6d3ee14f672702e03525cecfabe75dc4db69bb968a07edecc405"
+    "bytes": 2792,
+    "sha256": "d00b67d0fe8fb51cc366fa433d7e582f6771d87ce59590442901777290fb2600"
   },
   {
     "path": "Tests/ReaderCoreTests/PerformanceBenchmarkTests.swift",
@@ -886,8 +886,8 @@
   },
   {
     "path": "iOS/MangaShelf/AppExtensionEngine.swift",
-    "bytes": 6316,
-    "sha256": "db5e16e9b4ac12aebffb06e24427b0b14fb36f7c928e0d751cafdbb678a2fc3e"
+    "bytes": 6668,
+    "sha256": "cc2b122ad7a3d5a1431708ef8a5dde440fbc4d4f2e3c63f58474511b73cfdb67"
   },
   {
     "path": "iOS/MangaShelf/AppModel.swift",
@@ -911,13 +911,13 @@
   },
   {
     "path": "iOS/MangaShelf/BackupViews.swift",
-    "bytes": 17519,
-    "sha256": "3904aef80b9a76c7d33c48c051ceafe82469acd2b58bc777d03e9e1b31ad7379"
+    "bytes": 17940,
+    "sha256": "a17ce9398bc276d4128538d3a2c33864e0b577b1f946cbae528ab1f532d21dbf"
   },
   {
     "path": "iOS/MangaShelf/BrowseHomeView.swift",
-    "bytes": 19232,
-    "sha256": "d425a2b4b884e70716259924a797dfe3ec5439408de055a20f133f8d35b1f8dd"
+    "bytes": 20051,
+    "sha256": "0c19544839e97d4ab80c4333488ec4ebdce877d0171a0790423bc36af2b1cdb9"
   },
   {
     "path": "iOS/MangaShelf/BrowseView.swift",
@@ -936,8 +936,8 @@
   },
   {
     "path": "iOS/MangaShelf/DownloadViews.swift",
-    "bytes": 14319,
-    "sha256": "397f644d72760e3d4c0ce6352e4a1d7998aae752b2ebceae68bc8055677b0a13"
+    "bytes": 14511,
+    "sha256": "2d6cb59e4c1b6737b204c99104387ced5646493f21d52b39c90902db596124ed"
   },
   {
     "path": "iOS/MangaShelf/EngineBase.xcconfig",
@@ -951,8 +951,8 @@
   },
   {
     "path": "iOS/MangaShelf/HistoryView.swift",
-    "bytes": 9086,
-    "sha256": "e0fe6f7f815b17c1f2152d383255a8d89dc8b1300f8774dbad46751efcd271b4"
+    "bytes": 9772,
+    "sha256": "c65d45485dc81fef1e37e625c1526c55ccc7ff84c8dd43d4d1f5dd530426019c"
   },
   {
     "path": "iOS/MangaShelf/ImagePipeline.swift",
@@ -981,8 +981,8 @@
   },
   {
     "path": "iOS/MangaShelf/LibraryView.swift",
-    "bytes": 59024,
-    "sha256": "dad6b632795304cb1c7a3b6a53ebfb3d2f152f97a8257fc54a8ddef3fd23ba76"
+    "bytes": 61056,
+    "sha256": "ce05ba6c51b8686fa1ac45c685692c3444b7115b913ee36469feba20350f1982"
   },
   {
     "path": "iOS/MangaShelf/Localization.swift",
@@ -991,8 +991,8 @@
   },
   {
     "path": "iOS/MangaShelf/MangaSeriesDetailView.swift",
-    "bytes": 25741,
-    "sha256": "4b84642ab60418857ff5b9979ac4123807c22f0b77931224ae3bc102cf231137"
+    "bytes": 27547,
+    "sha256": "3f955b52666f737a56ace18d8b68a517e697b235e998034e2a48120ada359604"
   },
   {
     "path": "iOS/MangaShelf/MangaShelf-Bridging-Header.h",
@@ -1046,8 +1046,8 @@
   },
   {
     "path": "iOS/MangaShelf/ReaderSettingsViews.swift",
-    "bytes": 14960,
-    "sha256": "76831a05984991654c602dbc93d4796609950f09c57475364f285ca3604a2f09"
+    "bytes": 15044,
+    "sha256": "7fea0a574a8ad039ca92cb3ddfccb7fb0d501584bb0a153b2198b4211bdbc54e"
   },
   {
     "path": "iOS/MangaShelf/ReaderTranslation.swift",
@@ -1351,13 +1351,13 @@
   },
   {
     "path": "iOS/MangaShelf/Resources/ar.lproj/Localizable.strings",
-    "bytes": 135300,
-    "sha256": "4ab8a28eb3654037f03928afcb8cbb1a7a894210bd2f31f12136df260aa5271e"
+    "bytes": 135382,
+    "sha256": "0350ce80387185e631c7226fbd52766b8339d9256a393df7c57db51332ba555d"
   },
   {
     "path": "iOS/MangaShelf/Resources/en.lproj/Localizable.strings",
-    "bytes": 108143,
-    "sha256": "7bf18b3e8c07ecb5dcfc9a002da012167afd108dbcad312b9a584308d145c245"
+    "bytes": 108210,
+    "sha256": "a210d1905af8accdbd4a7519f6004797c828a64f5037134c843b2f1160acf755"
   },
   {
     "path": "iOS/MangaShelf/Resources/icomoon.ttf",
@@ -1366,23 +1366,23 @@
   },
   {
     "path": "iOS/MangaShelf/SettingsCustomization.swift",
-    "bytes": 11180,
-    "sha256": "61a24b4e9ea3cee276f6e521d60a718e4349f43fb1735667bb94b48f10b13ee2"
+    "bytes": 11390,
+    "sha256": "c5d5f08977dbd4551fbdaecb67e4f6d6827d7e0d13eeac0f0fc04f1963758038"
   },
   {
     "path": "iOS/MangaShelf/SettingsView.swift",
-    "bytes": 15659,
-    "sha256": "f34cf874b84bd8015d9dc2be46d096ab257e10d13a3a385d2ebc55d98f50e77e"
+    "bytes": 16484,
+    "sha256": "dee2823892ff2885ed63290345e83c9ba608f99dc00fc998de101e9ab63f32a5"
   },
   {
     "path": "iOS/MangaShelf/ShelfDetailHero.swift",
-    "bytes": 3091,
-    "sha256": "d3602ef2d9c9bb046e29ebd52c6f0a8ba9317d22c0f732d498068da9e64977c4"
+    "bytes": 3588,
+    "sha256": "b628febef46a7478007bb6d763bdd0d3e68a0a13918440eb8dd3f61f399dab73"
   },
   {
     "path": "iOS/MangaShelf/ShelfOverflow.swift",
-    "bytes": 5921,
-    "sha256": "09266b2b880acc16b0d6e9704a71e96c813ef3c45af8368562e4441fab06ba57"
+    "bytes": 6082,
+    "sha256": "52e3c3ab95249ff7e165e42ae345623dc21dba9832c0f1b3d48b87a3834a7fc5"
   },
   {
     "path": "iOS/MangaShelf/ShelfScreenPreviews.swift",
@@ -1391,8 +1391,8 @@
   },
   {
     "path": "iOS/MangaShelf/ShelfStyle.swift",
-    "bytes": 14796,
-    "sha256": "00402a6e44d22bfe2a5f42f4f6db7167b3e96e6307a10206fc15e4abeb8c4e38"
+    "bytes": 16011,
+    "sha256": "52d65564a6a5971958651360c23f7975d44b5b9764be9f49898449fcdb3e1914"
   },
   {
     "path": "iOS/MangaShelf/ShelfTypography.swift",
@@ -1416,8 +1416,8 @@
   },
   {
     "path": "iOS/MangaShelf/SourceWebViewSheet.swift",
-    "bytes": 6436,
-    "sha256": "da364f6a2f397a73e70107c70e6c3415e540c2a9cb2d0d6cf374a12af94e3922"
+    "bytes": 7375,
+    "sha256": "b32b1fc38a45246ccca5bc99aebaf0d83d584e57f50d75fba69c498d08473f19"
   },
   {
     "path": "iOS/MangaShelf/StatusBannerCenter.swift",
@@ -1431,8 +1431,8 @@
   },
   {
     "path": "iOS/MangaShelf/TachiUI.swift",
-    "bytes": 20719,
-    "sha256": "0c038caa1c1a4765b4fcae58ed52feca3515c4bb7ab0a51ac48dd5f159b167a4"
+    "bytes": 20593,
+    "sha256": "c9591249e3a09178bb95bfbe83d00bd0bc2238c2866f9222868ce478f22ec4c9"
   },
   {
     "path": "iOS/MangaShelf/TrackingModel.swift",
@@ -1441,8 +1441,8 @@
   },
   {
     "path": "iOS/MangaShelf/TrackingViews.swift",
-    "bytes": 23473,
-    "sha256": "f86f502a682c3f6a9d385faf3a22630ec738511edfe143722b47fbac3f7e68dd"
+    "bytes": 25879,
+    "sha256": "a3652f1b9a3aa950b8f3f5ee6efbf0ff90d234fcf50dc98aabac00b04c3ae0f8"
   },
   {
     "path": "iOS/MangaShelf/TrashManagementView.swift",
@@ -1451,8 +1451,8 @@
   },
   {
     "path": "iOS/MangaShelf/UpdatesView.swift",
-    "bytes": 16294,
-    "sha256": "0ac3901bc673dcc6adf4c2b15c0da8ca5f9b4cfb15f534d793692cb2ec454fe9"
+    "bytes": 15198,
+    "sha256": "15fde00a81622edf5c2dcefca8bf72d55e36b6b410fc6d1310c74cb4a7096b58"
   },
   {
     "path": "iOS/MangaShelf.xcodeproj/project.pbxproj",
@@ -1706,13 +1706,13 @@
   },
   {
     "path": "runtime-host/src/main/kotlin/eu/kanade/tachiyomi/network/NativeNetInterceptor.kt",
-    "bytes": 3474,
-    "sha256": "386b571740471952026a5efa3db83cf4815c5b4c07cc9609cd41f1b4ab9e6686"
+    "bytes": 5594,
+    "sha256": "091987d4508b44c23972f846974389e9c8f735f4346d92af08a54a4b1b23b910"
   },
   {
     "path": "runtime-host/src/main/kotlin/eu/kanade/tachiyomi/network/NetworkHelper.kt",
-    "bytes": 4848,
-    "sha256": "3a3e9a7a49d14e19f70fa6f7f0850b8aedc77593d3ec2aa993f125903ee4be95"
+    "bytes": 5884,
+    "sha256": "13d5b05bbc79b8f4e59fb19a46bed02b0197703df0c0f35911f4075771c1a761"
   },
   {
     "path": "runtime-host/src/main/kotlin/eu/kanade/tachiyomi/network/OkHttpExtensions.kt",
@@ -1916,8 +1916,8 @@
   },
   {
     "path": "runtime-host/src/test/network/kotlin/mangashelf/host/NetworkCheck.kt",
-    "bytes": 27448,
-    "sha256": "717026136b8aeacf5be7a440f4bff87fc3def6e96f0a52fa61b511a7ea32299c"
+    "bytes": 32332,
+    "sha256": "2245757d28a6f5454e8df84487290ad969b5c04eb1f2b55d0c90b0c9969b779d"
   },
   {
     "path": "runtime-host/src/test/source-preferences/kotlin/mangashelf/host/SourcePreferencesCheck.kt",
@@ -2101,8 +2101,8 @@
   },
   {
     "path": "runtime-native/tests/BridgeFixture.java",
-    "bytes": 1968,
-    "sha256": "ecd977c91078c4c8d4202a8b183484abd7bc8301746c66e5cef82a3c4783e7f4"
+    "bytes": 2914,
+    "sha256": "699f71e0d5e9476844f750049d1e7c1a85a7bf214ba3df94c38e43b39f6255dd"
   },
   {
     "path": "runtime-native/third_party/openjdk-jni/ADDITIONAL_LICENSE_INFO",
@@ -2531,13 +2531,13 @@
   },
   {
     "path": "rust/mangashelf-native/src/java_runtime.rs",
-    "bytes": 28990,
-    "sha256": "64863c7abd33ec43c81ddad5146bbf2828370c5715184ae087bd5ef79033335f"
+    "bytes": 31118,
+    "sha256": "5af4f80bc108848e1afa10ce4985394e74ac180147e2e2330d885170f9d6d4f5"
   },
   {
     "path": "rust/mangashelf-native/src/jni_sys.rs",
-    "bytes": 26086,
-    "sha256": "7266bf6486701961c461ed8ec83ecabe3f50b95f44c7b583c84b88360de24c16"
+    "bytes": 26200,
+    "sha256": "9f97bb5bb3fd604f8adb85e1bdb4165b94938ed082c440e67ddb86b81695ffd6"
   },
   {
     "path": "rust/mangashelf-native/src/lib.rs",
@@ -2551,8 +2551,8 @@
   },
   {
     "path": "rust/mangashelf-native/tests/java_bridge_net_unit.rs",
-    "bytes": 6248,
-    "sha256": "db9290c08937ad03ee4c58d8f1a69c05b0c84ca585622ae3f39832ea3207d623"
+    "bytes": 7015,
+    "sha256": "280803b420f626661a3f439af7752c4bc6012bde3ec9d1128b3be5ef4c1f3829"
   },
   {
     "path": "rust/mangashelf-zstd-jni/Cargo.toml",
@@ -2561,8 +2561,8 @@
   },
   {
     "path": "rust/mangashelf-zstd-jni/src/lib.rs",
-    "bytes": 25588,
-    "sha256": "013dbaa0b3fbdc047de680784df15aa0589c16fd046a08b9ff6cb83383ae8c2b"
+    "bytes": 25873,
+    "sha256": "5f553ef3ff91ddb40e2e077203cfa9c8b8d76dfb99f1e82bada31ee1697a7871"
   },
   {
     "path": "scripts/analyze_tachimanga_package.py",
@@ -2611,8 +2611,8 @@
   },
   {
     "path": "scripts/build-rust-native.py",
-    "bytes": 4013,
-    "sha256": "9d86f04483aebec6ae58424490770d7cf36bcc80d6505165bc6a131c03e31f05"
+    "bytes": 4130,
+    "sha256": "0ceb7246a44797d23b8a2d7e762e157d4a490526d1195bd056305f0973f81917"
   },
   {
     "path": "scripts/build-zstd-native.py",
@@ -2663,6 +2663,11 @@
     "path": "scripts/download-pinned-repository.py",
     "bytes": 2064,
     "sha256": "d5657e1393af5bb474bc53f2d551db8e37774d1e381248020825a46506318786"
+  },
+  {
+    "path": "scripts/ensure-ios-jvm.py",
+    "bytes": 5374,
+    "sha256": "394ffaf9b60ae2b4a95566a70cc69b487b464170267cbae62ca91888d452b643"
   },
   {
     "path": "scripts/generate_xcode_project.py",
@@ -2822,7 +2827,7 @@
   {
     "path": "scripts/test-extension-loader.py",
     "bytes": 10112,
-    "sha256": "ccb6c7ede5a92f370475396782969df66995415052d3fef3bc8be389817cefcf"
+    "sha256": "19b20c8bc1e73ebb0b6f2dc6052610239220d0aafb01412d435d28d5f4a1040e"
   },
   {
     "path": "scripts/test-ios-device-fixture.py",
@@ -2831,8 +2836,8 @@
   },
   {
     "path": "scripts/test-java-bridge.py",
-    "bytes": 5288,
-    "sha256": "8a04ac6d59a41a429d25363ba4197fd70fa41edccbda094f82713f9a8f7946c7"
+    "bytes": 11691,
+    "sha256": "ec3e676c0b97191e295bf6b4fd55faa775f7b07debc32715344e9a92a70dfef9"
   },
   {
     "path": "scripts/test-runtime-bootstrap.py",
@@ -2866,8 +2871,8 @@
   },
   {
     "path": "scripts/test-runtime-zstd.py",
-    "bytes": 6706,
-    "sha256": "51e3d780fb41dd46a60a8ab7177ec978bfa9935144c6b99f8d50a7f08c85d5df"
+    "bytes": 9911,
+    "sha256": "71ba6f10364f6f417429bbb0b38a6a97438bbf921f733a6abba264f333614aa4"
   },
   {
     "path": "scripts/test_bridge.py",

@@ -31,6 +31,11 @@ actor AppExtensionEngine {
 
     private var started: Task<Void, Error>?
     private var configuration: Configuration?
+    private var vmStartAttempted = false
+
+    private func markVMStartAttempted() {
+        vmStartAttempted = true
+    }
 
     func prepare(_ requested: Configuration) async throws {
         if let configuration, configuration != requested {
@@ -89,6 +94,7 @@ actor AppExtensionEngine {
             try FileManager.default.createDirectory(at: requested.temporaryDirectory, withIntermediateDirectories: true)
             let home = try resource(manifest.javaHome)
             let classpath = try manifest.classpath.map { try resource($0).path }.joined(separator: ":")
+            await self.markVMStartAttempted()
             let status = ms_app_engine_start(home.path, classpath, requested.temporaryDirectory.path)
             guard status == 0 else {
                 await MainActor.run {
@@ -102,6 +108,14 @@ actor AppExtensionEngine {
             await MainActor.run { DiagnosticsCenter.shared.record(L10n.string("Extension engine"), L10n.string("Extension engine started")) }
         }
         started = startup
-        try await startup.value
+        do {
+            try await startup.value
+        } catch {
+            if !vmStartAttempted {
+                started = nil
+                configuration = nil
+            }
+            throw error
+        }
     }
 }

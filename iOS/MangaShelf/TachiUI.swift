@@ -182,10 +182,8 @@ struct TachiSettingsPage<Content: View>: View {
     }
     var body: some View {
         if showsTabs {
-            GeometryReader { geometry in
-                page.safeAreaInset(edge: .bottom, spacing: 0) {
-                    ShelfTabBar().offset(y: min(20, max(0, geometry.safeAreaInsets.bottom)))
-                }
+            page.safeAreaInset(edge: .bottom, spacing: 0) {
+                ShelfTabBar()
             }
         } else { page }
     }

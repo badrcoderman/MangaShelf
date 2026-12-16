@@ -39,14 +39,19 @@ public struct NativeNetworkRequest: Codable, Sendable {
         request.httpMethod = method
         request.httpShouldHandleCookies = allowsCookies
         request.httpBody = body
-        var seen = Set<String>()
-        for (name, value) in headers ?? [:] {
+        for (name, value) in (headers ?? [:]).sorted(by: { $0.key < $1.key }) {
             guard !name.isEmpty, name.unicodeScalars.allSatisfy(token.contains),
-                  !value.unicodeScalars.contains(where: { $0.value < 32 && $0.value != 9 || $0.value == 127 }),
-                  seen.insert(name.lowercased()).inserted else {
+                  !value.unicodeScalars.contains(where: { $0.value < 32 && $0.value != 9 || $0.value == 127 }) else {
                 throw NativeNetworkContractError.invalidHeader
             }
-            request.setValue(value, forHTTPHeaderField: name)
+            let lower = name.lowercased()
+            if lower == "cookie", let existing = request.value(forHTTPHeaderField: "Cookie"), !existing.isEmpty {
+                if !value.isEmpty {
+                    request.setValue(existing + "; " + value, forHTTPHeaderField: "Cookie")
+                }
+            } else {
+                request.setValue(value, forHTTPHeaderField: name)
+            }
         }
         return request
     }

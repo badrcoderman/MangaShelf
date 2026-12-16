@@ -45,10 +45,12 @@ struct ReaderSettingsRows: View {
                                choices: [(ReaderBackground.black, L10n.string("Black")), (.dark, L10n.string("Dark")), (.white, L10n.string("White")), (.sepia, L10n.string("Sepia"))])
                 readerSlider("Side padding", symbol: "rectangle.lefthalf.inset.filled", value: setting(\.sidePadding), range: 0...0.25, percentage: true)
                 readerSlider("Page spacing", symbol: "view.day", value: setting(\.pageSpacing), range: 0...64)
-                TachiNavigationRow(title: L10n.string("Crop borders"), symbol: "crop") {
-                    ReaderCropSettingsView(titleKey: titleKey, image: previewImage)
-                }
                 TachiToggleRow(title: L10n.string("Crop borders"), symbol: "crop", isOn: setting(\.cropBorders))
+                if settings.cropBorders {
+                    TachiNavigationRow(title: L10n.string("Configure"), symbol: "slider.horizontal.3") {
+                        ReaderCropSettingsView(titleKey: titleKey, image: previewImage)
+                    }
+                }
                 if let autoScrolling {
                     TachiToggleRow(title: L10n.string("Auto scroll"), symbol: "clock", isOn: autoScrolling).disabled(settings.mode != .webtoon)
                 } else {

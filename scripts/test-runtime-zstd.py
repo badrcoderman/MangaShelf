@@ -7,10 +7,60 @@ import os
 from pathlib import Path
 import platform
 import re
+import shutil
 import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
+
+ZSTD_HOST_CHECK_C = r"""/* Authored host-only harness: prove JVM discovery of the linked named JNI library. */
+#include "MSZstdJNI.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+static char *option(const char *prefix, const char *value) {
+    size_t a = strlen(prefix), b = strlen(value);
+    if (a + b > 4U * 1024U * 1024U) return NULL;
+    char *result = malloc(a + b + 1);
+    if (result != NULL) { memcpy(result, prefix, a); memcpy(result + a, value, b + 1); }
+    return result;
+}
+int main(int argc, char **argv) {
+    if (argc != 4) return 2;
+    char *classpath = option("-Djava.class.path=", argv[1]);
+    char *library_path = option("-Djava.library.path=", argv[2]);
+    char *temp_path = option("-Djava.io.tmpdir=", argv[3]);
+    if (classpath == NULL || library_path == NULL || temp_path == NULL) return 2;
+    JavaVMOption options[] = {{classpath, NULL}, {library_path, NULL}, {temp_path, NULL},
+        {"-Xint", NULL}, {"-Xcheck:jni", NULL}, {"--enable-native-access=ALL-UNNAMED", NULL}};
+    JavaVMInitArgs args = {0}; args.version = JNI_VERSION_1_8;
+    args.nOptions = (jint)(sizeof(options) / sizeof(options[0])); args.options = options; args.ignoreUnrecognized = JNI_FALSE;
+    JavaVM *vm = NULL; JNIEnv *env = NULL;
+    jint started = JNI_CreateJavaVM(&vm, (void **)&env, &args);
+    free(classpath); free(library_path); free(temp_path);
+    if (started != JNI_OK || env == NULL) return 3;
+    int failed = 0;
+    jclass test = (*env)->FindClass(env, "mangashelf/host/ZstdCheck");
+    jclass string = test == NULL ? NULL : (*env)->FindClass(env, "java/lang/String");
+    jmethodID main_method = string == NULL ? NULL : (*env)->GetStaticMethodID(env, test, "main", "([Ljava/lang/String;)V");
+    jobjectArray main_args = main_method == NULL ? NULL : (*env)->NewObjectArray(env, 1, string, NULL);
+    jstring mode = main_args == NULL ? NULL : (*env)->NewStringUTF(env, "builtin");
+    if (mode != NULL) {
+        (*env)->SetObjectArrayElement(env, main_args, 0, mode);
+        if (!(*env)->ExceptionCheck(env)) (*env)->CallStaticVoidMethod(env, test, main_method, main_args);
+    } else failed = 1;
+    if ((*env)->ExceptionCheck(env)) { (*env)->ExceptionDescribe(env); (*env)->ExceptionClear(env); failed = 1; }
+    if (mode != NULL) (*env)->DeleteLocalRef(env, mode);
+    if (main_args != NULL) (*env)->DeleteLocalRef(env, main_args);
+    if (string != NULL) (*env)->DeleteLocalRef(env, string);
+    if (test != NULL) (*env)->DeleteLocalRef(env, test);
+    if (msl_zstd_shutdown(env) != JNI_OK) failed = 1;
+    if ((*vm)->DestroyJavaVM(vm) != JNI_OK) failed = 1;
+    if (!failed) fprintf(stderr, "PASS embedded VM shutdown after codec cleanup\n");
+    return failed ? 4 : 0;
+}
+"""
 
 
 def module(name, filename):
@@ -26,7 +76,8 @@ def main():
     java_tests = sorted((ROOT/'runtime-host/src/test/zstd').rglob('*.java'))
     sources = [Path(__file__), ROOT/'scripts/build-runtime-host.py', ROOT/'scripts/build-zstd-native.py',
                ROOT/'runtime-host/dependencies.lock.json', *build.source_dependency_inputs(),
-               ROOT/'runtime-native/MSZstdJNI.c', ROOT/'runtime-native/MSZstdJNI.h', ROOT/'runtime-native/zstd_host_check.c',
+               ROOT/'rust/mangashelf-zstd-jni/Cargo.toml', ROOT/'rust/mangashelf-zstd-jni/src/lib.rs',
+               ROOT/'runtime-native/MSZstdJNI.h',
                ROOT/'runtime-probe/src/mangashelf/runtime/ExtensionArchiveVerifier.java', *tests, *java_tests]
     sources += sorted((ROOT/'runtime-host/src/main').rglob('*.kt'))
     sources += sorted((ROOT/'runtime-host/src/main').rglob('*.java'))
@@ -66,10 +117,20 @@ def main():
             executable = temp/'ZstdBuiltinHostCheck'
             force = ['-Xlinker', '-force_load', '-Xlinker', str(ROOT/'build/zstd-native/host/libmslzstd-test.a'), '-Wl,-export_dynamic'] if platform.system() == 'Darwin' else [
                 '-Xlinker', '--whole-archive', str(ROOT/'build/zstd-native/host/libmslzstd-test.a'), '-Xlinker', '--no-whole-archive', '-Wl,--export-dynamic']
-            run(['clang', '-std=c11', '-Wall', '-Wextra', '-Werror',
+            cc = (
+                (os.environ.get('CC') if os.environ.get('CC') and shutil.which(os.environ.get('CC')) else None)
+                or shutil.which('cc')
+                or shutil.which('gcc')
+                or shutil.which('clang')
+                or 'cc'
+            )
+            harness_c = temp / 'zstd_host_check.c'
+            harness_c.write_text(ZSTD_HOST_CHECK_C)
+            sys_libs = ['-ldl', '-lm'] if platform.system() != 'Darwin' else []
+            run([cc, '-std=c11', '-Wall', '-Wextra', '-Werror',
                  '-I'+str(jni/'src/java.base/share/native/include'), '-I'+str(jni/'src/java.base/unix/native/include'),
-                 '-I'+str(ROOT/'runtime-native'), ROOT/'runtime-native/zstd_host_check.c', *force,
-                 '-L'+str(jvm), '-Wl,-rpath,'+str(jvm), '-ljvm', '-pthread', '-o', executable])
+                 '-I'+str(ROOT/'runtime-native'), harness_c, *force,
+                 '-L'+str(jvm), '-Wl,-rpath,'+str(jvm), '-ljvm', '-pthread', *sys_libs, '-o', executable])
             empty_libraries = temp/'empty-libraries'; empty_libraries.mkdir()
             builtin_temp = temp/'builtin-temp'; builtin_temp.mkdir()
             result = run([executable, cp, empty_libraries, builtin_temp])

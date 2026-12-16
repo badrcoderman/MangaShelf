@@ -97,6 +97,14 @@ struct LibraryView: View {
         Set(online.state.downloads.filter { $0.phase == .complete }.map { $0.chapter.seriesID })
     }
 
+    private var downloadedCountsBySeriesID: [String: Int] {
+        var counts: [String: Int] = [:]
+        for dl in online.state.downloads where dl.phase == .complete {
+            counts[dl.chapter.seriesID, default: 0] += 1
+        }
+        return counts
+    }
+
     private func sourceName(_ id: String) -> String {
         if id == "local" { return L10n.string("Local source") }
         if id == "mangadex" { return "MangaDex" }
@@ -242,13 +250,15 @@ struct LibraryView: View {
             if !model.state.categories.isEmpty {
                 ScrollViewReader { proxy in
                     ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 24) {
-                        categoryTab(L10n.string("All"), id: nil)
-                        ForEach(model.state.categories) { categoryTab($0.name, id: $0.id) }
-                    }.padding(.horizontal, 16)
+                        HStack(spacing: 8) {
+                            categoryTab(L10n.string("All"), id: nil)
+                            ForEach(model.state.categories) { categoryTab($0.name, id: $0.id) }
+                        }
+                        .padding(.horizontal, ShelfStyle.pageInset)
+                        .padding(.vertical, 6)
                     }
                     .onAppear { proxy.scrollTo(category?.uuidString ?? "all", anchor: .center) }
-                }.padding(.bottom, 4)
+                }
             }
 
             if let progress = online.libraryUpdateProgress { libraryUpdateRow(progress) }
@@ -301,7 +311,9 @@ struct LibraryView: View {
             }
         }, right: {
             if isRoot { ShelfBackupLink() }
-            else { ShelfIconButton(L10n.string("Back"), symbol: "chevron.right") { dismiss() } }
+            else {
+                ShelfIconButton(L10n.string("Back"), symbol: interfaceLocale.language.languageCode?.identifier == "ar" ? "chevron.right" : "chevron.left") { dismiss() }
+            }
         })
         .shelfOverflow(isPresented: $showOptions, title: L10n.string("Library options"), actions: [
             ShelfOverflowAction(id: "update-category", title: L10n.string("Update category"), symbol: "arrow.clockwise", enabled: !online.updating && isRoot) {
@@ -459,19 +471,44 @@ struct LibraryView: View {
 
     @ViewBuilder
     private func cardContent(for entry: ShelfLibraryEntry) -> some View {
+        let dlCount = downloadedCount(for: entry)
+        let unreadBadgeText = showUnreadBadges && entry.unreadCount > 0 ? String(entry.unreadCount) : nil
+        let downloadedText = dlCount > 0 ? String(dlCount) : nil
         if currentOptions.displayMode == .gridCompact {
             VStack(alignment: .leading, spacing: 5) {
                 entryCover(entry)
                     .overlay(alignment: .topTrailing) { unreadBadge(entry) }
-                    .clipShape(RoundedRectangle(cornerRadius: ShelfStyle.coverRadius))
-                Text(entry.title).shelfFont(.subheadline).lineLimit(2)
+                    .overlay(alignment: .topLeading) { downloadedBadgeView(downloadedText) }
+                    .clipShape(RoundedRectangle(cornerRadius: ShelfStyle.coverRadius, style: .continuous))
+                Text(entry.title).shelfFont(.caption, weight: .medium).lineLimit(2)
                     .foregroundStyle(ShelfStyle.text)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .frame(minHeight: 38, alignment: .topLeading)
+                    .frame(minHeight: 34, alignment: .topLeading)
             }
         } else {
             entryCover(entry)
-                .modifier(ShelfCoverLabel(title: entry.title, badge: showUnreadBadges && entry.unreadCount > 0 ? String(entry.unreadCount) : nil))
+                .modifier(ShelfCoverLabel(title: entry.title, badge: unreadBadgeText, downloadedBadge: downloadedText))
+        }
+    }
+
+    private func downloadedCount(for entry: ShelfLibraryEntry) -> Int {
+        switch entry {
+        case .local: return 0
+        case .remote(let item): return downloadedCountsBySeriesID[item.id] ?? 0
+        }
+    }
+
+    @ViewBuilder
+    private func downloadedBadgeView(_ text: String?) -> some View {
+        if let text {
+            HStack(spacing: 2) {
+                Image(systemName: "arrow.down").font(.system(size: 9, weight: .bold))
+                Text(text).font(.system(size: 10.5, weight: .bold)).monospacedDigit()
+            }
+            .foregroundStyle(.white)
+            .padding(.horizontal, 5).padding(.vertical, 3)
+            .background(Color.black.opacity(0.72), in: RoundedRectangle(cornerRadius: 5, style: .continuous))
+            .padding(6)
         }
     }
 
@@ -488,9 +525,9 @@ struct LibraryView: View {
     @ViewBuilder
     private func unreadBadge(_ entry: ShelfLibraryEntry) -> some View {
         if showUnreadBadges && entry.unreadCount > 0 {
-            Text(String(entry.unreadCount)).shelfFont(.caption).monospacedDigit()
-                .foregroundStyle(ShelfStyle.onAccent).padding(5)
-                .background(ShelfStyle.accent, in: Capsule()).padding(7)
+            Text(String(entry.unreadCount)).font(.system(size: 11, weight: .bold)).monospacedDigit()
+                .foregroundStyle(ShelfStyle.onAccent).padding(.horizontal, 6).padding(.vertical, 3)
+                .background(ShelfStyle.accent, in: RoundedRectangle(cornerRadius: 5, style: .continuous)).padding(6)
         }
     }
 
@@ -579,9 +616,12 @@ struct LibraryView: View {
             .buttonStyle(.plain)
             .accessibilityIdentifier("library.select.trash")
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 10)
-        .background(ShelfStyle.header)
+        .padding(.horizontal, 12)
+        .padding(.vertical, 8)
+        .background(ShelfStyle.menu, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(ShelfStyle.border, lineWidth: 0.5))
+        .padding(.horizontal, 12)
+        .padding(.bottom, 6)
     }
 
     private var filterSheet: some View {
@@ -736,22 +776,28 @@ struct LibraryView: View {
     }
 
     private func categoryTab(_ name: String, id: UUID?) -> some View {
-        Button { category = id } label: {
-            VStack(spacing: 12) {
-                HStack(spacing: 5) {
-                    Text(name).shelfFont(.subheadline).foregroundStyle(category == id ? ShelfStyle.accent : ShelfStyle.secondary)
-                    if showCategoryCounts { Text(String(allEntries.filter { entry in id.map(entry.categoryIDs.contains) ?? true }.count))
-                        .shelfFont(.caption).foregroundStyle(ShelfStyle.text).monospacedDigit()
+        let isSelected = category == id
+        let count = allEntries.filter { entry in id.map(entry.categoryIDs.contains) ?? true }.count
+        return Button { category = id } label: {
+            HStack(spacing: 6) {
+                Text(name)
+                    .shelfFont(.subheadline, weight: isSelected ? .semibold : .medium)
+                    .foregroundStyle(isSelected ? ShelfStyle.onAccent : ShelfStyle.text)
+                if showCategoryCounts {
+                    Text(String(count))
+                        .font(.system(size: 11, weight: .semibold)).monospacedDigit()
+                        .foregroundStyle(isSelected ? ShelfStyle.onAccent.opacity(0.9) : ShelfStyle.secondary)
                         .padding(.horizontal, 5).padding(.vertical, 1)
-                        .background(ShelfStyle.selected, in: Capsule()) }
-                }.padding(.top, 8)
-                UnevenRoundedRectangle(topLeadingRadius: 3, topTrailingRadius: 3)
-                    .fill(category == id ? ShelfStyle.accent : .clear).frame(height: 3)
-            }.fixedSize(horizontal: true, vertical: false)
+                        .background(isSelected ? Color.black.opacity(0.18) : ShelfStyle.selected.opacity(0.75), in: Capsule())
+                }
+            }
+            .padding(.horizontal, 12).padding(.vertical, 7)
+            .background(isSelected ? ShelfStyle.accent : ShelfStyle.header, in: Capsule())
+            .frame(minHeight: 36)
         }.buttonStyle(.plain)
             .id(id?.uuidString ?? "all")
             .accessibilityIdentifier("library.category." + (id?.uuidString ?? "all"))
-            .accessibilityAddTraits(category == id ? .isSelected : [])
+            .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 
     private func libraryUpdateRow(_ progress: LibraryUpdateProgress) -> some View {
@@ -946,9 +992,9 @@ struct BookDetailView: View {
         if let book = model.book(bookID), !book.isDeleted {
             bookContent(book)
                 .shelfRoot("", showTabs: false, left: {
-                    if L10n.language == .arabic { detailActions } else { detailBack }
+                    detailBack
                 }, right: {
-                    if L10n.language == .arabic { detailBack } else { detailActions }
+                    detailActions
                 })
                 .shelfOverflow(isPresented: $showingMenu, title: L10n.string("Book options"), actions: [
                     ShelfOverflowAction(id: "book-options", title: L10n.string("Book options"), symbol: "slider.horizontal.3") { showingOptions = true },
